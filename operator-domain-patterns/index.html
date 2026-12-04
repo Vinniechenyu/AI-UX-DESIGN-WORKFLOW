@@ -815,6 +815,7 @@
   .anatomy-actions span { border:1px solid var(--line-strong); background:#fff; color:var(--ink); border-radius:0; padding:5px 12px; font-weight:500; }
   .tool-zone { background:var(--frame-soft); border-radius:0; }
   .graph-pairs, .search-steps { gap:24px; }
+  .search-steps + :is(.clr-shell, .sk16-card, .mdo-stack, .coedit-demo, .co-shell) { margin-top:28px; }
   .case-shot { margin:20px 0 0; padding:10px; border:1px solid var(--line); }
   .case-shot img { border:0; border-radius:0; box-shadow:none; }
   .case-shot figcaption, figcaption { color:var(--muted); font-size:12.5px; }
@@ -2114,6 +2115,33 @@
     .cross-ref-card { padding:18px; }
   }
   .mode-map :is(td,th), .guide-table :is(td,th) { padding:12px 12px 12px 0; }
+  /* ---------- consolidated P00-P06 mode digest cards ---------- */
+  .mode-digest-list { display:flex; flex-direction:column; gap:18px; margin-top:20px; }
+  .mode-digest-card { padding:22px 24px; border:1px solid var(--line-strong); background:#fff; scroll-margin-top:24px; }
+  .mode-digest-card.is-muted { background:var(--frame); border-color:var(--line); }
+  .mode-digest-card.is-muted .mode-digest-code, .mode-digest-card.is-muted h3 { color:var(--muted); }
+  .mode-digest-card.is-muted .mode-digest-q { border-left-color:var(--line-strong); color:var(--muted); }
+  .mode-digest-top { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+  .mode-digest-title { display:flex; flex-direction:column; gap:4px; }
+  .mode-digest-code { color:var(--ai-ink); font:600 11.5px/1.3 var(--f-mono); letter-spacing:.08em; }
+  .mode-digest-card h3 { margin:0; font:600 20px/1.35 var(--f-sans); color:var(--ink); }
+  .mode-digest-roles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0; padding:12px 14px; border:1px solid var(--line); background:var(--frame); }
+  .mode-digest-roles dt { color:var(--muted); font:500 11px/1.4 var(--f-sans); margin-bottom:2px; }
+  .mode-digest-roles dd { margin:0; color:var(--ink); font:500 12.5px/1.5 var(--f-sans); }
+  .mode-digest-scene { margin:0 0 10px; color:var(--ink-2); font:400 13.5px/1.7 var(--f-sans); }
+  .mode-digest-q { margin:0 0 14px; padding:6px 12px; border-left:2.5px solid var(--ai); background:#faf9fe; color:var(--ai-ink); font:500 13px/1.6 var(--f-sans); }
+  .mode-digest-card.is-muted .mode-digest-q { background:#f3f3f5; }
+  .mode-digest-cols { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:16px; margin-top:12px; }
+  .mode-digest-sub { display:block; margin-bottom:6px; color:var(--muted); font:600 11px/1.4 var(--f-sans); letter-spacing:.04em; }
+  .mode-digest-plist { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; color:var(--ink-2); font:400 12.5px/1.6 var(--f-sans); }
+  .mode-digest-plist strong { color:var(--ink); font-weight:600; }
+  .mode-digest-side { display:flex; flex-direction:column; gap:10px; padding:12px 14px; border:1px solid var(--line); background:#fafafa; }
+  .mode-digest-side p { margin:0; color:var(--ink-2); font:400 12.5px/1.6 var(--f-sans); }
+  .mode-digest-anti { margin:0; padding-left:16px; color:var(--muted); font:400 12px/1.55 var(--f-sans); display:flex; flex-direction:column; gap:4px; }
+  .mode-digest-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line-strong); }
+  @media(max-width:760px) {
+    .mode-digest-roles, .mode-digest-cols { grid-template-columns:1fr; }
+  }
 
   /* ---------- pager: double hairline ---------- */
   .content > .panel:last-of-type, .content > .related-block:last-of-type { margin-bottom:0; }
@@ -4945,11 +4973,11 @@ const principleNames = {
   T09:['时刻与事件对应','明确播放范围'],
   A01:['就近触发，范围明确','自动带入上下文，来源可见','保留原视图，同屏对照'],
   A02:['挂起状态显性化，区分等待与卡顿','澄清面板紧贴输入框上方，视线不跳转','多题型结构化收集，确认后即刻续跑'],
-  A03:['主线说明分工','子任务保留上下文','结果回到主线'],
-  A04:['主会话看进度','点开摘要看详情','用标签切换子智能体'],
-  A05:['顶部吸顶索引，全局进度始终在场','步骤状态真实外显，拒绝伪进度','点击步骤直达执行过程，摆脱长流翻找'],
-  A06:['批注与选区一一对应','改写由提交触发','属性值优先原位编辑'],
-  A07:['划词锚定原文，批注与高亮双向联动','检视面板支持版本切换，多人意见清晰收口','多人检视完成后一键交由 AI 修复，改动可核对']
+  A_TEAM:['主线说明分工','子任务保留上下文','结果回到主线'],
+  A03:['主会话看进度','点开摘要看详情','用标签切换子智能体'],
+  A04:['顶部吸顶索引，全局进度始终在场','步骤状态真实外显，拒绝伪进度','点击步骤直达执行过程，摆脱长流翻找'],
+  A05:['批注与选区一一对应','改写由提交触发','属性值优先原位编辑'],
+  A06:['划词锚定原文，批注与高亮双向联动','检视面板支持版本切换，多人意见清晰收口','多人检视完成后一键交由 AI 修复，改动可核对']
 };
 
 const cards = [
@@ -5157,6 +5185,7 @@ const cards = [
       ['上下文传递','把报告信息或所选节点信息交给会话；具体字段由入口能力决定。可视化核对与调整是后续设计建议。'],
       ['CANN Bot 会话','承接问题、上下文和分析请求，供开发者查看分析并继续追问。证据回跳、版本提示等扩展能力需另行验证。']
     ],
+    states:['默认浏览态','面板一键触发','画布框选并微调范围','右侧展开会话并带入上下文','同屏对照与连续追问','收起会话恢复全宽'],
     cases:[
       {
         id:'case-A01-click',
@@ -5207,7 +5236,7 @@ const cards = [
     sources:[]
   },
   {
-    id:'A03', title:'Agent Team分层协作与验收', en:'Agent Team Collaboration', section:'设计模式 · 任务委托式', surface:'主线任务分配与成员子任务会话', maturity:'已落地案例 · 码道 Space', updatedAt:'2026-12-03',
+    id:'A_TEAM', title:'Agent Team分层协作与验收', en:'Agent Team Collaboration', section:'设计模式 · 任务委托式', surface:'主线任务分配与成员子任务会话', maturity:'已落地案例 · 码道 Space', updatedAt:'2026-12-03',
     one:'在主线查看分工，点开成员会话核对进度。',
     scene:'多名 Agent 共同完成任务时，开发者在主线查看任务分配，点开成员会话核对执行记录，再回主线跟进进度。',
     question:'谁负责哪项工作？我该去哪里查看某个成员的进度和结果？',
@@ -5240,7 +5269,7 @@ const cards = [
     sources:[]
   },
   {
-    id:'A04', title:'Subagent执行与按需查看', en:'Subagent On-Demand Drawer', section:'设计模式 · 任务委托式', surface:'主对话流精简状态耗时条 → 右侧工具面板「子智能体」一级 Tab + 已打开 Subagent 二级 Tab', maturity:'已落地案例 · 码道 CodeArts', reserve:'待落地案例 · 算子开发', updatedAt:'2026-12-03',
+    id:'A03', title:'Subagent执行与按需查看', en:'Subagent On-Demand Drawer', section:'设计模式 · 任务委托式', surface:'主对话流精简状态耗时条 → 右侧工具面板「子智能体」一级 Tab + 已打开 Subagent 二级 Tab', maturity:'已落地案例 · 码道 CodeArts', reserve:'待落地案例 · 算子开发', updatedAt:'2026-12-03',
     one:'在主会话看子智能体进度，点开摘要查看执行记录。',
     scene:'主 Agent 同时委派代码检索、日志分析等子任务时，主会话展示各项进度。需要核查某个结果时，可在右侧查看该子智能体的执行记录。',
     question:'主 Agent 后台调用多个 Subagent 时，如何避免主对话流被过程日志刷屏，又能随时按需点开并切换查看多个 Subagent 的详细执行过程？',
@@ -5276,10 +5305,10 @@ const cards = [
     sources:[]
   },
   {
-    id:'A05', title:'Workflow顶部索引与步骤切换', en:'Workflow Step Index', section:'设计模式 · 任务委托式', surface:'对话流顶部吸顶 Workflow 索引条（多 Stage / 多 Step）+ 状态圆点总览', maturity:'已落地案例 · AgentSpace / CodeAgent Desktop', updatedAt:'2026-12-03',
+    id:'A04', title:'Workflow顶部索引与步骤切换', en:'Workflow Step Index', section:'设计模式 · 流程引导式', surface:'对话流顶部吸顶 Workflow 索引条（多 Stage / 多 Step）+ 状态圆点总览', maturity:'已落地案例 · AgentSpace / CodeAgent Desktop', updatedAt:'2026-12-03',
     one:'从顶部索引查看流程进度，点击步骤回看执行记录。',
     scene:'运行跨阶段的开发流程时，开发者可从顶部索引找到正在执行、等待确认或失败的步骤，也能直接回看某一步的日志。',
-    question:'当一个委托任务横跨多个 Stage 与多个 Step 时，如何一眼掌握全局进度和每步状态，并快速切换查看任意步骤的执行过程？',
+    question:'流程走到哪一步了？我怎样回看之前的结果，再回到需要我处理的步骤？',
     principles:[
       'Workflow 索引条始终吸顶固定在对话窗口顶部（含流程标题、右上角圆点进度胶囊及横向可滚动的 Stage/Step 链路），无论下方内容如何滚动，全局进度始终在场。',
       '每个 Step 胶囊与右上角状态圆点严格映射真实执行状态（已完成 ✓ / 执行中 ● / 等待确认 ⊖ / 失败 ✕ / 待执行 ○），失败或挂起精准停留在当前步骤，不以虚假百分比遮蔽卡点。',
@@ -5314,7 +5343,7 @@ const cards = [
     sources:[]
   },
   {
-    id:'A06', title:'产物选区编辑与批注改写', section:'设计模式 · 产物共创式', surface:'内置浏览器预览 / 产物画布 → 框选评论（单条/批量）与点选元素编辑', maturity:'已落地案例 · 码道', updatedAt:'2026-12-03',
+    id:'A05', title:'产物选区编辑与批注改写', section:'设计模式 · 产物共创式', surface:'内置浏览器预览 / 产物画布 → 框选评论（单条/批量）与点选元素编辑', maturity:'已落地案例 · 码道', updatedAt:'2026-12-03',
     one:'点选元素调整样式，或框选区域让 AI 按批注修改。',
     scene:'审阅 AI 生成的页面或原型时，可直接调整选中元素的样式，也可圈出区域交给 AI 改写，明确每次修改的范围。',
     question:'如何不必在对话框里反复描述位置，直接在产物表面圈选批注（单条或批量发给 AI）或点选元素就地精修？',
@@ -5364,7 +5393,7 @@ const cards = [
     sources:[]
   },
   {
-    id:'A07', title:'产物文件检视与AI修复', section:'设计模式 · 产物共创式', surface:'Markdown 文件预览 + 右侧检视面板 → 一键交由 AI 修复', maturity:'已落地案例 · Agent Space', updatedAt:'2026-12-03',
+    id:'A06', title:'产物文件检视与AI修复', section:'设计模式 · 产物共创式', surface:'Markdown 文件预览 + 右侧检视面板 → 一键交由 AI 修复', maturity:'已落地案例 · AgentSpace', updatedAt:'2026-12-03',
     one:'在原文留下检视意见，交给 AI 修订后逐条核对。',
     scene:'多人检视规格文档或报告时，批注直接关联到原文。AI 根据汇总意见生成修订版，作者可逐条核对改动。',
     question:'如何让多位检视人在产物文件原文上直接划词批注、按版本追溯意见，并让被检视人一键交给 AI 完成修复？',
@@ -5386,14 +5415,14 @@ const cards = [
       '待多位检视人完成检视任务后，被检视人点击「一键让 AI 修复检视任务」，AI 生成新版本修订并逐条回显修改对照，核对无误后完成闭环。'
     ],
     states:['普通预览态','检视模式已开启','划词批注输入中','原文高亮与多方评论同步','切换历史/候选版本','AI 一键修复完成待核对'],
-    example:'在 Agent Space 中，作者发布一份 Markdown 规格文档供多人检视。三位检视人分别开启「检视模式」，在左侧预览正文中划词标出参数命名不一致、缺少尾块边界说明与验收误差口径三处问题；原文同步出现高亮标注，右侧检视面板汇总 3 条意见并显示全员检视完成。作者确认后点击「一键让 AI 修复检视任务」，AI 自动生成 v2 修复版本并在检视面板支持 v1/v2 切换对照。向算子开发迁移时，可直接应用于算子输入 Spec、架构设计文档与性能评测报告的多人协同检视。',
+    example:'在 AgentSpace 中，作者发布一份 Markdown 规格文档供多人检视。三位检视人分别开启「检视模式」，在左侧预览正文中划词标出参数命名不一致、缺少尾块边界说明与验收误差口径三处问题；原文同步出现高亮标注，右侧检视面板汇总 3 条意见并显示全员检视完成。作者确认后点击「一键让 AI 修复检视任务」，AI 自动生成 v2 修复版本并在检视面板支持 v1/v2 切换对照。向算子开发迁移时，可直接应用于算子输入 Spec、架构设计文档与性能评测报告的多人协同检视。',
     sources:[]
   }
 ];
 
 const domainIntro = {id:'G00', title:'领域总览与设计原则', kind:'domain', updatedAt:'2026-12-03', one:'面向算子的理解、生成、调试与调优，统一整理工具交互与 AI 辅助（GUI / TUI）的全局地图、设计原则与模式索引。'};
 
-const aiModeOverview = {id:'AI-MODES', title:'交互模式总览', kind:'mode-overview', maturity:'设计探索与落地案例', updatedAt:'2026-12-03'};
+const aiModeOverview = {id:'AI-MODES', code:'A00', title:'交互模式总览', en:'Interaction Modes P01–P06', kind:'mode-overview', maturity:'已整合 P01–P06 · 含已落地与设计探索模式', updatedAt:'2026-12-03', one:'统一整合 P01–P06 六种 GUI 交互模式的定位坐标、人机分工、场景定义、核心原则、转场关系与配套设计模式入口。'};
 const aiModes = [
   {id:'AP01', code:'P01', title:'原位执行式', en:'Inline Action', kind:'mode', updatedAt:'2026-12-03',
     one:'在选中的局部对象上完成一个小动作，结果留在原位，开发者决定是否继续。',
@@ -5461,7 +5490,7 @@ const aiModes = [
     center:'目标与验收', human:'委托者与监督者', agent:'在约定范围内持续推进任务',
     when:'任务横跨实现、编译与验证，推进时间较长，需要离开执行细节仍能掌握阶段进展与待决策事项。',
     scene:'当算子实现、迁移、精度修复或批量性能复测跨越代码生成、编译、运行与精度/性能验证多个耗时环节时，开发者需要将完整执行过程委托给 Agent 自主推进，自身聚焦在启动前规格确认、关键阻塞决策与最终结果验收。',
-    question:'现在做到哪一步，卡在哪里，需要我决定什么，最终凭什么验收？',
+    question:'哪些工作可以交给 AI，什么时候需要我介入，交回的结果怎样验收？',
     principles:[
       '目标、约束与授权边界前置明确：任务启动前对齐输入范围、参考实现、精度容差、目标硬件与行动授权；仅在目标歧义、范围扩张或关键方案分歧时唤起用户决策。',
       '阶段状态映射真实执行，拒绝伪进度：进度严格对应生成、编译、运行与校验的真实环节，失败停在实际阶段、后续保持未执行；不用工具调用次数或估算百分比伪装进度。',
@@ -5474,7 +5503,7 @@ const aiModes = [
       ['按真实阶段自主推进','生成、编译、运行与精度验证逐项更新真实状态；某一步失败即停在当前阶段，后续环节保持未执行。'],
       ['关键介入与带证据验收','开发者按需补充约束、暂停或调整方向；任务结束汇总代码差异、测试覆盖与待办缺口，转入验收评审。']
     ],
-    example:'委托实现支持动态 batch 的归一化算子，覆盖约定 shape 集合并通过参考实现误差对比。工作台分别展示「代码生成完成」「编译通过」「指定用例通过」与「待用户验收」，并附完整日志与基线性能报告。',
+    example:'委托实现支持动态 batch 的归一化算子，覆盖约定 shape 集合并通过参考实现误差对比。工作台分别展示「代码生成完成」「编译通过」「指定用例通过」与「待用户验收」，并附完整日志与基线性能报告。任务跨越多步时，可搭配 P04 的流程索引（A04）回看每一步。',
     control:'启动前约定行动范围与资源预算；按既定授权持续推进，仅在需求冲突、超预算或需扩大修改范围时暂停请求决策。',
     recovery:'暂停明示当前停靠步骤，取消明示保留哪些已产出文件；恢复时先核对代码、环境与输入版本，从仍有效的阶段继续执行。',
     exposure:'默认突出计划阶段、阻塞原因、待决策点与验证状态；底层工具调用与全量日志折叠按需展开。',
@@ -5483,42 +5512,42 @@ const aiModes = [
     cases:[
       {tag:'已落地 · CANN Bot', title:'端到端算子开发任务委托工作台', desc:'CANN Bot 承接开发者发起的算子生成、调优与验证任务；当前三栏结构、阶段状态与验收视图为面向算子领域的模式提炼，具体能力随产品版本持续演进。'},
       {tag:'配套设计模式 · A02', title:'任务挂起澄清与确认', desc:'当 Agent 遇到信息缺口或方案分歧时，对话流进入「等待用户输入」挂起态并在输入框上方就近展开单选/多选/输入确认面板（含算子输入规格确认待落地案例）。', links:[['A02','查看 A02 任务挂起澄清与确认']]},
-      {tag:'配套设计模式 · A03 / A04 / A05', title:'Agent Team 分层协作、Subagent 抽屉检视与 Workflow 顶部索引', desc:'面向多角色小队以 L1/L2/L3 三层信息与对话/场景双视图组织协作并统一验收（A03）；面向后台 Subagent 在主对话流仅显精简状态耗时并按需展开右侧工具面板（A04）；面向多 Stage/Step 链式任务提供顶部吸顶索引与步骤切换（A05）。', links:[['A03','A03 Agent Team分层协作与验收'],['A04','A04 Subagent执行与按需查看'],['A05','A05 Workflow顶部索引与步骤切换']]}
+      {tag:'配套设计模式 · A03', title:'Subagent 执行与按需查看', desc:'后台子智能体在主对话流仅显精简状态与耗时，按需展开右侧工具面板的「子智能体」一级 Tab 与二级标签核对执行记录（A03）。', links:[['A_TEAM','A_TEAM Agent Team分层协作与验收'],['A03','A03 Subagent执行与按需查看']]}
     ],
-    related:[['A02','任务挂起澄清与确认'],['A03','Agent Team分层协作与验收'],['A04','Subagent执行与按需查看'],['A05','Workflow顶部索引与步骤切换']],
+    related:[['A02','任务挂起澄清与确认'],['A_TEAM','Agent Team分层协作与验收'],['A03','Subagent执行与按需查看']],
     next:[['AP06','执行结束 → 评审决策','提交候选、代码差异、版本、测试覆盖与未完成项，而非仅给一段完成摘要。'],['AP02','问题不明 → 回到协作','携带失败现场与调查记录，重新界定根因后再恢复任务。']]
   },
-  {id:'AP04', code:'P04', title:'流程引导式', en:'Guided Workflow', kind:'mode', updatedAt:'2026-12-03',
-    one:'显式呈现开发阶段、输入条件与依赖，帮助用户知道下一步为何必要，并在各阶段组合其他交互模式。',
-    center:'阶段与依赖', human:'关键节点决策者', agent:'补齐输入并提出可执行的下一步',
-    when:'任务具有稳定的阶段依赖（如算子迁移、首次实现或系统排查），需要看清前置缺项、进度与回退影响。',
-    scene:'在算子迁移、首次实现或系统性排障等存在明确先后依赖的研发流程中，开发者需要看清当前所处阶段、前置条件是否齐备，以及修改上游规格或实现会对下游哪些验证结果产生连锁影响。',
-    question:'为什么停在这里，补齐什么才能继续，返回上一步会影响哪些结果？',
+  {id:'AP04', code:'P04', title:'流程引导式', en:'Guided Workflow', kind:'mode', maturity:'步骤索引已落地 · CodeAgent Desktop、AgentSpace', updatedAt:'2026-12-03',
+    one:'让开发者在多步工作中看清当前位置，回看已有结果，并知道下一步可以做什么。',
+    center:'步骤与进度', human:'流程参与者', agent:'标明进度，提示下一步',
+    when:'工作分成多个步骤，需要定位进度、核对某一步的结果，或判断何时继续。',
+    scene:'多步工作可以由开发者逐步操作，也可以交给 AI 连续执行。流程引导让开发者随时找到当前步骤，回看已有结果，在需要时接手。',
+    question:'现在走到哪一步？上一步有什么结果，接下来需要我做什么？',
     principles:[
-      '显性化阶段依赖，而非僵化线性表单：清楚呈现「规格 → 基线 → 实现 → 编译 → 正确性 → 性能」的前置条件与缺项，同时自动识别已有材料，允许专家直达满足条件的阶段。',
-      '阶段容器可灵活组合其他模式：流程层专注编排前置检查与阶段状态，单阶段内部按需承载上下文协作（P02）、任务委托（P03）、产物共创（P05）或评审决策（P06）。',
-      '上游变更精准失效下游，回退不清空成果：规格、dtype 或实现变化时，仅将受影响的下游验证标为「待重新确认」并保留旧记录，避免沿用过期结果或从零重做。'
+      '按顺序列出各步，标明流程当前停在哪里，以及哪一步需要开发者处理。',
+      '切换步骤只改变查看位置。步骤的执行状态随实际运行或确认结果更新。',
+      '需要介入时说明原因和可选动作。上游输入发生变化时，标明哪些下游结果需要重验。'
     ],
-    layout:'顶部阶段步骤条 + 左侧当前阶段操作卡 + 右侧前置条件、已有材料与依赖影响面板。当前阶段按需承载对话、任务或评审。',
+    layout:'按阶段组织步骤索引，分别标明执行位置与查看位置。选中一步即可看到该步的记录或待办。',
     flow:[
-      ['识别起点与复用已有材料','检测当前任务已有规格、代码与基线，自动预填并免去重复录入；满足前置条件时允许直接进入目标阶段。'],
-      ['显性呈现前置依赖与缺项','明确各阶段所需输入与完成判据，用直观状态标出阻塞当前推进的必选缺项。'],
-      ['在当前阶段组合推进','结合阶段性质调用对话分析、任务委托或局部编辑；AI 协助补齐材料，开发者在关键里程碑确认范围。'],
-      ['回退修订与精准重验','上游规格或实现变更时高亮受影响的下游用例与性能记录，保留历史版本并只重跑失效验证。']
+      ['找到当前步骤','打开流程时，标出正在执行或等待处理的步骤。'],
+      ['切换查看记录','回看已完成步骤的结果，也可查看后续步骤的启动条件。'],
+      ['在需要时接手','遇到缺项或方案分歧时，说明需要补充或确认什么，满足条件后继续。'],
+      ['从有效步骤恢复','中断后回到原步骤。上游有改动时保留历史结果，只重验受影响的部分。']
     ],
-    example:'迁移既有算子时，先确认目标芯片与支持范围并建立精度基线。开发途中新增 BF16 输入后，流程自动将受影响的正确性用例与性能记录标为「待重新确认」，其余已通过项保持保留。',
-    control:'支持在满足前置条件时自由切换阶段顺序或跳过无关步骤；AI 自动识别已有资产减少重复填写，关键里程碑由开发者确认放行。',
-    recovery:'失败时精准回退至责任阶段，并区分输入缺失、环境异常与实现错误；回退不清空已有产物，只使依赖失效的下游结论过期。',
-    exposure:'默认展开当前阶段目标、前置缺项、跨阶段依赖与过期提醒；底层工具与执行日志按需展开。',
-    anti:['把阶段引导做成只能一步步填写的冗长线性表单。','专家无法跳过无关阶段，或上游规格已变却仍显示旧验证结果为“通过”。'],
-    measure:'观察阶段完成率、重复信息录入次数、阻塞原因理解度与过期结果识别率。',
+    example:'Softmax 精度比对等待确认时，开发者可以回看代码生成结果，再回到比对步骤核对误差。确认调优方案后，流程才进入性能分析。',
+    control:'开发者可随时浏览步骤。确认、重试或重跑由相应的操作触发。',
+    recovery:'保留已完成步骤的记录。输入或实现变化时，提示哪些结果已过期，以及可以从哪里继续。',
+    exposure:'默认显示流程顺序、当前进度和待办。选中步骤后展开记录、所需输入和继续条件。',
+    anti:['用固定的步骤编号或完成百分比代替各步的状态。','点击回看记录就触发重跑，或提前完成正在等待确认的步骤。'],
+    measure:'观察开发者能否找到当前步骤、回到指定结果，并说清何时需要自己介入。',
     cases:[
-      {tag:'设计探索中', empty:true, title:'暂无已落地完整流程产品案例', desc:'当前处于流程编排层设计探索阶段，后续结合算子迁移与多阶段验证流水线沉淀具体设计模式卡。'}
+      {tag:'已落地参考 · CodeAgent Desktop、AgentSpace', title:'从顶部索引回看步骤', desc:'研发工作流在对话顶部按阶段列出步骤。开发者可以从等待确认的位置回看先前记录，再回到确认点。算子开发的例子见 A04 的迁移示意。', links:[['A04','查看 A04 顶部索引与产品截图']]}
     ],
-    related:[],
-    next:[['AP03','阶段可委托 → 任务委托','在满足输入条件的阶段内委托实现或验证，阶段状态接收任务的真实执行结果。'],['AP06','阶段产物齐备 → 评审决策','按阶段验收标准评审候选，并将采用决定回写阶段状态。']]
+    related:[['A04','Workflow顶部索引与步骤切换']],
+    next:[['AP03','委托某一步','开发者可以把实现或验证交给 Agent，执行结果回到对应步骤。'],['AP06','评审阶段产物','阶段产物齐备后核对证据，把决定写回该步骤。']]
   },
-  {id:'AP05', code:'P05', title:'产物共创式', en:'Artifact Co-editing', kind:'mode', updatedAt:'2026-12-03',
+  {id:'AP05', code:'P05', title:'产物共创式', en:'Artifact Co-editing', kind:'mode', maturity:'有落地案例 · AgentSpace、码道', updatedAt:'2026-12-03',
     one:'双方围绕同一个可编辑产物迭代，开发者通过选择、锁定、批注和局部修改直接表达意图。',
     center:'可编辑产物', human:'共同编辑者', agent:'生成候选并解释修改影响',
     when:'已有方案需要反复局部打磨，需要在规格书、代码、融合提案或可视化产物上明确保留与调整的区域。',
@@ -5545,24 +5574,24 @@ const aiModes = [
     related:[],
     crossDomainRefs:[
       {
-        tag:'已落地 · 码道 · A06',
+        tag:'已落地 · 码道 · A05',
         title:'产物选区编辑与批注改写',
         source:'来源形态：码道内置浏览器框选评论（单条即发 / 多条打包提交）与点选元素样式编辑',
         origin:'在内置浏览器预览页中框选任意区域即可「立即提交」单条批注，或「添加评论」挂起多处编号锚点后一键批量提交给左侧 Agent 修改；也可点选具体元素吸附轮廓，展开原位样式面板直接调节布局、间距与颜色。',
         mechanism:'把“口头描述改哪里”降维为“产物表面直接锚定对象 + 单条/批量批注直发 AI”，并将确定性样式微调留在原位即时完成，避免误改其余区域。',
         mapping:'载体替换为计算图子图/融合算子块、Tiling 代码段、算子规格书（Spec）章节或泳道异常区间：框选局部挂批注驱动 AI 定向改写，并同步回显受影响范围与需重跑的验证项。',
         boundary:'与 A01（唤起侧边分析问答）的区别：本机制以直接修订产物并产出可比较的候选版本为终点。',
-        link:['A06','查看 A06 码道真实案例与交互']
+        link:['A05','码道 · 产物选区编辑与批注改写']
       },
       {
-        tag:'已落地 · Agent Space · A07',
+        tag:'已落地 · AgentSpace · A06',
         title:'产物文件检视与AI修复',
         source:'来源形态：Markdown 文件预览划词批注 + 右侧版本检视面板 + 一键交由 AI 修复',
         origin:'在左侧 Markdown 预览中开启检视模式后划词批注，原文同步保留高亮评论标注并汇入右侧检视面板（支持切换版本查看）；待多位检视人完成检视任务后，被检视人一键让 AI 修复。',
         mechanism:'把分散在聊天工具里的多人评审收回产物正文，通过「划词锚定原文 + 多版本检视面板 + 一键 AI 修复」形成可核对、可追溯的协作修订闭环。',
         mapping:'可用于算子输入规格书（Spec）、架构设计文档与精度/性能评测报告的多人协同检视与 AI 自动修订，修复后的版本可直接流转至 P06 评审决策。',
         boundary:'纯人-人检视不属 AI 辅助范畴；核心价值在于“原文划词锚定 + 多版本检视收口 + 被检视人一键触发 AI 修复”的协同闭环。',
-        link:['A07','查看 A07 产物文件检视与AI修复']
+        link:['A06','AgentSpace · 产物文件检视与 AI 修复']
       }
     ],
     next:[['AP06','候选稳定 → 评审决策','带入差异、约束、验证状态与受影响范围，决定采用或补测。'],['AP02','方案分歧 → 上下文协作','保留当前版本与批注，讨论原因与取舍后继续共创。']]
@@ -5609,18 +5638,83 @@ const aiModeSketches = {
 };
 
 function aiModeSource() {
-  return '<p class="mode-source">整理自 <a href="https://vinniechenyu.github.io/AI-UX-DESIGN-WORKFLOW/operator-agent-patterns/" target="_blank" rel="noopener">《算子开发 Agent 交互设计模式》Part II ↗</a>，并结合本库的工具案例与 设计模式卡展开。P02 上下文协作式已有 AscendC Toolkit 落地案例，并有 PyPTO Toolkit 设计储备，P03 任务委托式已有 CANN Bot 案例；P01、P04–P06 处于设计探索中。具体实现范围见对应案例。</p>';
+  return '<p class="mode-source">整理自 <a href="https://vinniechenyu.github.io/AI-UX-DESIGN-WORKFLOW/operator-agent-patterns/" target="_blank" rel="noopener">《算子开发 Agent 交互设计模式》Part II ↗</a>。P02 有 AscendC Toolkit 案例和 PyPTO Toolkit 设计储备，P03 有 CANN Bot 案例。P04 的步骤索引已在 CodeAgent Desktop 和 AgentSpace 落地，P05 的产物共创已在 AgentSpace 和码道落地。P01、P06 仍在探索。</p>';
 }
 
 function buildAIModeOverview() {
   const guide = element('div', 'ai-guide mode-guide');
+  const modePatternLinks = m => {
+    const out = [];
+    const seen = new Set();
+    const add = (id, label) => {
+      if (!id || seen.has(id) || hiddenCardIds.has(id) || !id.startsWith('A') || id.startsWith('AP')) return;
+      seen.add(id);
+      out.push([id, label]);
+    };
+    for (const [id, label] of (m.related || [])) add(id, label);
+    for (const item of (m.cases || [])) for (const [id, label] of (item.links || [])) add(id, label);
+    for (const ref of (m.crossDomainRefs || [])) if (ref.link) add(ref.link[0], ref.link[1]);
+    return out;
+  };
+  const digestCards = aiModes.map(m => {
+    const muted = mutedModeIds.has(m.id);
+    const principlesHtml = (m.principles || []).map(text => {
+      const parts = text.split('：');
+      return parts.length > 1 ? `<li><strong>${parts[0]}：</strong>${parts.slice(1).join('：')}</li>` : `<li>${text}</li>`;
+    }).join('');
+    const links = modePatternLinks(m);
+    const linksHtml = links.length
+      ? `<div class="lib-chips">${links.map(([id, label]) => chip(id, label)).join('')}</div>`
+      : `<span style="font-size:12px;color:var(--muted)">暂无独立 GUI 设计模式卡（设计探索中）</span>`;
+    return `<article class="mode-digest-card${muted ? ' is-muted' : ''}" id="mode-${m.code}">
+      <div class="mode-digest-top">
+        <div class="mode-digest-title">
+          <span class="mode-digest-code">${m.code} · ${m.en}</span>
+          <h3>${m.title}</h3>
+        </div>
+        ${modeStatus(m)}
+      </div>
+      <dl class="mode-digest-roles">
+        <div><dt>工作中心</dt><dd>${m.center}</dd></div>
+        <div><dt>开发者角色</dt><dd>${m.human}</dd></div>
+        <div><dt>AI 的工作</dt><dd>${m.agent}</dd></div>
+      </dl>
+      <p class="mode-digest-scene">${m.scene || m.one}</p>
+      <p class="mode-digest-q">典型问题：「${m.question}」</p>
+      <div class="mode-digest-cols">
+        <div>
+          <span class="mode-digest-sub">核心设计原则</span>
+          <ul class="mode-digest-plist">${principlesHtml}</ul>
+        </div>
+        <div class="mode-digest-side">
+          <div>
+            <span class="mode-digest-sub">算子开发典型场景</span>
+            <p>${m.example}</p>
+          </div>
+          ${m.anti?.length ? `<div><span class="mode-digest-sub">边界与常见误用</span><ul class="mode-digest-anti">${m.anti.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
+        </div>
+      </div>
+      <div class="mode-digest-foot">
+        <span class="mode-digest-sub" style="margin:0">配套 GUI 设计模式</span>
+        ${linksHtml}
+      </div>
+    </article>`;
+  }).join('');
+
   guide.innerHTML = `
-    <section class="panel"><span class="guide-label">PART II · INTERACTION MODES</span><h2>围绕工作对象与人机分工，选择交互方式</h2><p>开发者可以在对象上完成局部动作、与 AI 探索问题、委托完整任务、按阶段推进、共同编辑产物，或根据证据评审结果。一条工作流会按任务变化组合多种模式。</p>${aiModeSource()}<div class="mode-reading"><div><strong>工作方式 · P01–P06</strong><p>决定当前围绕什么工作、由谁推进，以及用户如何介入。</p></div><div><strong>设计模式</strong><p>承接规格、阶段状态、调查证据、修改审阅和复测等具体交互。</p></div><div><strong>运行维度</strong><p>异步、主动、并行与授权可叠加到多种工作方式上。</p></div></div></section>
-    <section class="panel"><h2>六种模式：从局部对象到完整目标</h2><p class="section-intro">以下为典型重心，按作用范围和推进方判断；模式之间允许重叠。</p>${modeMapFigure()}<div class="guide-table-wrap"><table class="principles mode-map"><thead><tr><th>模式</th><th>工作中心</th><th>开发者 / AI 分工</th><th>界面重心</th></tr></thead><tbody>${aiModes.map(m=>`<tr${mutedModeIds.has(m.id)?' class="is-muted"':''}><th><a href="#${m.id}">${m.code} ${m.title}</a><br>${modeStatus(m)}</th><td>${m.center}</td><td>${m.human}<br><span>${m.agent}</span></td><td>${m.layout.split('。')[0]}</td></tr>`).join('')}</tbody></table></div></section>
-    <section class="panel"><h2>先看界面重心，再进入具体模式</h2><p class="section-intro">按推进方式分三组：谁在推进，界面重心就落在哪里。</p>${modeSkeletonStrip()}</section>
-        <section class="panel"><h2>模式转场：继承已完成的判断与工作现场</h2><ol class="mode-transitions"><li><strong>升级：P01 → P02</strong><p>局部问题扩展为调查。带入对象锚点、版本、原问题和已有结果。</p></li><li><strong>固化：P02 → P03</strong><p>探索形成可执行目标。整理约束、缺项、验收条件和行动范围。</p></li><li><strong>收敛：P03 / P05 → P06</strong><p>候选进入评审。带入差异、正确性覆盖、运行证据与可比条件。</p></li><li><strong>回写：P06 → 原对象</strong><p>决定落回代码、图或配置。核对目标版本，记录应用范围、状态与验证依据。</p></li></ol><p class="guide-return">P05 可在协作与评审之间反复迭代；补测回到任务执行。切换不要求用户重新描述已确认的上下文。</p></section>
-    <section class="panel"><h2>同一个 Agent 循环，向用户展开不同部分</h2><p class="section-intro">运行循环可以包含上下文组装、规划、调用工具、观察和汇报。界面根据当前模式，决定哪些内容默认可见。</p><div class="guide-table-wrap"><table class="principles mode-map"><thead><tr><th>模式</th><th>默认强调</th><th>按需展开</th></tr></thead><tbody><tr><th>P01 / P02</th><td>发起对象、共享上下文、结果与原对象的联系</td><td>详细计划、执行记录与完整证据</td></tr><tr><th>P03</th><td>计划、阶段进展、阻塞点、人工检查点与验证证据</td><td>原始工具调用与日志</td></tr><tr><th>P04</th><td>阶段输入、依赖、完成条件与变更影响</td><td>阶段内执行细节</td></tr><tr><th>P05</th><td>编辑意图、约束、版本差异与应用范围</td><td>候选生成过程与详细证据</td></tr><tr><th>P06</th><td>比较条件、候选差异、验证证据与决策动作</td><td>完整执行过程</td></tr></tbody></table></div><p class="guide-return">主动发起时，将触发原因和依据放在建议之前；所有模式都保留必要的验证状态。</p></section>
+    <section class="panel"><span class="guide-label">PART II · INTERACTION MODES (P01–P06)</span><h2>围绕工作对象与人机分工，选择交互方式</h2><p>开发者可以在对象上完成局部动作、与 AI 探索问题、委托完整任务、按阶段推进、共同编辑产物，或根据证据评审结果。本页将 P01–P06 整合为一份总体参考，聚焦定位、人机分工、场景与原则；具体界面构成与交互细节请进入下方配套设计模式卡查看。</p>${aiModeSource()}<div class="mode-reading"><div><strong>工作方式 · P01–P06</strong><p>决定当前围绕什么工作、由谁推进，以及用户如何介入。</p></div><div><strong>设计模式 · A01–A06</strong><p>承接上下文入口、挂起澄清、小队协作、Subagent、Workflow 与产物共创等具体界面交互。</p></div><div><strong>运行维度</strong><p>异步、主动、并行与授权可叠加到多种工作方式上。</p></div></div></section>
+    <section class="panel"><h2>六种模式：从局部对象到完整目标</h2><p class="section-intro">以下为典型重心，按作用范围和推进方判断；点击模式名称可直达本页下方对应条目。</p>${modeMapFigure()}<div class="guide-table-wrap"><table class="principles mode-map"><thead><tr><th>模式</th><th>工作中心</th><th>开发者 / AI 分工</th><th>适用场景</th></tr></thead><tbody>${aiModes.map(m=>`<tr${mutedModeIds.has(m.id)?' class="is-muted"':''}><th><a href="#${m.id}" data-jump="mode-${m.code}">${m.code} ${m.title}</a><br>${modeStatus(m)}</th><td>${m.center}</td><td>${m.human}<br><span>${m.agent}</span></td><td>${m.when}</td></tr>`).join('')}</tbody></table></div></section>
+    <section class="panel"><h2>P01–P06 交互模式定义与核心原则</h2><p class="section-intro">按「原位执行 → 上下文协作 → 任务委托 → 流程引导 → 产物共创 → 评审决策」整合六种模式的场景定义、设计原则与配套设计模式入口；与具体设计模式对应的条目可直接打开案例。</p><div class="mode-digest-list">${digestCards}</div></section>
+    <section class="panel"><h2>模式转场与信息展开原则</h2><ol class="mode-transitions"><li><strong>升级：P01 → P02</strong><p>局部问题扩展为调查。带入对象锚点、版本、原问题和已有结果。</p></li><li><strong>固化：P02 → P03</strong><p>探索形成可执行目标。整理约束、缺项、验收条件和行动范围。</p></li><li><strong>收敛：P03 / P05 → P06</strong><p>候选进入评审。带入差异、正确性覆盖、运行证据与可比条件。</p></li><li><strong>回写：P06 → 原对象</strong><p>决定落回代码、图或配置。核对目标版本，记录应用范围、状态与验证依据。</p></li></ol><div class="guide-table-wrap" style="margin-top:20px"><table class="principles mode-map"><thead><tr><th>模式</th><th>默认强调</th><th>按需展开</th></tr></thead><tbody><tr><th>P01 / P02</th><td>发起对象、共享上下文、结果与原对象的联系</td><td>详细计划、执行记录与完整证据</td></tr><tr><th>P03</th><td>计划、阶段进展、阻塞点、人工检查点与验证证据</td><td>原始工具调用与日志</td></tr><tr><th>P04</th><td>步骤顺序、实际执行位置、待办与下一步</td><td>所选步骤的记录、前置条件与变更影响</td></tr><tr><th>P05</th><td>编辑意图、约束、版本差异与应用范围</td><td>候选生成过程与详细证据</td></tr><tr><th>P06</th><td>比较条件、候选差异、验证证据与决策动作</td><td>完整执行过程</td></tr></tbody></table></div><p class="guide-return">P05 可在协作与评审之间反复迭代；补测回到任务执行。切换不要求用户重新描述已确认的上下文。</p></section>
   `;
+  for (const link of guide.querySelectorAll('[data-jump]')) {
+    link.addEventListener('click', event => {
+      const target = guide.querySelector('#' + link.dataset.jump);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
   return guide;
 }
 
@@ -5643,7 +5737,7 @@ function buildAIMode(card) {
       </div>`
     : '';
   const crossRefHtml = card.crossDomainRefs?.length
-    ? `<p class="section-intro">以下交互源自其他领域的 GUI 产物共创实践，当前并非算子开发实景案例；此处抽离通用机制并标注向算子开发迁移的潜在载体，待有真实算子场景验证后再沉淀为独立设计模式卡。</p>
+    ? `<p class="section-intro">以下案例展示产品中已落地的交互，并说明它们可以用于哪些算子开发场景。</p>
        <div class="cross-ref-grid">${card.crossDomainRefs.map(ref => `
         <article class="cross-ref-card">
           <div class="cross-ref-head"><span class="cross-ref-tag">${ref.tag}</span><h3>${ref.title}</h3><span class="cross-ref-meta">${ref.source}</span></div>
@@ -5745,13 +5839,13 @@ const tuiPages = [
     one:'按终端能力在内置 PUA 切图、高级字符码与基础 ASCII 间整套自动降级，保持等宽单元与语义恒定。'}
 ];
 
-// 原有卡片在 cards 中维护；GUI 交互模式在 aiModes 中维护，设计模式卡位于其后；TUI 内容在 tuiPages 中维护。
+const hiddenCardIds = new Set(['A_TEAM']);
+// 原有卡片在 cards 中维护；GUI 交互模式整合于 aiModeOverview（P00），设计模式卡位于其后；TUI 内容在 tuiPages 中维护。
 const reviewPages = [
   domainIntro,
-  ...cards.filter(card => card.id.startsWith('T')),
+  ...cards.filter(card => card.id.startsWith('T') && !hiddenCardIds.has(card.id)),
   aiModeOverview,
-  ...aiModes,
-  ...cards.filter(card => card.id.startsWith('A')),
+  ...cards.filter(card => card.id.startsWith('A') && !hiddenCardIds.has(card.id)),
   ...tuiPages
 ];
 
@@ -5775,16 +5869,20 @@ const ICONS = {
 function icon(name) {
   return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 }
-const mutedModeIds = new Set(['AP01', 'AP04', 'AP06']);
-const pageById = id => reviewPages.find(page => page.id === id);
+const mutedModeIds = new Set(['AP01', 'AP06']);
+const pageById = id => reviewPages.find(page => page.id === id) || aiModes.find(mode => mode.id === id);
 function chip(id, label) {
+  if (hiddenCardIds.has(id)) return '';
   const page = pageById(id);
+  if (!page) return '';
   const isAi = id.startsWith('A') || page?.channel === 'tui';
   const muted = mutedModeIds.has(id) ? ' is-muted' : '';
   return `<a class="chip-link${isAi ? ' ai' : ''}${muted}" href="#${id}"><b>${navCode(page) || id}</b>${label ?? page.title}</a>`;
 }
 function codeChip(id) {
+  if (hiddenCardIds.has(id)) return '';
   const page = pageById(id);
+  if (!page) return '';
   const isAi = id.startsWith('A') || page?.channel === 'tui';
   const muted = mutedModeIds.has(id) ? ' is-muted' : '';
   return `<a class="code-chip${isAi ? ' ai' : ''}${muted}" href="#${id}" title="${page.title}">${navCode(page) || id}</a>`;
@@ -5890,7 +5988,7 @@ function heroArt(card) {
       `<text x="34" y="188" font-family="${SANS}" font-size="9" fill="${INK}" fill-opacity=".6">局部对象</text>`,
       `<text x="306" y="188" text-anchor="end" font-family="${SANS}" font-size="9" fill="${INK}" fill-opacity=".6">完整目标</text>`,
       `<rect x="46" y="38" width="252" height="124" fill="none" stroke="${VIOLET}" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="3 3"/>`,
-      `<text x="52" y="51" font-family="${MONO}" font-size="8.5" fill="${VIOLET}">P04 阶段骨架</text>`,
+      `<text x="52" y="51" font-family="${MONO}" font-size="8.5" fill="${VIOLET}">P04 流程引导</text>`,
       `<path d="M126 108L188 126L272 136" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 3"/>`,
       `<path d="M70 138Q96 116 126 108Q196 76 246 64Q284 92 272 136" fill="none" stroke="${VIOLET}" stroke-width="1.3"/>`);
     for (const [code, [x, y]] of Object.entries(pts)) {
@@ -6053,7 +6151,7 @@ function heroArt(card) {
         box(196, 62, 96, 16, {fill: VIOLET, fo: .1, stroke: VIOLET, so: .85}), `<circle cx="204" cy="70" r="2.2" fill="${OR}"/>`, bar(211, 70, 44, VIOLET, .9, 1.8), bar(266, 70, 18, VIOLET, .4, 1.8),
         box(196, 86, 96, 54, {fill: '#FFFFFF', so: .4}), bar(204, 98, 66, INK, .45, 1.8), bar(204, 110, 78, INK, .25, 1.6), bar(204, 120, 58, VIOLET, .85, 1.6), bar(204, 130, 48, INK, .22, 1.6),
         box(196, 152, 96, 18, {fill: '#FFFFFF', so: .38}), bar(204, 161, 44, INK, .22, 1.6), `<rect x="276" y="156" width="10" height="10" fill="${VIOLET}" fill-opacity=".85"/>`);
-    } else if (id === 'A06') {
+    } else if (id === 'A05') {
       // Clean abstract preview canvas: element/marquee selection with corner handles + floating comment bubble
       s.push(
         bar(32, 42, 48, INK, .35, 2),
@@ -6083,7 +6181,7 @@ function heroArt(card) {
         bar(230, 107, 48, INK, .28, 1.6), bar(230, 115, 36, INK, .2, 1.6),
         box(254, 123, 26, 9, {fill: VIOLET, fo: .92, stroke: VIOLET, so: 1}), bar(260, 127.5, 14, '#FFFFFF', .95, 1.5)
       );
-    } else if (id === 'A07') {
+    } else if (id === 'A06') {
       // Single-window Markdown preview (left: review mode + inline highlighted spans) + Review panel (right: version switcher + comments + AI one-click fix)
       s.push(
         `<path d="M182 30V184" stroke="${INK}" stroke-opacity=".2"/>`,
@@ -6119,7 +6217,7 @@ function heroArt(card) {
         // Dotted anchor connectors from MD highlights to right comment cards
         `<path d="M144 87C168 87 170 79 192 79M118 144C154 144 164 121 192 121" fill="none" stroke="${VIOLET}" stroke-opacity=".65" stroke-width="1" stroke-dasharray="2.5 2.5"/>`
       );
-    } else if (id === 'A05') {
+    } else if (id === 'A04') {
       // Pinned top multi-stage/multi-step Workflow index bar + status dots pill + focused step trace stream
       s.push(
         box(20, 30, 280, 44, {fill: '#FFFFFF', so: .22}),
@@ -6151,7 +6249,7 @@ function heroArt(card) {
         // Bottom composer
         box(34, 160, 252, 16, {fill: '#FFFFFF', so: .38}), bar(44, 168, 72, INK, .22, 1.6), `<circle cx="274" cy="168" r="4" fill="${INK}" fill-opacity=".2"/>`
       );
-    } else if (id === 'A03') {
+    } else if (id === 'A_TEAM') {
       // Agent Team: Lead Agent task dispatch card + in-stream member execution cards + convergence card
       s.push(
         // Lead Agent dispatch card at top of stream
@@ -6174,7 +6272,7 @@ function heroArt(card) {
         box(32, 152, 256, 24, {fill: '#FFFFFF', stroke: INK, so: .45}),
         `<circle cx="44" cy="164" r="4.5" fill="${VIOLET}"/>`, bar(54, 160, 74, INK, .5, 1.8), bar(54, 168, 168, INK, .24, 1.5)
       );
-    } else if (id === 'A04') {
+    } else if (id === 'A03') {
       // Subagent on-demand drawer: Left concise main chat with compact status/duration pills -> Right tool panel with L1 Subagent tab + L2 opened subagent tabs
       s.push(
         `<path d="M168 30V184" stroke="${INK}" stroke-opacity=".28"/>`,
@@ -6361,24 +6459,24 @@ function heroArt(card) {
 const PRINCIPLE_COLORS = {'01':['#B04E31','#FCE9E1','#FADFD2'], '02':['#86690A','#FAF3D2','#F8F0D2'], '03':['#2C6CAE','#E3EEFA','#DDEAF8'], '04':['#4C7A22','#E9F1DC','#E5F0D8'], '05':['#6B5BD2','#EEEAFB','#E4DEF9']};
 const pcStyle = n => `--pc:${PRINCIPLE_COLORS[n][0]};--pt:${PRINCIPLE_COLORS[n][1]}`;
 const toolIds = reviewPages.filter(card => card.id.startsWith('T')).map(card => card.id);
-const uiIds = cards.filter(card => card.id.startsWith('A')).map(card => card.id);
+const uiIds = cards.filter(card => card.id.startsWith('A') && !hiddenCardIds.has(card.id)).map(card => card.id);
 const tuiPatternIds = tuiPages.filter(card => card.id !== 'C00').map(card => card.id);
 const domainPrinciples = [
   {n:'01', icon:'target', title:'对象明确，上下文一致', text:'让用户知道正在查看、分析或修改什么。对象标识、选择范围、版本和运行条件应与当前任务一致，变化后及时更新其影响。',
     tool:['搜索结果、画布高亮与详情面板对应同一节点，统计明确属于全局还是选区。', [['T02','复合搜索'],['T06','选区统计']]],
-    ai:['GUI 唤起会话自动绑定当前视图或选区，产物选区编辑与文件检视将批注锚定到对象与版本，挂起澄清显式标出缺失约束，小队派发与子智能体明确职责归属；TUI 遵循「状态先于内容」与「表现降级、含义不降级」。', [['A01','上下文协作式AI交互入口'],['A02','任务挂起澄清与确认'],['A05','Workflow顶部索引与步骤切换'],['A03','Agent Team分层协作与验收'],['A04','Subagent执行与按需查看'],['A06','产物选区编辑与批注改写'],['A07','产物文件检视与AI修复'],['C01','常驻指令台'],['C04','字形状态语言'],['C09','图标三级降级']]]},
+    ai:['GUI 唤起会话自动绑定当前视图或选区，产物选区编辑与文件检视将批注锚定到对象与版本，挂起澄清显式标出缺失约束，小队派发与子智能体明确职责归属；TUI 遵循「状态先于内容」与「表现降级、含义不降级」。', [['A01','上下文协作式AI交互入口'],['A02','任务挂起澄清与确认'],['A04','Workflow顶部索引与步骤切换'],['A_TEAM','Agent Team分层协作与验收'],['A03','Subagent执行与按需查看'],['A05','产物选区编辑与批注改写'],['A06','产物文件检视与AI修复'],['C01','常驻指令台'],['C04','字形状态语言'],['C09','图标三级降级']]]},
   {n:'02', icon:'layers', title:'按任务渐进展开，降低判断负担', text:'先提供定位和决策需要的信息，再按需展开属性、明细与原始记录。信息密度随用户当前任务调整，关键缺项始终可见。',
     tool:['梳理执行关系时聚焦通路，核对数据属性时再展开 Tensor 与节点详情。', [['T01','画布聚焦'],['T03','差异定位'],['T08','依赖层级'],['T07','区域下钻']]],
-    ai:['GUI 轻改就地完成、复杂诉求再发给 AI，澄清面板结构化收口必选项，Subagent 默认仅在主对话流留精简状态与耗时条、点开再进右侧面板；TUI 遵循「意图先于导航」与字符网格留白分层。', [['A02','任务挂起澄清与确认'],['A05','Workflow顶部索引与步骤切换'],['A04','Subagent执行与按需查看'],['A06','产物选区编辑与批注改写'],['A07','产物文件检视与AI修复'],['C01','常驻指令台'],['C03','会话舱 · 分组列表'],['C08','字符码装饰体系']]]},
+    ai:['GUI 轻改就地完成、复杂诉求再发给 AI，澄清面板结构化收口必选项，Subagent 默认仅在主对话流留精简状态与耗时条、点开再进右侧面板；TUI 遵循「意图先于导航」与字符网格留白分层。', [['A02','任务挂起澄清与确认'],['A04','Workflow顶部索引与步骤切换'],['A03','Subagent执行与按需查看'],['A05','产物选区编辑与批注改写'],['A06','产物文件检视与AI修复'],['C01','常驻指令台'],['C03','会话舱 · 分组列表'],['C08','字符码装饰体系']]]},
   {n:'03', icon:'undo', title:'操作有反馈，控制可恢复', text:'每次操作都让用户看见当前状态、作用范围和下一步。区分预览、选中、锁定与应用，并提供符合实际能力的退出、重试或恢复方式。',
     tool:['悬浮用于预览，点击用于持续观察；锁定和解锁时清楚反馈关联状态。', [['T05','锁定与切换'],['T01','通路状态']]],
-    ai:['GUI 局部选区与批量修订产出独立候选差异，任务挂起同步切换「等待用户输入」，顶部 Workflow 索引条与小队卡片实时外显每步状态；TUI 遵循「焦点始终可感知」，全键盘可达并一键返回。', [['A02','任务挂起澄清与确认'],['A05','Workflow顶部索引与步骤切换'],['A03','Agent Team分层协作与验收'],['A06','产物选区编辑与批注改写'],['A07','产物文件检视与AI修复'],['C02','发送即下钻'],['C06','焦点感知与键盘导航'],['C07','情境快捷键栏']]]},
+    ai:['GUI 局部选区与批量修订产出独立候选差异，任务挂起同步切换「等待用户输入」，顶部 Workflow 索引条与小队卡片实时外显每步状态；TUI 遵循「焦点始终可感知」，全键盘可达并一键返回。', [['A02','任务挂起澄清与确认'],['A04','Workflow顶部索引与步骤切换'],['A_TEAM','Agent Team分层协作与验收'],['A05','产物选区编辑与批注改写'],['A06','产物文件检视与AI修复'],['C02','发送即下钻'],['C06','焦点感知与键盘导航'],['C07','情境快捷键栏']]]},
   {n:'04', icon:'link', title:'关联连续，切换不丢失工作现场', text:'在视图、分析步骤和交互模式之间切换时，保留必要的选区、对象关系与判断依据。一对多关系可以逐项核对，映射缺失时说明可继续检查的范围。',
     tool:['代码、计算图和泳道跟随关联对象切换；从控制流下钻后仍能辨认所处路径。', [['T05','联动视图'],['T04','执行路径下钻']]],
-    ai:['GUI 唤起分析保留原视图，顶部 Workflow 索引条与右侧 Subagent 面板随时切回不打断主对话流，澄清面板紧贴输入框上方不遮挡历史推理；TUI 遵循「外壳退后，原生在前」。', [['A01','上下文协作式AI交互入口'],['A02','任务挂起澄清与确认'],['A05','Workflow顶部索引与步骤切换'],['A04','Subagent执行与按需查看'],['A07','产物文件检视与AI修复'],['C02','发送即下钻'],['C05','注意力召回队列']]]},
+    ai:['GUI 唤起分析保留原视图，顶部 Workflow 索引条与右侧 Subagent 面板随时切回不打断主对话流，澄清面板紧贴输入框上方不遮挡历史推理；TUI 遵循「外壳退后，原生在前」。', [['A01','上下文协作式AI交互入口'],['A02','任务挂起澄清与确认'],['A04','Workflow顶部索引与步骤切换'],['A03','Subagent执行与按需查看'],['A06','产物文件检视与AI修复'],['C02','发送即下钻'],['C05','注意力召回队列']]]},
   {n:'05', icon:'check', title:'证据匹配结论，结果能够复核', text:'区分观察事实、解释假设与验证结果。读数有单位和范围，比较有一致口径，结论注明适用条件，并能追溯到对应记录。',
     tool:['测距对应明确端点，统计对应明确选区，图差异对应确定的两份产物。', [['T06','测距与统计'],['T03','计算图差异'],['T09','时刻与事件']]],
-    ai:['GUI 批量修复建立「检视意见 ↔ 改动」映射，任务澄清与小队汇总固化结构化回执，Workflow 各步与 Subagent 均可随时追溯工具日志；TUI 外壳统一汇总跨模型会话与成本花费。', [['A02','任务挂起澄清与确认'],['A05','Workflow顶部索引与步骤切换'],['A03','Agent Team分层协作与验收'],['A04','Subagent执行与按需查看'],['A07','产物文件检视与AI修复'],['C00','多 Agent 终端工作台']]]}
+    ai:['GUI 批量修复建立「检视意见 ↔ 改动」映射，任务澄清与小队汇总固化结构化回执，Workflow 各步与 Subagent 均可随时追溯工具日志；TUI 外壳统一汇总跨模型会话与成本花费。', [['A02','任务挂起澄清与确认'],['A04','Workflow顶部索引与步骤切换'],['A_TEAM','Agent Team分层协作与验收'],['A03','Subagent执行与按需查看'],['A06','产物文件检视与AI修复'],['C00','多 Agent 终端工作台']]]}
 ];
 
 const tuiCorePrinciples = [
@@ -6409,11 +6507,11 @@ function buildDomainIntro() {
     return `<tr style="${pcStyle(principle.n)}"><th scope="row"><span class="cov-n">${principle.n}</span>${principle.title.split('，')[0]}</th>${toolIds.map(cell).join('')}<td class="cov-gap"></td>${uiIds.map(cell).join('')}<td class="cov-gap"></td>${tuiPatternIds.map(cell).join('')}</tr>`;
   }).join('');
   const steps = [
-    ['target', '明确对象', '正在看哪个算子、节点、代码或运行结果？', ['T02', 'A01', 'A06', 'C01']],
-    ['search', '定位问题', '问题位于哪段路径、结构或时间范围？', ['T01', 'T04', 'T07', 'T08', 'A04', 'A05', 'C04']],
-    ['link', '关联证据', '图、代码、日志与指标之间能否相互核对？', ['T05', 'T09', 'A01', 'A03', 'C03']],
-    ['play', '执行操作', '下一步做什么，影响哪些对象，如何恢复？', ['A02', 'A03', 'A05', 'A06', 'A07', 'C02', 'C05']],
-    ['check', '验证结果', '当前结论由什么支持，是否满足任务要求？', ['T03', 'T06', 'A03', 'A07']]
+    ['target', '明确对象', '正在看哪个算子、节点、代码或运行结果？', ['T02', 'A01', 'A05', 'C01']],
+    ['search', '定位问题', '问题位于哪段路径、结构或时间范围？', ['T01', 'T04', 'T07', 'T08', 'A03', 'A04', 'C04']],
+    ['link', '关联证据', '图、代码、日志与指标之间能否相互核对？', ['T05', 'T09', 'A01', 'A_TEAM', 'C03']],
+    ['play', '执行操作', '下一步做什么，影响哪些对象，如何恢复？', ['A02', 'A_TEAM', 'A04', 'A05', 'A06', 'C02', 'C05']],
+    ['check', '验证结果', '当前结论由什么支持，是否满足任务要求？', ['T03', 'T06', 'A_TEAM', 'A06']]
   ];
   guide.innerHTML = `
     <ul class="overview-toc" aria-label="本页目录">
@@ -6435,14 +6533,13 @@ function buildDomainIntro() {
         </div>
         <div class="lib-block is-ai">
           <div class="lib-head"><div><span class="lib-kicker">AI 辅助 · 设计模式</span><h3>明确意图、掌握过程、验收结果</h3></div><strong class="lib-count">${uiIds.length + tuiPatternIds.length}</strong></div>
-          <p>按交互形态分为 GUI（${uiIds.length}）与 TUI（${tuiPatternIds.length}）两条分支，沉淀上下文协作、任务委托、产物共创与多 Agent 终端工作台的具体设计模式。</p>
+          <p>按交互形态分为 GUI（${uiIds.length}）与 TUI（${tuiPatternIds.length}）两条分支，收录上下文协作、任务委托、流程引导、产物共创与多 Agent 终端工作台的设计模式。</p>
           <span class="lib-sub">GUI · 设计模式 · ${uiIds.length}</span>
           <div class="lib-chips">${uiIds.map(id => chip(id)).join('')}</div>
           <span class="lib-sub">TUI · 设计模式 · ${tuiPatternIds.length}</span>
           <div class="lib-chips">${tuiPatternIds.map(id => chip(id)).join('')}</div>
           <div class="lib-aux">
-            <span class="lib-sub">配套交互模式与总览（不计入设计模式）</span>
-            <div class="lib-chips">${aiModes.map(mode => chip(mode.id)).join('')}</div>
+            <span class="lib-sub">配套总览（不计入设计模式）</span>
             <div class="lib-chips">${chip('AI-MODES')}${chip('C00')}</div>
           </div>
           <p class="lib-foot">GUI：P02（AscendC Toolkit 落地 / PyPTO Toolkit 储备）、P03（CANN Bot 落地），其余为设计探索；TUI：CANNBot CLI 多 Agent 终端工作台模式沉淀。</p>
@@ -6522,7 +6619,7 @@ function buildDomainIntro() {
 
     <section class="panel" id="ai-overview">
       <h2>AI 辅助总览：从原则到模式与问题入口</h2>
-      <p class="section-intro">AI 辅助按交互形态分为 GUI 与 TUI 两条分支：GUI 包含六种交互模式与七张设计模式卡（上下文协作式 A01、任务委托式 A02–A05、产物共创式 A06–A07）；TUI 围绕 CANNBot CLI 多 Agent 终端工作台整理总览与九张终端设计模式。</p>
+      <p class="section-intro">AI 辅助按交互形态分为 GUI 与 TUI 两条分支：GUI 包含六种交互模式（整合于 A00）与六张设计模式卡（上下文协作式 A01、任务委托式 A02–A03、流程引导式 A04、产物共创式 A05–A06）；TUI 围绕 CANNBot CLI 多 Agent 终端工作台整理总览与九张终端设计模式。</p>
       <div class="hub">
         <div class="hub-tier">
           <div class="hub-label"><span class="hub-layer">L1 · 原则</span><h3>四个体验维度</h3><p>约束所有 AI 交互</p><a class="hub-all" href="#AI-PRINCIPLES" data-jump="ai-principles">回看设计原则 ↑</a></div>
@@ -6533,8 +6630,8 @@ function buildDomainIntro() {
           <div class="hub-grid cols-3">${aiModes.map(mode => `<a class="hub-tile mode${mutedModeIds.has(mode.id) ? ' is-muted' : ''}" href="#${mode.id}"><span class="sk-card">${modeSkeleton(mode.code)}</span><span class="hub-code">${mode.code} · ${mode.en}</span><strong>${mode.title}</strong>${modeStatus(mode)}<span>工作中心 · ${mode.center}</span></a>`).join('')}</div>
         </div>
         <div class="hub-tier">
-          <div class="hub-label"><span class="hub-layer">L3 · GUI 设计模式</span><h3>七张设计模式卡</h3><p>按交互模式分为上下文协作式、任务委托式与产物共创式</p></div>
-          <div class="hub-stages cols-3">${uiStages.map(([stage, ids], i) => `<div class="hub-stage"><div class="hub-stage-head"><span>0${i + 1}</span>${stage}</div>${ids.map(id => { const page = pageById(id); return `<a class="hub-tile ui" href="#${id}"><span class="hub-code">${id}</span><strong>${page.title}</strong><span>${page.surface}</span></a>`; }).join('')}</div>`).join('')}</div>
+          <div class="hub-label"><span class="hub-layer">L3 · GUI 设计模式</span><h3>六张设计模式卡</h3><p>按上下文协作、任务委托、流程引导与产物共创分组</p></div>
+          <div class="hub-stages">${uiStages.map(([stage, ids], i) => `<div class="hub-stage"><div class="hub-stage-head"><span>0${i + 1}</span>${stage}</div>${ids.map(id => { const page = pageById(id); return `<a class="hub-tile ui" href="#${id}"><span class="hub-code">${id}</span><strong>${page.title}</strong><span>${page.surface}</span></a>`; }).join('')}</div>`).join('')}</div>
         </div>
         <div class="hub-tier">
           <div class="hub-label"><span class="hub-layer">L4 · TUI 设计模式</span><h3>九张终端设计模式卡</h3><p>CANNBot CLI 多 Agent 工作台</p><a class="hub-all" href="#C00">查看 TUI 总览 →</a></div>
@@ -6559,16 +6656,16 @@ function buildDomainIntro() {
 const aiPrinciples = [
   {n:'01', icon:'eye', name:'可感知', en:'Perceivable', ask:'AI 现在在做什么？', purpose:'让开发者知道 AI 正在做什么。', domain:['01', '03'],
     points:[['对象明确', '当前算子、选区、版本与输入来源可见。'], ['状态真实', '区分等待、执行、失败和未执行，及时反馈变化。'], ['重点突出', '优先呈现阶段结果、阻塞项和需要用户处理的事项。']],
-    example:'编译失败时展示失败阶段与日志入口，后续运行和精度校验保持“未执行”；Workflow 吸顶索引条与选区批注同步标明真实状态与作用范围。', links:[['A05', 'Workflow顶部索引与步骤切换'], ['A06', '产物选区编辑与批注改写'], ['AP03', '任务委托']], viz:'stages', vizLabel:'示意 · 编译失败'},
+    example:'编译失败时展示失败阶段与日志入口，后续运行和精度校验保持“未执行”；Workflow 吸顶索引条与选区批注同步标明真实状态与作用范围。', links:[['A04', 'Workflow顶部索引与步骤切换'], ['A05', '产物选区编辑与批注改写'], ['AP03', '任务委托']], viz:'stages', vizLabel:'示意 · 编译失败'},
   {n:'02', icon:'bulb', name:'可理解', en:'Understandable', ask:'它为什么这样判断？', purpose:'让开发者理解判断依据与下一步。', domain:['02', '05'],
     points:[['结论分层', '区分观察事实、原因假设与行动建议。'], ['解释相关', '围绕当前问题说明为什么这样判断、修改会影响什么。'], ['缺口清楚', '说明尚缺什么信息，以及下一步要验证什么。']],
-    example:'首次观察到精度偏差的位置标为调查起点；Agent Team 分三层呈现分工与依据，AI 批量修订建立每条检视意见与改动的映射。', links:[['A01', '上下文协作式AI交互入口'], ['A03', 'Agent Team分层协作与验收'], ['A07', '产物文件检视与AI修复']], viz:'claims', vizLabel:'示意 · 结论分层'},
+    example:'首次观察到精度偏差的位置标为调查起点；Agent Team 分三层呈现分工与依据，AI 批量修订建立每条检视意见与改动的映射。', links:[['A01', '上下文协作式AI交互入口'], ['A_TEAM', 'Agent Team分层协作与验收'], ['A06', '产物文件检视与AI修复']], viz:'claims', vizLabel:'示意 · 结论分层'},
   {n:'03', icon:'sliders', name:'可控制', en:'Controllable', ask:'我能在哪里介入？', purpose:'让开发者能介入、调整并恢复工作。', domain:['03', '04'],
     points:[['边界明确', '约定读取、修改、运行与应用的范围及预算。'], ['介入适时', '支持补充约束、调整方向和审阅差异，关键分歧再请求决定。'], ['恢复可预期', '暂停、取消、重试与撤销的作用和保留结果清楚可见。']],
-    example:'通过框选与锁定限定 AI 读写边界，在关键节点挂起澄清或按需点开右侧 Subagent 面板核查子任务，再逐项采纳或撤销。', links:[['A02', '任务挂起澄清与确认'], ['A04', 'Subagent执行与按需查看'], ['A06', '产物选区编辑与批注改写']], viz:'authority', vizLabel:'示意 · 授权范围与控制'},
+    example:'通过框选与锁定限定 AI 读写边界，在关键节点挂起澄清或按需点开右侧 Subagent 面板核查子任务，再逐项采纳或撤销。', links:[['A02', '任务挂起澄清与确认'], ['A03', 'Subagent执行与按需查看'], ['A05', '产物选区编辑与批注改写']], viz:'authority', vizLabel:'示意 · 授权范围与控制'},
   {n:'04', icon:'shield', name:'可信任', en:'Trustworthy', ask:'这个结论能用吗？', purpose:'让结论有证据，信任有边界。', domain:['05'],
     points:[['证据可追溯', '结论关联代码版本、输入条件、测试与运行记录。'], ['验证分层', '分别表达生成、编译、正确性和性能结果，标明未测范围。'], ['比较有口径', '核对环境与测量条件；条件变化后标记过期结果并补测。']],
-    example:'候选耗时降低后，仍要核对正确性覆盖、输入与环境是否可比，并将 Agent Team 交付清单与每处修订追溯回对应子任务与版本。', links:[['A03', 'Agent Team分层协作与验收'], ['A07', '产物文件检视与AI修复']], viz:'ladder', vizLabel:'示意 · 验证阶梯'}
+    example:'候选耗时降低后，仍要核对正确性覆盖、输入与环境是否可比，并将 Agent Team 交付清单与每处修订追溯回对应子任务与版本。', links:[['A_TEAM', 'Agent Team分层协作与验收'], ['A06', '产物文件检视与AI修复']], viz:'ladder', vizLabel:'示意 · 验证阶梯'}
 ];
 
 const principleViz = {
@@ -6591,7 +6688,7 @@ const principleViz = {
     <div class="ld-check"><span>输入一致</span><span>设备一致</span><span class="warn">计时口径待核对</span></div></div>`
 };
 
-const uiStages = [['上下文协作式（P02）', ['A01']], ['任务委托式（P03）', ['A02', 'A03', 'A04', 'A05']], ['产物共创式（P05）', ['A06', 'A07']]];
+const uiStages = [['上下文协作式（P02）', ['A01']], ['任务委托式（P03）', ['A02', 'A_TEAM', 'A03']], ['流程引导式（P04）', ['A04']], ['产物共创式（P05）', ['A05', 'A06']]].map(([name, ids]) => [name, ids.filter(id => !hiddenCardIds.has(id))]);
 
 /* ---------- immersive cover ---------- */
 function buildCover() {
@@ -6704,7 +6801,7 @@ function modeSkeleton(code) {
 
 const modeGroups = [
   {title:'探索型协作', sub:'人主导，结论回到原对象', codes:['P01', 'P02']},
-  {title:'委托型协作', sub:'Agent 主导，阶段与验收可见', codes:['P03', 'P04']},
+  {title:'任务与流程', sub:'委托整项任务，或按步骤参与', codes:['P03', 'P04']},
   {title:'收敛型协作', sub:'围绕产物迭代，凭证据做决定', codes:['P05', 'P06']}
 ];
 function modeSkeletonStrip() {
@@ -6718,11 +6815,10 @@ function modeSkeletonStrip() {
 /* ---------- mode map ---------- */
 function modeMapFigure() {
   const INK = '#191A1B', V = '#6B5BD2', SANS = '-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif', MONO = 'JetBrains Mono,SFMono-Regular,Menlo,monospace';
-  const nodes = {P01:[190, 462, '原位执行', 'below'], P02:[345, 400, '上下文协作', 'below'], P05:[505, 335, '产物共创', 'below'], P04:[690, 292, '流程引导', 'below'], P03:[835, 142, '任务委托', 'left'], P06:[835, 462, '评审决策', 'below']};
+  const nodes = {P01:[190, 462, '原位执行', 'below'], P02:[345, 400, '上下文协作', 'below'], P05:[505, 335, '产物共创', 'below'], P04:[690, 330, '流程引导', 'below'], P03:[835, 142, '任务委托', 'left'], P06:[835, 462, '评审决策', 'below']};
   const tag = (x, y, t) => `<g><rect x="${x - 26}" y="${y - 12}" width="52" height="24" fill="#FAFAFA" stroke="${V}" stroke-width="1"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="${SANS}" font-size="13" fill="${V}">${t}</text></g>`;
-  const highlight = new Set(['P02', 'P03', 'P05']);
   const node = (code, [x, y, label, pos]) => {
-    const hi = highlight.has(code);
+    const hi = !mutedModeIds.has('A' + code);
     const halo = hi ? `<circle cx="${x}" cy="${y}" r="42" fill="${V}" fill-opacity=".08" stroke="${V}" stroke-opacity=".3" stroke-width="1"/>` : '';
     const circle = hi
       ? `<circle cx="${x}" cy="${y}" r="34" fill="${V}" stroke="${V}" stroke-width="1.5"/>`
@@ -6762,7 +6858,7 @@ function modeMapFigure() {
     ${path('M537 350L801 448', 'dash')}
     ${Object.entries(nodes).map(([code, n]) => node(code, n)).join('')}
     ${tag(262, 406, '升级')}${tag(588, 214, '固化')}${tag(906, 300, '收敛')}${tag(600, 506, '回写')}
-  </svg></div><figcaption>紫色高亮节点（P02、P03、P05）为当前已有落地案例、设计储备或跨领域参考的重点模式，虚线灰节点（P01、P04、P06）为待探索模式；紫色实线为典型路径转场，灰色虚线为经由产物共创的迭代路径；浅紫区域为由 Agent 主导、面向完整目标的工作。</figcaption></figure>`;
+  </svg></div><figcaption>紫色节点有产品案例或设计参考，灰色虚线节点仍在探索。P04 位于中线，流程既可由人逐步操作，也可由 Agent 执行。实线箭头表示典型转场，虚线箭头表示经由产物共创的迭代路径。</figcaption></figure>`;
 }
 
 /* ---------- trust rings ---------- */
@@ -7761,7 +7857,7 @@ function buildVisualSpec() {
 }
 
 const anatomyExamples = {
-  A03:{layout:'rows', groups:[['算子 · Softmax','输入 / 输出 · 动态 batch'],['dtype · FP16','归约轴 · 最后一维 · AI 建议','目标平台 · 待确认'],['参考实现 · 待提供','精度验收条件 · 待确认']], actions:['编辑规格','确认规格']}
+  A_TEAM:{layout:'rows', groups:[['算子 · Softmax','输入 / 输出 · 动态 batch'],['dtype · FP16','归约轴 · 最后一维 · AI 建议','目标平台 · 待确认'],['参考实现 · 待提供','精度验收条件 · 待确认']], actions:['编辑规格','确认规格']}
 };
 
 const vectorAnatomy = {
@@ -8909,6 +9005,121 @@ function buildContextDemo(kind) {
   return figure;
 }
 
+function contextEntryPlot(kind) {
+  const V = '#6B5BD2', VL = '#EEEAFB', INK = '#191A1B', M = '#6E717A', LN = '#DCDDE3', RED = '#C94B38', REDL = '#FDF2F0', AMB = '#B8741E', AMBL = '#FFF8EB';
+  const box = (x, y, w, h, f = '#fff', s = LN, r = 4, dash = '') =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+  const txt = (x, y, t, c = INK, sz = 10, fw = 500, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${fw}" font-family="var(--f-sans)" text-anchor="${anc}">${t}</text>`;
+  const mono = (x, y, t, c = M, sz = 9.2, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-family="var(--f-mono)" text-anchor="${anc}">${t}</text>`;
+  const cursor = (x, y, click = true) =>
+    (click ? `<circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="${V}" stroke-width="1.2" stroke-opacity=".45"/><circle cx="${x}" cy="${y}" r="4.5" fill="${V}" fill-opacity=".22"/>` : '') +
+    `<path d="M${x} ${y} l2 13 3.4-4 5.4-.4z" fill="${INK}" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>`;
+
+  let body = '';
+  if (kind === 'click-action') {
+    body = box(14, 14, 352, 128, '#fff', LN, 6) +
+      `<line x1="14" y1="44" x2="366" y2="44" stroke="${LN}"/>` +
+      txt(26, 33, '计算负载分析 · AscendC 性能报告', INK, 11, 600) +
+      box(224, 20, 42, 18, '#f5f6f8', LN, 3) + txt(245, 32, '详情', M, 9.5, 500, 'middle') +
+      box(272, 20, 82, 18, VL, V, 3) + txt(313, 32, '✦ 智能分析', V, 9.5, 600, 'middle') +
+      `<rect x="34" y="64" width="66" height="12" rx="2" fill="#cfd6e6"/><rect x="34" y="84" width="142" height="12" rx="2" fill="${V}" fill-opacity=".6"/><rect x="34" y="104" width="94" height="12" rx="2" fill="#d8dce5"/>` +
+      mono(184, 94, 'MTE2 58%', V, 9.2) +
+      cursor(328, 31, true) +
+      box(262, 50, 92, 18, '#232428', '#232428', 3) + txt(308, 62, '点击入口直接发起', '#fff', 8.8, 500, 'middle') +
+      txt(26, 134, '面板边界固定，无需框选直接一键点击', M, 9.2, 400);
+  } else if (kind === 'click-result') {
+    body = box(14, 14, 352, 128, '#fff', LN, 6) +
+      `<line x1="194" y1="14" x2="194" y2="142" stroke="${LN}"/>` +
+      txt(24, 32, '原报告视图（左侧原地保留）', INK, 10, 600) +
+      box(24, 44, 158, 74, '#f8f9fb', LN, 4) +
+      `<rect x="36" y="60" width="46" height="9" rx="2" fill="#cfd6e6"/><rect x="36" y="76" width="96" height="9" rx="2" fill="${V}" fill-opacity=".6"/><rect x="36" y="92" width="66" height="9" rx="2" fill="#d8dce5"/>` +
+      txt(24, 133, '不跳转页面，滚动位置不变', M, 8.8, 400) +
+      `<path d="M184 52 H202" stroke="${V}" stroke-width="1.3" stroke-dasharray="3 2"/>` +
+      txt(204, 32, 'CANN Bot 会话（右侧展开）', V, 10, 600) +
+      box(204, 42, 152, 20, VL, V, 3) + txt(211, 55, '上下文：计算负载分析 ×', V, 8.8, 600) +
+      box(204, 68, 152, 34, '#faf9fe', LN, 4) + txt(212, 82, '分析计算负载瓶颈与', INK, 9.2, 400) + txt(212, 95, 'MTE2 搬运占比偏高原因…', INK, 9.2, 400) +
+      box(204, 110, 152, 22, '#fff', V, 4) + txt(212, 124, '可核对来源后继续追问', M, 8.8, 400);
+  } else if (kind === 'drag-marquee') {
+    body = box(14, 14, 352, 128, '#f8f9fb', LN, 6) +
+      box(68, 34, 240, 84, 'rgba(107,91,210,.06)', V, 4, '4 3') +
+      `<rect x="65" y="31" width="6" height="6" fill="${V}"/><rect x="305" y="31" width="6" height="6" fill="${V}"/><rect x="65" y="115" width="6" height="6" fill="${V}"/><rect x="305" y="115" width="6" height="6" fill="${V}"/>` +
+      box(82, 48, 52, 20, REDL, RED, 3) + mono(108, 61, 'T_10284', RED, 8.8, 'middle') +
+      box(82, 84, 52, 20, REDL, RED, 3) + mono(108, 97, 'T_10285', RED, 8.8, 'middle') +
+      box(164, 66, 56, 22, '#eef3fc', '#3b6fd8', 3) + mono(192, 80, 'OP_287', '#2754b0', 8.8, 'middle') +
+      box(242, 66, 50, 22, REDL, RED, 3) + mono(267, 80, 'T_out', RED, 8.8, 'middle') +
+      `<path d="M134 58 L164 74 M134 94 L164 80 M220 77 L242 77" stroke="${M}" stroke-width="1" fill="none"/>` +
+      `<path d="M74 40 L298 110" stroke="${V}" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity=".65"/>` +
+      `<circle cx="74" cy="40" r="3" fill="${V}"/>` +
+      cursor(302, 112, false) +
+      box(196, 122, 104, 16, '#232428', '#232428', 3) + txt(248, 133, '按住拖拽框选 · 角点微调', '#fff', 8.5, 500, 'middle');
+  } else if (kind === 'float-click') {
+    body = box(14, 14, 352, 128, '#f8f9fb', LN, 6) +
+      box(68, 44, 240, 74, 'rgba(107,91,210,.06)', V, 4, '4 3') +
+      box(68, 22, 84, 18, V, V, 3) + txt(110, 34, '✦ 智能分析', '#fff', 9.2, 600, 'middle') +
+      box(82, 54, 52, 18, REDL, RED, 3) + mono(108, 66, 'T_10284', RED, 8.5, 'middle') +
+      box(82, 86, 52, 18, REDL, RED, 3) + mono(108, 98, 'T_10285', RED, 8.5, 'middle') +
+      box(164, 70, 56, 20, '#eef3fc', '#3b6fd8', 3) + mono(192, 83, 'OP_287', '#2754b0', 8.5, 'middle') +
+      box(242, 70, 50, 20, REDL, RED, 3) + mono(267, 83, 'T_out', RED, 8.5, 'middle') +
+      `<path d="M134 63 L164 77 M134 95 L164 83 M220 80 L242 80" stroke="${M}" stroke-width="1" fill="none"/>` +
+      cursor(134, 32, true) +
+      txt(26, 134, '松手后仅在左上角浮出按钮 → 点击即带入所选节点上下文', M, 9.2, 400);
+  } else if (kind === 'sync-ref') {
+    body = box(14, 14, 352, 128, '#fff', LN, 6) +
+      `<line x1="200" y1="14" x2="200" y2="142" stroke="${LN}"/>` +
+      txt(24, 32, '原视图（左侧原地保留）', INK, 10, 600) +
+      box(24, 42, 164, 80, '#f8f9fb', LN, 4) +
+      box(38, 54, 134, 54, 'rgba(107,91,210,.06)', V, 4, '3 2') +
+      box(98, 70, 62, 22, VL, V, 3) + mono(129, 84, 'OP_10287', V, 8.5, 'middle') +
+      txt(24, 134, '缩放与选框不变，方便对照原数据', M, 8.8, 400) +
+      txt(210, 32, 'CANN Bot 会话（右侧）', V, 10, 600) +
+      box(210, 42, 146, 52, '#faf9fe', V, 4) +
+      txt(218, 57, '围绕当前选区输出分析结论', INK, 9.2, 500) +
+      txt(218, 72, '与排查建议，支持继续追问…', M, 8.8, 400) +
+      box(210, 102, 146, 22, '#fff', LN, 4) + txt(218, 116, '继续输入追问内容…', M, 8.8, 400) +
+      box(324, 105, 28, 16, V, V, 3) + txt(338, 116, '↑', '#fff', 9.2, 600, 'middle') +
+      txt(210, 134, '同屏追问，不打断原排查现场', M, 8.8, 400);
+  } else {
+    body = box(14, 14, 352, 128, '#fff', LN, 6) +
+      `<line x1="14" y1="40" x2="366" y2="40" stroke="${LN}"/>` +
+      txt(26, 31, '原工作视图 · 收起会话后全宽恢复', INK, 10, 600) +
+      box(336, 19, 20, 18, '#f5f6f8', LN, 3) + txt(346, 31, '×', M, 10, 600, 'middle') +
+      cursor(348, 30, true) +
+      box(26, 50, 328, 56, '#f8f9fb', LN, 4) +
+      box(114, 60, 150, 36, 'rgba(107,91,210,.06)', V, 4, '3 2') +
+      txt(189, 82, '原选区、滚动位置与缩放倍率完整保留', V, 9.5, 500, 'middle') +
+      txt(26, 126, '点击右侧会话右上角 × 收起面板，无损回到全宽原视图', M, 9.2, 400);
+  }
+  return `<svg viewBox="0 0 380 156" width="100%" style="display:block;border:1px solid var(--line);background:#fff" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${kind}">${body}</svg>`;
+}
+
+function buildContextEntryDetailedSteps() {
+  const groups = element('div', 'search-steps');
+  const rows = [
+    ['01 面板一键点击触发', '悬停并点击面板右上角「智能分析」', 'click-action', '右侧唤起会话并自动带入报告上下文', 'click-result',
+      '边界固定的报告或指标面板（如 AscendC 计算负载分析）直接点击右上角「智能分析」图标（与「详情」分离），右侧即展开 CANN Bot 会话并自动挂入报告路径与章节标签，左侧视图保持原滚动位置不跳转。'],
+    ['02 画布拖拽框选并点击发起', '按住拖拽框选异常节点（角点可微调）', 'drag-marquee', '点击选框左上角浮出的「智能分析」', 'float-click',
+      '边界开放的计算图画布先通过鼠标拖拽拉出虚线选框（松手后可拖动四角手柄增减节点），再点击选框左上角浮出的「智能分析」按钮，把选中节点的上下文直接带入右侧会话。'],
+    ['03 同屏对照与收起恢复', '左侧原视图不动，右侧会话同屏分析追问', 'sync-ref', '点击右上角 × 收起会话，恢复全宽视图', 'close-restore',
+      '展开右侧 CANN Bot 会话时，左侧原报告的滚动位置与计算图选框、缩放倍率均保持不变，便于一边追问一边对照原数据；点击会话右上角 × 收起后，左侧原视图无损恢复全宽。']
+  ];
+  for (const [title, leftLabel, leftKind, rightLabel, rightKind, note] of rows) {
+    const block = element('section', 'search-step');
+    const pair = element('div', 'search-states');
+    [[leftLabel, leftKind], [rightLabel, rightKind]].forEach(([label, kind]) => {
+      const state = element('div', 'investigation-state');
+      const plot = element('div');
+      plot.innerHTML = contextEntryPlot(kind);
+      state.append(element('strong', '', label), plot);
+      pair.append(state);
+    });
+    block.append(element('h3', '', title), pair, element('p', 'search-step-note', note));
+    groups.append(block);
+  }
+  return groups;
+}
+
 function buildContextEntryInteractions() {
   const list = element('div','context-flow-list');
   contextDemoObserver = new IntersectionObserver(entries=>{
@@ -10000,7 +10211,7 @@ function buildPatternWalkthrough(id) {
     ['对照节点继续追问',context,screen('追问沿用这三个节点','CANN Bot',badge('所选 Tensor × 3')+message('开发者','偏差从哪个节点开始？')),'对照画布和回复核查异常。继续追问时沿用这组选中节点，分析另一组时重新框选并发起。']
   ];
 },
-    A03() {
+    A_TEAM() {
       const main=screen('主线接收委托','Team Leader · 主线会话',message('开发者','请完成规格、界面实现与集成验收。'));
       const tasks=screen('成员收到分工','任务分配',row('成员 A','梳理规格')+row('成员 B','实现界面')+row('成员 D','集成验收'));
       const member=screen('打开成员会话','← 主线 / B2 · 成员 B',badge('执行中')+message('成员 B','已生成页面结构，正在补齐表单交互。'));
@@ -10010,7 +10221,7 @@ function buildPatternWalkthrough(id) {
         ['返回主线',member,tasks,'点击「返回主线」，回到任务分配处，继续查看其他成员。']
       ];
     },
-    A04() {
+    A03() {
       const summary=screen('主会话并行执行','主会话',row('日志归因','执行中')+row('代码检索','已完成'));
       const one=screen('右侧打开第一个任务','子智能体 (1)',tabs(action('日志归因'))+message('日志归因','正在比对各组输入的实际输出。'));
       const several=screen('三个任务留在标签栏','子智能体 (3)',tabs(badge('日志归因'),badge('代码检索'),action('用例回归'))+message('用例回归','已整理边界输入的回归结果。'));
@@ -10023,7 +10234,7 @@ function buildPatternWalkthrough(id) {
         ['关闭标签并返回主会话',done,two,'点击一个二级标签的关闭按钮，数量减一。收起整个详情面板后，已打开的标签保留，主会话可继续阅读。']
       ];
     },
-    A05() {
+    A04() {
       const overview=screen('流程停在确认点','研发交付 Workflow',tabs(badge('✓ 1.1'),badge('✓ 1.2'),action('⊖ 1.3'),badge('○ 2.1'))+row('1.3 方案确认','等待确认'));
       const history=screen('回看已完成的步骤','研发交付 Workflow',tabs(action('✓ 1.1'),badge('✓ 1.2'),badge('⊖ 1.3'),badge('○ 2.1'))+row('1.1 收集输入','已读取需求文档'));
       const confirm=screen('返回待确认步骤','1.3 方案确认',message('Agent','开发方案已就绪，请核对交付范围。')+action('确认并继续'));
@@ -10035,7 +10246,7 @@ function buildPatternWalkthrough(id) {
         ['定位单步失败',run,screen('失败停在对应步骤','研发交付 Workflow',tabs(action('✕ 2.1'),badge('○ 2.2'),badge('○ 3.1'))+row('2.1 核心执行','查看错误记录')),'如果 2.1 失败，点击该步骤查看错误记录和重试入口。后续步骤继续标记为待执行。']
       ];
     },
-    A06() {
+    A05() {
       const browse=screen('浏览产物','index.html · 产物预览',tabs(badge('浏览'),badge('点选元素'),action('框选批注')));
       const selected=screen('意见附在选区旁','index.html · 框选批注','<div class="guide-marquee">主卡片</div>'+message('批注意见','精简指标说明')+tabs(badge('立即提交'),action('添加批注')));
       const collection=screen('画布与清单按编号对应','批注清单 · 2 条',row('#1 主卡片','精简指标说明')+row('#2 指标卡片','突出变化值')+action('提交 2 条批注'));
@@ -10049,7 +10260,7 @@ function buildPatternWalkthrough(id) {
         ['预览改动并按需撤销',property,screen('预览调整后的卡片','主卡片 · 属性编辑',row('内边距','20 px')+action('撤销调整')),'修改属性后在原位置核对结果。若预览不符合预期，可撤销本次调整。']
       ];
     },
-    A07() {
+    A06() {
       const preview=screen('打开待检视文档','spec-draft.md · v1',row('检视模式','关闭')+message('验收标准','精度与基线一致即可。'));
       const marked=screen('在原文选中条款','spec-draft.md · v1',badge('检视模式已开启')+'<p><mark>精度与基线一致即可</mark></p>');
       const notes=screen('意见进入检视清单','检视面板 · v1',row('#3 测试 C','明确 FP16 容差')+row('检视进度','3 / 3 已完成'));
@@ -10352,7 +10563,7 @@ function pageCode(card) {
 }
 
 function navCode(card) {
-  return pageCode(card) || ({G00:'00', 'AI-MODES':'P00'}[card.id] ?? '');
+  return pageCode(card) || ({G00:'00', 'AI-MODES':'A00'}[card.id] ?? '');
 }
 
 function groupLabel(card) {
@@ -11119,7 +11330,7 @@ function buildBatchReviewInteractions() {
 function buildCoEditScenario(card) {
   const grid = element('div', 'mode-case-grid');
   const cardsData = [
-    {tag:'已落地 · Agent Space', title:'Markdown 文档多人划词检视与一键 AI 修复', desc:'在 Agent Space 中打开 Markdown 产物文件，开启「检视模式」后多位检视人划词选中片段添加批注，原文保留高亮标注并汇入右侧支持版本切换的检视面板；检视完成后被检视人一键让 AI 修复全部意见并生成新版本对照。'},
+    {tag:'已落地 · AgentSpace', title:'Markdown 文档多人划词检视与一键 AI 修复', desc:'在 AgentSpace 中打开 Markdown 产物文件，开启「检视模式」后多位检视人划词选中片段添加批注，原文保留高亮标注并汇入右侧支持版本切换的检视面板；检视完成后被检视人一键让 AI 修复全部意见并生成新版本对照。'},
     {tag:'算子开发迁移映射', title:'算子 Spec / 架构设计文档 / 评测报告协同评审', desc:'可直接应用于算子输入规格书、设计方案与精度性能报告的多人协同检视；评审意见锚定原文、跨版本可追溯，被检视人一键交由 AI 完成文档修订后再流转至 P06 评审决策。'}
   ];
   for (const item of cardsData) {
@@ -11194,6 +11405,158 @@ function buildClarifyStructure() {
   find('textarea').oninput=e=>{Object.assign(answers[current],{choice:3,custom:e.target.value});receipt='';draw();};
   draw();
   return card;
+}
+
+function clarifyPlot(kind) {
+  const V = '#6B5BD2', VL = '#EEEAFB', INK = '#191A1B', M = '#6E717A', LN = '#DCDDE3', GR = '#237A4B', GRL = '#F3FAF5', AMB = '#A66A17', AMBL = '#FFF8EB', BL = '#2C6CAE', BLL = '#EEF5FD';
+  const box = (x, y, w, h, f = '#fff', s = LN, r = 4, dash = '') =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+  const txt = (x, y, t, c = INK, sz = 9.6, fw = 500, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${fw}" font-family="var(--f-sans)" text-anchor="${anc}">${t}</text>`;
+  const mono = (x, y, t, c = M, sz = 8.8, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-family="var(--f-mono)" text-anchor="${anc}">${t}</text>`;
+  const cursor = (x, y, click = true) =>
+    (click ? `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${V}" stroke-width="1.2" stroke-opacity=".45"/><circle cx="${x}" cy="${y}" r="4.2" fill="${V}" fill-opacity=".22"/>` : '') +
+    `<path d="M${x} ${y} l2 12.5 3.2-3.8 5.2-.4z" fill="${INK}" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>`;
+
+  let body = '';
+  if (kind === 'suspend-wait') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      `<line x1="112" y1="10" x2="112" y2="146" stroke="${LN}"/>` +
+      txt(22, 26, '任务列表', M, 8.6, 600) +
+      box(20, 34, 84, 38, '#fff', V, 4) +
+      txt(26, 48, '验证 Softmax', INK, 8.8, 600) +
+      box(26, 54, 72, 13, AMBL, '#dca868', 3) + `<circle cx="33" cy="60.5" r="2.2" fill="${AMB}"/>` + txt(39, 63.5, '等待用户输入', AMB, 7.8, 600) +
+      box(20, 78, 84, 24, '#fff', LN, 4) + `<rect x="26" y="88" width="52" height="4.5" rx="2" fill="#dcdde4"/>` +
+      // Right chat stream
+      box(198, 22, 156, 20, VL, '#d7d1f2', 4) + txt(206, 35, '验证动态 batch FP16 Softmax', INK, 8.6) +
+      box(124, 48, 210, 26, '#fff', LN, 4) + txt(132, 60, '已读取实现与用例，运行前请确认：', INK, 8.6) + txt(132, 70, '参考基线与本轮验证输入范围。', M, 8.2) +
+      box(124, 82, 230, 24, AMBL, '#dca868', 4) + `<rect x="124" y="82" width="3" height="24" fill="${AMB}"/>` +
+      txt(134, 97, '● Agent 已挂起 · 等待用户输入（3 题）', AMB, 9, 600) +
+      txt(124, 126, '左栏任务与对话流双端同步，明确区别于“卡顿”', M, 8.6);
+  } else if (kind === 'dock-above-input') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(24, 18, 220, 20, '#fff', LN, 4) + `<rect x="34" y="25" width="146" height="5" rx="2" fill="#d5d6de"/>` +
+      txt(254, 31, '上文依据不遮挡', M, 8.4) +
+      // Docked clarification card flush on top of composer
+      box(24, 44, 332, 66, '#fff', V, 5) +
+      `<line x1="24" y1="64" x2="356" y2="64" stroke="${LN}"/>` +
+      txt(34, 57, '? 待你确认 · 停靠在输入框正上方', INK, 9, 600) +
+      mono(304, 57, '‹ 1 / 3 ›', M, 8.5) +
+      box(34, 70, 152, 18, BLL, BL, 3) + txt(42, 82, '● PyTorch 参考输出  推荐', BL, 8.4, 600) +
+      box(194, 70, 152, 18, '#fff', LN, 3) + txt(202, 82, '○ 项目参考函数', M, 8.4) +
+      txt(34, 102, '视线不跳转，边核对上文边作答', M, 8.2) +
+      box(296, 92, 50, 14, V, V, 3) + txt(321, 102, '提交', '#fff', 8, 600, 'middle') +
+      // Flush bottom composer
+      box(24, 110, 332, 24, '#fff', '#b8bac4', 4) +
+      txt(34, 125, '底部原输入框紧贴下方 · 可随时补充说明…', M, 8.6) +
+      box(332, 114, 16, 16, V, V, 3) + txt(340, 125, '↑', '#fff', 9, 600, 'middle');
+  } else if (kind === 'pager-arrow') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      `<line x1="14" y1="44" x2="366" y2="44" stroke="${LN}"/>` +
+      txt(26, 31, '? 待你确认', INK, 10, 600) +
+      box(274, 18, 20, 18, '#f5f6f8', LN, 3) + txt(284, 30, '‹', '#b8bac4', 11, 600, 'middle') +
+      box(296, 18, 38, 18, '#fff', LN, 3) + mono(315, 30, '1 / 3', INK, 8.5, 'middle') +
+      box(336, 18, 20, 18, VL, V, 3) + txt(346, 30, '›', V, 11, 700, 'middle') +
+      cursor(348, 29, true) +
+      box(26, 56, 328, 44, '#faf9fe', V, 4) +
+      txt(36, 73, '点击 › 切至第 2 题：要验证哪些输入？（可多选）', V, 9.2, 600) +
+      txt(36, 89, '第 1 题已选「PyTorch 参考输出」自动保留，不丢失', M, 8.6) +
+      txt(26, 122, '首题左箭头 ‹ 自动禁用，末题右箭头 › 自动禁用', M, 8.8);
+  } else if (kind === 'pager-select') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      `<line x1="14" y1="44" x2="366" y2="44" stroke="${LN}"/>` +
+      txt(26, 31, '? 待你确认', INK, 10, 600) +
+      box(274, 18, 20, 18, '#fff', LN, 3) + txt(284, 30, '‹', M, 11, 600, 'middle') +
+      box(296, 18, 38, 18, VL, V, 3) + mono(315, 30, '2 / 3', V, 8.5, 'middle') +
+      box(336, 18, 20, 18, '#fff', LN, 3) + txt(346, 30, '›', M, 11, 600, 'middle') +
+      cursor(316, 29, true) +
+      // Dropdown menu
+      box(252, 42, 104, 66, '#232428', '#232428', 5) +
+      txt(262, 58, '✓ 1 / 3  精度基线', '#8ee0b0', 8.5, 500) +
+      box(257, 64, 94, 17, V, V, 3) + txt(262, 76, '● 2 / 3  输入范围', '#fff', 8.5, 600) +
+      txt(262, 96, '○ 3 / 3  选填要求', '#c5c7d0', 8.5, 400) +
+      txt(26, 74, '点击题号 2 / 3 直接展开下拉菜单', INK, 9.5, 600) +
+      txt(26, 92, '支持跨题直达核对与改选，无需逐步回退。', M, 8.8);
+  } else if (kind === 'radio-multi') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      `<line x1="190" y1="10" x2="190" y2="146" stroke="${LN}"/>` +
+      txt(24, 28, '单选 · 带推荐标签与理由', INK, 9.4, 600) +
+      box(24, 36, 156, 38, BLL, BL, 4) +
+      txt(32, 50, '● PyTorch 参考输出', BL, 8.6, 600) + box(136, 40, 28, 13, BL, BL, 3) + txt(150, 49.5, '推荐', '#fff', 7.6, 600, 'middle') +
+      txt(32, 65, '相同输入与归约轴逐项比对', M, 7.8) +
+      box(24, 80, 156, 24, '#fff', LN, 4) + txt(32, 95, '○ 项目参考函数', INK, 8.6) +
+      cursor(116, 56, true) +
+      txt(200, 28, '多选 · 勾选多项验证范围', INK, 9.4, 600) +
+      box(200, 36, 156, 24, VL, V, 4) + txt(208, 51, '☑ 动态 batch', V, 8.6, 600) +
+      box(200, 66, 156, 24, VL, V, 4) + txt(208, 81, '☑ 非对齐尾块', V, 8.6, 600) +
+      box(200, 96, 156, 24, '#fff', LN, 4) + txt(208, 111, '☐ 常用输入形状', M, 8.6) +
+      txt(24, 132, '点击整行即可选中或取消勾选', M, 8.5);
+  } else if (kind === 'custom-other') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(24, 28, '预设项不足时，选「其他」就地输入自定义答案', INK, 9.6, 600) +
+      box(24, 38, 332, 22, '#fff', LN, 4) + txt(34, 52, '○ 上一版本的验收结果', M, 8.6) +
+      box(24, 66, 332, 50, BLL, BL, 5) +
+      txt(34, 82, '● 其他', BL, 9, 600) + mono(312, 82, '18/500', M, 8.4) +
+      box(34, 89, 312, 20, '#fff', BL, 3) + txt(42, 102, '使用仓库 tests/golden_fp32.bin 作为基线|', INK, 8.6) +
+      cursor(174, 98, true) +
+      txt(24, 134, '输入内容即自动勾选「其他」并实时更新 500 字上限计数', M, 8.6);
+  } else if (kind === 'validate-submit') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(24, 28, '状态 1 · 必答题未齐时拦截并提示缺题', AMB, 9.2, 600) +
+      box(24, 36, 332, 34, AMBL, '#dca868', 4) +
+      txt(34, 56, '还需选择验证范围（第 2 题）', AMB, 8.8, 500) +
+      box(254, 44, 42, 18, '#fff', LN, 3) + txt(275, 56, '跳过', M, 8.4, 500, 'middle') +
+      box(302, 44, 44, 18, '#ececf0', LN, 3) + txt(324, 56, '提交', '#a6a8b2', 8.4, 500, 'middle') +
+      txt(24, 88, '状态 2 · 必答齐备后解锁「提交」', GR, 9.2, 600) +
+      box(24, 96, 332, 36, '#faf9fe', V, 4) +
+      txt(34, 117, '✓ 必答项已填完，可核对后提交', GR, 8.8, 600) +
+      box(254, 105, 42, 18, '#fff', LN, 3) + txt(275, 117, '跳过', INK, 8.4, 500, 'middle') +
+      box(302, 105, 44, 18, V, V, 3) + txt(324, 117, '提交', '#fff', 8.4, 600, 'middle') +
+      cursor(326, 115, true);
+  } else {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      // Top: submitted receipt + resumed
+      box(24, 18, 332, 54, GRL, '#9ad1b0', 5) +
+      txt(34, 34, '✓ 已提交答案 · 停靠卡自动收起', GR, 9.2, 600) +
+      txt(34, 49, 'PyTorch 参考输出 · 动态 batch、非对齐尾块 · rtol ≤ 0.001', INK, 8.4) +
+      box(252, 23, 94, 15, VL, V, 3) + txt(299, 33.5, '● 任务恢复执行中', V, 7.8, 600, 'middle') +
+      // Bottom: skip branch
+      box(24, 82, 332, 54, AMBL, '#dca868', 5) +
+      txt(34, 98, '若点击「跳过」· 本轮答案暂不发送，任务等待补充', AMB, 9, 600) +
+      txt(34, 114, '对话流保留状态说明，可随时点击右侧按钮重新打开填写：', M, 8.3) +
+      box(278, 104, 68, 20, '#fff', V, 3) + txt(312, 117, '重新填写', V, 8.5, 600, 'middle') +
+      cursor(314, 115, true);
+  }
+  return `<svg viewBox="0 0 380 156" width="100%" style="display:block;border:1px solid var(--line);background:#fff" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${kind}">${body}</svg>`;
+}
+
+function buildClarifyDetailedSteps() {
+  const groups = element('div', 'search-steps');
+  const rows = [
+    ['01 任务挂起并在输入框上方停靠展开', '左栏任务与对话流同步切为「等待用户输入」', 'suspend-wait', '澄清卡紧贴底部输入框上方展开，不遮挡上文', 'dock-above-input',
+      '当 Agent 遇到缺失参数或方案分歧时主动暂停：左侧任务条目与对话流末尾同步切换为琥珀色「等待用户输入」挂起态，清晰区别于思考或卡顿；澄清卡紧贴底部输入框正上方展开，完整保留上方对话上下文供对照。'],
+    ['02 右上角 ‹ 1 / 3 › 切题与下拉跳题', '点击左右箭头 ‹ / › 逐题切换并保留答案', 'pager-arrow', '点击题号 2 / 3 下拉直接跳题核对', 'pager-select',
+      '多条待确认问题收束在同一张卡片内一次仅展示一题：点击右上角左右箭头可逐题前后浏览（首题禁左、末题禁右），点击中间题号可展开下拉直接跳到任意题核对改选，所有已填答案实时保留。'],
+    ['03 单选推荐、多选与「其他」自定义输入', '单选带推荐说明，多选支持整行勾选多项', 'radio-multi', '选「其他」就地展开输入并实时计数 0/500', 'custom-other',
+      '按问题性质匹配单选（标注「推荐」及适用理由）、多选或选填输入框；若预设答案无法覆盖实际场景，选中「其他」并输入即可自动勾选该项，字数计数紧邻输入区展示。'],
+    ['04 必答校验、提交回执恢复与跳过兜底', '必答未齐拦截提示，填完后解锁「提交」', 'validate-submit', '提交收起为已确认回执续跑，或「跳过」待重填', 'receipt-or-skip',
+      '必答题未完成前「提交」置灰并在底部明确指出所缺题号；填完点击「提交」后卡片收起为对话流内的「已提交答案」回执，任务与对话流立即切回「执行中」；点击「跳过」则暂不提交并保留「重新填写」入口。']
+  ];
+  for (const [title, leftLabel, leftKind, rightLabel, rightKind, note] of rows) {
+    const block = element('section', 'search-step');
+    const pair = element('div', 'search-states');
+    [[leftLabel, leftKind], [rightLabel, rightKind]].forEach(([label, kind]) => {
+      const state = element('div', 'investigation-state');
+      const plot = element('div');
+      plot.innerHTML = clarifyPlot(kind);
+      state.append(element('strong', '', label), plot);
+      pair.append(state);
+    });
+    block.append(element('h3', '', title), pair, element('p', 'search-step-note', note));
+    groups.append(block);
+  }
+  return groups;
 }
 
 function buildClarifyInteractions() {
@@ -11470,6 +11833,156 @@ function buildWorkflowStructure() {
   });
   show('1.3');
   return wrap;
+}
+
+function workflowPlot(kind) {
+  const V = '#6B5BD2', VL = '#EEEAFB', INK = '#191A1B', M = '#6E717A', LN = '#DCDDE3', GR = '#237A4B', GRL = '#EAF6EE', AMB = '#A66A17', AMBL = '#FFF8EB', RED = '#B33B29', REDL = '#FDF2F0';
+  const box = (x, y, w, h, f = '#fff', s = LN, r = 4, dash = '') =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+  const txt = (x, y, t, c = INK, sz = 9.8, fw = 500, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${fw}" font-family="var(--f-sans)" text-anchor="${anc}">${t}</text>`;
+  const mono = (x, y, t, c = M, sz = 8.8, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-family="var(--f-mono)" text-anchor="${anc}">${t}</text>`;
+  const cursor = (x, y, click = true) =>
+    (click ? `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${V}" stroke-width="1.2" stroke-opacity=".45"/><circle cx="${x}" cy="${y}" r="4.2" fill="${V}" fill-opacity=".22"/>` : '') +
+    `<path d="M${x} ${y} l2 12.5 3.2-3.8 5.2-.4z" fill="${INK}" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>`;
+  const pill = (x, y, w, label, st, active = false) => {
+    const bg = active ? VL : st === 'done' ? '#fff' : st === 'wait' ? AMBL : st === 'fail' ? REDL : '#f7f7fa';
+    const bd = active ? V : st === 'done' ? '#86c8a3' : st === 'wait' ? '#dca868' : st === 'fail' ? '#df8e82' : LN;
+    const tc = active ? V : st === 'fail' ? RED : st === 'wait' ? AMB : st === 'pending' ? M : INK;
+    const ic = st === 'done' ? '✓' : st === 'run' ? '●' : st === 'wait' ? '⊖' : st === 'fail' ? '✕' : '○';
+    const icC = st === 'done' ? GR : st === 'run' ? V : st === 'wait' ? AMB : st === 'fail' ? RED : M;
+    return box(x, y, w, 20, bg, bd, 5) + txt(x + 8, y + 13.5, ic, icC, 9.5, 700) + txt(x + 20, y + 13.5, label, tc, 8.8, active ? 600 : 500);
+  };
+  let body = '';
+  if (kind === 'sticky-scroll') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(14, 10, 352, 52, '#fff', LN, 6) +
+      `<line x1="14" y1="62" x2="366" y2="62" stroke="${V}" stroke-opacity=".35"/>` +
+      txt(24, 26, '多阶段交付 Workflow（顶部吸顶固定）', INK, 9.8, 600) +
+      box(294, 16, 62, 14, '#fff', LN, 7) +
+      `<circle cx="304" cy="23" r="3" fill="${GR}"/><circle cx="314" cy="23" r="3" fill="${GR}"/><circle cx="324" cy="23" r="3" fill="${AMB}"/><circle cx="334" cy="23" r="3" fill="#cfd1da"/><circle cx="344" cy="23" r="3" fill="#cfd1da"/>` +
+      pill(24, 35, 72, '1.1 输入', 'done') + txt(100, 48, '→', M, 9) +
+      pill(110, 35, 72, '1.2 草稿', 'done') + txt(186, 48, '→', M, 9) +
+      pill(196, 35, 78, '1.3 确认', 'wait', true) + txt(278, 48, '→', M, 9) +
+      pill(288, 35, 68, '2.1 执行', 'pending') +
+      // Scrolled chat stream beneath
+      box(24, 72, 314, 28, '#fff', LN, 4) + `<rect x="34" y="80" width="120" height="5" rx="2" fill="#d5d6de"/><rect x="34" y="90" width="210" height="5" rx="2" fill="#e6e7ec"/>` +
+      box(24, 106, 314, 32, '#fff', LN, 4) + `<rect x="34" y="114" width="160" height="5" rx="2" fill="#d5d6de"/><rect x="34" y="124" width="240" height="5" rx="2" fill="#e6e7ec"/>` +
+      // Scrollbar on right showing scroll down
+      `<rect x="350" y="70" width="6" height="68" rx="3" fill="#ececf0"/><rect x="350" y="92" width="6" height="28" rx="3" fill="${V}" fill-opacity=".65"/>` +
+      `<path d="M342 84 V126 M339 121 L342 126 L345 121" stroke="${V}" stroke-width="1.2" fill="none"/>`;
+  } else if (kind === 'status-encoding') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(26, 28, '5 种真实步骤状态 · 胶囊与右上角圆点严格一致', INK, 10, 600) +
+      pill(26, 38, 100, '已完成 · 通过', 'done') + txt(136, 51, '绿色 ✓ + 绿点', M, 8.8) + `<circle cx="212" cy="48" r="3.5" fill="${GR}"/>` +
+      pill(26, 64, 100, '执行中 · 运行', 'run', true) + txt(136, 77, '紫色 ● + 紫点', M, 8.8) + `<circle cx="212" cy="74" r="3.5" fill="${V}"/>` +
+      pill(26, 90, 100, '等待确认 · 挂起', 'wait') + txt(136, 103, '琥珀 ⊖ + 橙点', M, 8.8) + `<circle cx="212" cy="100" r="3.5" fill="${AMB}"/>` +
+      pill(232, 38, 118, '执行失败 · 停靠', 'fail') + txt(232, 72, '红色 ✕ + 红点（阻断后续）', RED, 8.5) +
+      pill(232, 90, 118, '未执行 · 灰态', 'pending') + txt(232, 124, '灰色 ○ + 灰点（不伪造进度）', M, 8.5) +
+      txt(26, 134, '按 Stage 分组并以 → 串联先后依赖', M, 8.8);
+  } else if (kind === 'h-scroll') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(24, 28, '1. 规格对齐', M, 8.5) + txt(198, 28, '2. 开发与验证', M, 8.5) + txt(324, 28, '3. 验收…', M, 8.5) +
+      pill(24, 34, 76, '1.1 解析', 'done') + txt(103, 47, '→', M, 9) +
+      pill(112, 34, 76, '1.2 确认', 'done') + txt(191, 47, '→', M, 9) +
+      pill(200, 34, 82, '2.1 代码', 'run', true) + txt(285, 47, '→', M, 9) +
+      pill(294, 34, 62, '2.2 单测', 'pending') +
+      `<defs><linearGradient id="wfFade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient></defs>` +
+      `<rect x="330" y="32" width="34" height="24" fill="url(#wfFade)"/>` +
+      `<path d="M26 70 H352" stroke="${LN}" stroke-width="4" stroke-linecap="round"/><path d="M124 70 H254" stroke="${V}" stroke-width="4" stroke-linecap="round"/>` +
+      `<path d="M150 86 H232 M226 82 L232 86 L226 90 M156 82 L150 86 L156 90" stroke="${V}" stroke-width="1.2" fill="none"/>` +
+      txt(191, 104, '横向滚动查看超出视口的 Stage / Step 胶囊', INK, 9.2, 500, 'middle') +
+      txt(191, 124, '右上角圆点总览始终全量可见，不受横向滚动遮挡', M, 8.8, 400, 'middle');
+  } else if (kind === 'click-switch') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(14, 10, 352, 46, '#fff', LN, 6) +
+      pill(24, 23, 84, '1.1 收集输入', 'done', true) + txt(112, 36, '→', M, 9) +
+      pill(122, 23, 84, '1.2 整理草稿', 'done') + txt(210, 36, '→', M, 9) +
+      pill(220, 23, 88, '1.3 等待确认', 'wait') +
+      cursor(88, 34, true) +
+      `<path d="M66 44 V66" stroke="${V}" stroke-width="1.3" stroke-dasharray="3 2"/>` +
+      box(24, 66, 332, 70, '#fff', V, 5) +
+      txt(34, 83, '1.1 收集输入 · 已完成（用时 1.4s）', V, 9.8, 600) +
+      txt(34, 100, '✓ 已思考 · 解析输入文档并提取 3 项边界约束', GR, 8.8, 500) +
+      box(34, 108, 312, 20, '#f7f7fa', LN, 3) + mono(42, 121, '✓ 读取文件 context-brief.md   ✓ 检索上游依赖 4 处', M, 8.4);
+  } else if (kind === 'hover-dots') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(24, 30, '多阶段研发交付 Workflow', INK, 10.5, 600) +
+      box(238, 17, 114, 18, '#fff', V, 9) +
+      `<circle cx="252" cy="26" r="3.5" fill="${GR}"/><circle cx="268" cy="26" r="3.5" fill="${GR}"/><circle cx="284" cy="26" r="4.5" fill="${AMB}" stroke="${V}" stroke-width="1.2"/><circle cx="300" cy="26" r="3.5" fill="#cfd1da"/><circle cx="316" cy="26" r="3.5" fill="#cfd1da"/><circle cx="332" cy="26" r="3.5" fill="#cfd1da"/>` +
+      cursor(286, 28, false) +
+      box(176, 48, 176, 44, '#232428', '#232428', 5) +
+      txt(186, 65, '1.3 等待 Owner 确认', '#fff', 9.5, 600) +
+      txt(186, 81, '状态：等待确认 ⊖ · 点击直接定位', '#cfc8ff', 8.5, 400) +
+      txt(24, 118, '悬停右上角圆点胶囊，无需横向滚动即可预览任意步状态', M, 9, 400);
+  } else if (kind === 'click-dot-jump') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(14, 10, 352, 54, '#fff', LN, 6) +
+      box(262, 16, 92, 15, '#fff', V, 7) +
+      `<circle cx="274" cy="23.5" r="3" fill="${GR}"/><circle cx="288" cy="23.5" r="3" fill="${GR}"/><circle cx="302" cy="23.5" r="3.6" fill="${AMB}"/><circle cx="316" cy="23.5" r="3" fill="#cfd1da"/><circle cx="330" cy="23.5" r="3" fill="#cfd1da"/>` +
+      cursor(303, 25, true) +
+      pill(24, 37, 74, '1.2 草稿', 'done') + txt(102, 50, '→', M, 9) +
+      pill(112, 37, 116, '1.3 等待确认（居中）', 'wait', true) + txt(232, 50, '→', M, 9) +
+      pill(242, 37, 84, '2.1 执行', 'pending') +
+      `<path d="M302 32 C260 36 220 35 174 37" stroke="${V}" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>` +
+      box(24, 74, 332, 60, '#fff', V, 5) +
+      txt(34, 92, '对话流同步锚定至「1.3 等待 Owner 确认」现场', V, 9.5, 600) +
+      txt(34, 110, '横向轨道自动将目标胶囊滚入中央，并展开该步执行与确认卡。', M, 8.8, 400);
+  } else if (kind === 'step-wait') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(14, 10, 352, 42, '#fff', LN, 6) +
+      pill(24, 21, 92, '1.3 确认 → ✓', 'done') + txt(120, 34, '→', V, 10, 700) +
+      pill(134, 21, 104, '2.1 核心执行 ●', 'run', true) + txt(242, 34, '→', M, 9) +
+      pill(252, 21, 88, '2.2 自动检查', 'pending') +
+      box(24, 62, 332, 74, AMBL, '#dca868', 5) +
+      txt(34, 79, '◆ 步骤 1.3 检查点 · 确认首期交付范围', AMB, 9.5, 600) +
+      box(34, 88, 198, 20, '#fff', V, 3) + txt(42, 101, '● 按完整 Spec 推进并开启单测（推荐）', INK, 8.8, 500) +
+      box(242, 88, 104, 20, V, V, 3) + txt(294, 101, '确认并进入 Stage 2', '#fff', 8.5, 600, 'middle') +
+      cursor(296, 99, true) +
+      txt(34, 127, '确认后 1.3 胶囊转绿 ✓，自动流转并高亮 2.1 执行中', M, 8.6, 400);
+  } else {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(14, 10, 352, 42, '#fff', LN, 6) +
+      pill(24, 21, 78, '1.3 确认', 'done') + txt(106, 34, '→', M, 9) +
+      pill(116, 21, 98, '2.1 失败 ✕', 'fail', true) + txt(218, 34, '→', M, 9) +
+      pill(228, 21, 108, '2.2 保持未执行 ○', 'pending') +
+      box(24, 62, 332, 74, REDL, '#df8e82', 5) +
+      txt(34, 80, '✕ 步骤 2.1 执行失败 · 后续 2.2 / 3.1 严格保持未执行', RED, 9.5, 600) +
+      mono(34, 97, 'exit code 1 · Type mismatch on line 42', RED, 8.6) +
+      box(34, 107, 86, 19, '#fff', LN, 3) + txt(77, 119, '查看失败日志', INK, 8.6, 500, 'middle') +
+      box(128, 107, 116, 19, V, V, 3) + txt(186, 119, '修复并单步重试 →', '#fff', 8.6, 600, 'middle') +
+      cursor(190, 118, true);
+  }
+  return `<svg viewBox="0 0 380 156" width="100%" style="display:block;border:1px solid var(--line);background:#fff" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${kind}">${body}</svg>`;
+}
+
+function buildWorkflowDetailedSteps() {
+  const groups = element('div', 'search-steps');
+  const rows = [
+    ['01 顶部吸顶固定与 5 种真实状态编码', '下方对话流滚动时，顶部 Workflow 条始终吸顶', 'sticky-scroll', 'Step 胶囊与右上角圆点一一对应真实状态', 'status-encoding',
+      'Workflow 启动后固定吸附在对话窗口顶部，下方执行日志滚动时不被顶出视口；每个 Step 胶囊与右上角圆点序列严格映射「已完成 ✓ / 执行中 ● / 等待确认 ⊖ / 执行失败 ✕ / 未执行 ○」，拒绝笼统百分比。'],
+    ['02 横向滚动索引条并点击切换步骤', '步骤较多时横向滚动浏览全部 Stage / Step', 'h-scroll', '点击任意 Step 胶囊，下方即刻定位执行详情', 'click-switch',
+      '多 Stage 长流程超出窗口宽度时，横向索引条支持平滑滚动浏览；点击任意已完成或进行中的 Step 胶囊，该胶囊切为紫色查看态，下方对话流立即切换并锚定至该步的耗时、思考摘要与工具调用详情。'],
+    ['03 右上角圆点总览悬停预览与点击直达', '悬停圆点胶囊快速查看各步名称与状态', 'hover-dots', '点击目标圆点同步居中胶囊并跳转现场', 'click-dot-jump',
+      '右上角圆点胶囊作为全局微缩总览始终全量可见：悬停任意圆点浮出对应步骤名称与状态，点击后下方索引条自动将该 Step 居中高亮，对话流同步滚至该步现场，适合跨多个 Stage 快速跳转。'],
+    ['04 单步挂起确认与失败精准停靠续跑', '等待确认：停靠检查点，确认后解锁下一 Stage', 'step-wait', '执行失败：标红停靠出错步，支持单步重试', 'step-fail',
+      '遇到人工确认节点（⊖）时停靠当前步，拍板确认后立即转绿并解锁下一 Stage；若某步执行失败（✕），顶部与下方同步标红停靠，后续步骤保持「未执行 ○」，修复后可从出错步单步重试续跑，不重跑前置已通过 Stage。']
+  ];
+  for (const [title, leftLabel, leftKind, rightLabel, rightKind, note] of rows) {
+    const block = element('section', 'search-step');
+    const pair = element('div', 'search-states');
+    [[leftLabel, leftKind], [rightLabel, rightKind]].forEach(([label, kind]) => {
+      const state = element('div', 'investigation-state');
+      const plot = element('div');
+      plot.innerHTML = workflowPlot(kind);
+      state.append(element('strong', '', label), plot);
+      pair.append(state);
+    });
+    block.append(element('h3', '', title), pair, element('p', 'search-step-note', note));
+    groups.append(block);
+  }
+  return groups;
 }
 
 function buildWorkflowInteractions() {
@@ -11931,6 +12444,390 @@ function buildSubagentStructure() {
   return wrap;
 }
 
+function subagentPlot(kind) {
+  const V = '#6B5BD2', VL = '#EEEAFB', INK = '#191A1B', M = '#6E717A', LN = '#DCDDE3', GR = '#237A4B', GRL = '#EAF6EE';
+  const box = (x, y, w, h, f = '#fff', s = LN, r = 4, dash = '') =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+  const txt = (x, y, t, c = INK, sz = 9.4, fw = 500, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${fw}" font-family="var(--f-sans)" text-anchor="${anc}">${t}</text>`;
+  const mono = (x, y, t, c = M, sz = 8.4, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-family="var(--f-mono)" text-anchor="${anc}">${t}</text>`;
+  const cursor = (x, y, click = true) =>
+    (click ? `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${V}" stroke-width="1.2" stroke-opacity=".45"/><circle cx="${x}" cy="${y}" r="4.2" fill="${V}" fill-opacity=".22"/>` : '') +
+    `<path d="M${x} ${y} l2 12.5 3.2-3.8 5.2-.4z" fill="${INK}" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>`;
+  let body = '';
+  if (kind === 'compact-stream') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(184, 18, 170, 18, VL, '#d7d1f2', 4) + txt(192, 30, '排查动态 Shape 精度异常原因', INK, 8.6) +
+      box(24, 42, 330, 24, '#fff', V, 4) + `<circle cx="38" cy="54" r="6" fill="${V}"/>` + txt(38, 57, 'L', '#fff', 8, 700, 'middle') +
+      txt(50, 57, '日志归因 Subagent · 正在执行任务', INK, 8.8, 600) + mono(294, 57, '11.8s  查看 →', V, 8.2) +
+      cursor(272, 55, true) +
+      box(24, 72, 330, 24, '#fff', LN, 4) + `<circle cx="38" cy="84" r="6" fill="${GR}"/>` + txt(38, 87, 'S', '#fff', 8, 700, 'middle') +
+      txt(50, 87, '代码检索 Subagent · 执行完成', INK, 8.8, 500) + mono(306, 87, '6.2s', M, 8.2) +
+      box(24, 102, 330, 20, '#fff', LN, 4) + txt(34, 115, '主对话流只保留状态与耗时，不被子日志刷屏', M, 8.4) +
+      txt(24, 137, '点击任意 Subagent 状态条按需展开右侧工具面板', M, 8.4);
+  } else if (kind === 'drawer-open-l1') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      `<line x1="184" y1="10" x2="184" y2="146" stroke="${LN}"/>` +
+      txt(24, 26, '主对话流（位置不变）', M, 8.6, 600) +
+      box(24, 36, 150, 24, VL, V, 4) + txt(32, 51, '日志归因 · 执行中', V, 8.4, 600) + mono(142, 51, '11.8s', V, 8) +
+      box(24, 66, 150, 24, '#fff', LN, 4) + txt(32, 81, '代码检索 · 完成', INK, 8.4) + mono(146, 81, '6.2s', M, 8) +
+      `<path d="M174 48 H192" stroke="${V}" stroke-width="1.3" stroke-dasharray="3 2"/>` +
+      // Right drawer L1 + L2
+      box(184, 10, 182, 136, '#fff', LN, 0) +
+      box(192, 16, 32, 16, '#f5f6f8', LN, 3) + txt(208, 27, '文件', M, 8, 500, 'middle') +
+      box(228, 16, 32, 16, '#f5f6f8', LN, 3) + txt(244, 27, '终端', M, 8, 500, 'middle') +
+      box(264, 16, 68, 16, VL, V, 3) + txt(298, 27, '子智能体 (1)', V, 8, 600, 'middle') +
+      `<line x1="184" y1="34" x2="366" y2="34" stroke="${LN}"/>` +
+      box(192, 40, 82, 18, VL, V, 4) + `<circle cx="201" cy="49" r="4.5" fill="${V}"/>` + txt(210, 52, '日志归因', V, 8, 600) + `<circle cx="264" cy="49" r="2.5" fill="${V}"/>` +
+      box(192, 66, 166, 70, '#fafafa', LN, 4) +
+      txt(200, 82, '日志归因 Subagent 详情', INK, 8.6, 600) +
+      mono(200, 98, '✓ read_log (1,420 行)', GR, 8) +
+      mono(200, 113, '● 定位首个数值发散节点…', V, 8);
+  } else if (kind === 'click-second') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      `<line x1="194" y1="10" x2="194" y2="146" stroke="${LN}"/>` +
+      txt(24, 26, '主对话流 · 再点另一条 Subagent', INK, 8.8, 600) +
+      box(24, 38, 160, 24, '#fff', LN, 4) + txt(32, 53, '日志归因 · 执行中', M, 8.4) + mono(154, 53, '11.8s', M, 8) +
+      box(24, 68, 160, 24, VL, V, 4) + txt(32, 83, '代码检索 · 执行完成', V, 8.4, 600) + mono(158, 83, '6.2s', V, 8) +
+      cursor(138, 80, true) +
+      `<path d="M184 80 C194 80 194 49 204 49" stroke="${V}" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>` +
+      box(194, 10, 172, 136, '#fff', LN, 0) +
+      txt(204, 27, '一级 Tab：子智能体 (2)', V, 8.6, 600) +
+      box(202, 38, 72, 19, '#fff', LN, 4) + `<circle cx="211" cy="47.5" r="4" fill="${V}"/>` + txt(219, 50.5, '日志归因', M, 7.8) +
+      box(278, 38, 80, 19, VL, V, 4) + `<circle cx="287" cy="47.5" r="4" fill="${GR}"/>` + txt(295, 50.5, '代码检索', V, 7.8, 600) + `<circle cx="348" cy="47.5" r="2.5" fill="${GR}"/>` +
+      box(202, 66, 156, 68, '#fafafa', LN, 4) +
+      txt(210, 82, '自动追加至二级 Tab 并切换显示', INK, 8.4, 600) +
+      mono(210, 99, '✓ grep_search 命中 3 文件', GR, 7.9) +
+      mono(210, 114, '✓ 已返回关键行号摘要', GR, 7.9);
+  } else if (kind === 'l2-tabs-switch') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      box(22, 16, 40, 18, '#f5f6f8', LN, 3) + txt(42, 28, '文件', M, 8.4, 500, 'middle') +
+      box(66, 16, 40, 18, '#f5f6f8', LN, 3) + txt(86, 28, '终端', M, 8.4, 500, 'middle') +
+      box(110, 16, 86, 18, VL, V, 3) + txt(153, 28, '子智能体 (3)', V, 8.4, 600, 'middle') +
+      `<line x1="14" y1="36" x2="366" y2="36" stroke="${LN}"/>` +
+      // L2 tabs with avatar + name + status + x
+      box(22, 44, 102, 22, VL, V, 4) + `<circle cx="33" cy="55" r="5" fill="${V}"/>` + txt(43, 58, '日志归因', V, 8.4, 600) + `<circle cx="98" cy="55" r="2.8" fill="${V}"/>` + txt(112, 58, '×', M, 9) +
+      box(130, 44, 102, 22, '#fff', LN, 4) + `<circle cx="141" cy="55" r="5" fill="${GR}"/>` + txt(151, 58, '代码检索', INK, 8.4) + `<circle cx="206" cy="55" r="2.8" fill="${GR}"/>` + txt(220, 58, '×', M, 9) +
+      box(238, 44, 102, 22, '#fff', LN, 4) + `<circle cx="249" cy="55" r="5" fill="#2c6cae"/>` + txt(259, 58, '用例回归', INK, 8.4) + `<circle cx="314" cy="55" r="2.8" fill="${GR}"/>` + txt(328, 58, '×', M, 9) +
+      cursor(176, 56, true) +
+      box(22, 76, 336, 58, '#fafafa', LN, 4) +
+      txt(32, 94, '二级 Tab 展示所有已点选 Subagent 的头像、名称与执行状态', INK, 9, 600) +
+      txt(32, 112, '点击任意二级 Tab 即时切换查看；切去「文件/终端」后再切回列表不丢失。', M, 8.5);
+  } else if (kind === 'close-l2-tab') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(24, 28, '点击二级 Tab 上的 × 关闭单个子智能体标签', INK, 9.4, 600) +
+      box(24, 40, 110, 24, VL, V, 4) + `<circle cx="36" cy="52" r="5" fill="${V}"/>` + txt(46, 55, '日志归因', V, 8.5, 600) + box(114, 44, 14, 16, '#fff', V, 2) + txt(121, 55, '×', V, 9.5, 700, 'middle') +
+      box(142, 40, 110, 24, '#fff', LN, 4) + `<circle cx="154" cy="52" r="5" fill="${GR}"/>` + txt(164, 55, '代码检索', INK, 8.5) + txt(238, 55, '×', M, 9.5) +
+      cursor(122, 53, true) +
+      box(24, 76, 332, 56, '#fafafa', LN, 4) +
+      txt(34, 95, '→ 自动切换展示相邻的「代码检索 Subagent」', INK, 9, 500) +
+      txt(34, 114, '→ 关闭最后一个二级 Tab 时自动收起右侧工具面板，左侧主线无变化', M, 8.5);
+  } else {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(14, 10, 352, 26, '#fff', LN, 6) +
+      txt(24, 26, '主对话流 · 收起右侧面板后恢复全宽极简态', INK, 9.4, 600) +
+      box(336, 14, 20, 18, '#f5f6f8', LN, 3) + txt(346, 26, '×', M, 10, 600, 'middle') +
+      cursor(348, 24, true) +
+      box(24, 46, 330, 22, '#fff', LN, 4) + `<circle cx="37" cy="57" r="5" fill="${V}"/>` + txt(48, 60, '日志归因 Subagent · 执行完成 · 12.1s', INK, 8.6) +
+      box(24, 74, 330, 22, '#fff', LN, 4) + `<circle cx="37" cy="85" r="5" fill="${GR}"/>` + txt(48, 88, '代码检索 Subagent · 执行完成 · 6.2s', INK, 8.6) +
+      box(24, 102, 330, 34, GRL, '#9ad1b0', 4) +
+      txt(34, 117, '主 Agent 吸收子任务结论继续推进主线', GR, 8.8, 600) +
+      txt(34, 130, '所有 Subagent 摘要条仍保留，随时可再次点击展开复查。', M, 8.2);
+  }
+  return `<svg viewBox="0 0 380 156" width="100%" style="display:block;border:1px solid var(--line);background:#fff" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${kind}">${body}</svg>`;
+}
+
+function buildSubagentDetailedSteps() {
+  const groups = element('div', 'search-steps');
+  const rows = [
+    ['01 主对话流保持极简，点击状态条展开右侧面板', '主对话流仅显 Subagent 状态与耗时，点击目标条', 'compact-stream', '右侧滑出工具面板并自动打开「子智能体」一级 Tab', 'drawer-open-l1',
+      '主 Agent 派生子智能体时，主对话流只展示单行「xxx subagent 正在执行任务 / 执行完成 · 耗时」，不平铺过程日志；点击任意一条后右侧按需滑出工具面板，自动激活「子智能体」一级 Tab（与文件、终端同级），左侧主线滚动位置不动。'],
+    ['02 点选多个 Subagent，二级 Tab 聚合切换对照', '在主对话流继续点击其他 Subagent 状态条', 'click-second', '二级 Tab 聚合已点选头像、名称与状态，点击即切换', 'l2-tabs-switch',
+      '继续点击主对话流中的其他 Subagent 时，右侧「子智能体」下方的二级 Tab 栏自动追加对应的头像、名称与实时状态点；点击任意二级 Tab 可在多个子任务过程间无缝切换，切去「文件/终端」一级 Tab 后再切回也不丢失。'],
+    ['03 关闭单个标签或收起面板，无损恢复极简主线', '点击二级 Tab 上的 × 关闭单个子智能体视图', 'close-l2-tab', '点击面板顶栏 × 收起，主对话流恢复全宽极简态', 'collapse-drawer',
+      '核查完毕后可点击二级 Tab 的 × 关闭单个 Subagent（关闭最后一项自动收起面板），或点击顶栏 × 一键收起右侧工具面板；主对话流始终不受影响，历史摘要条保留随时可再次点开复核。']
+  ];
+  for (const [title, leftLabel, leftKind, rightLabel, rightKind, note] of rows) {
+    const block = element('section', 'search-step');
+    const pair = element('div', 'search-states');
+    [[leftLabel, leftKind], [rightLabel, rightKind]].forEach(([label, kind]) => {
+      const state = element('div', 'investigation-state');
+      const plot = element('div');
+      plot.innerHTML = subagentPlot(kind);
+      state.append(element('strong', '', label), plot);
+      pair.append(state);
+    });
+    block.append(element('h3', '', title), pair, element('p', 'search-step-note', note));
+    groups.append(block);
+  }
+  return groups;
+}
+
+function scopedEditPlot(kind) {
+  const V = '#6B5BD2', VL = '#EEEAFB', INK = '#191A1B', M = '#6E717A', LN = '#DCDDE3', GR = '#237A4B';
+  const box = (x, y, w, h, f = '#fff', s = LN, r = 4, dash = '') =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+  const txt = (x, y, t, c = INK, sz = 9.4, fw = 500, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${fw}" font-family="var(--f-sans)" text-anchor="${anc}">${t}</text>`;
+  const mono = (x, y, t, c = M, sz = 8.4, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-family="var(--f-mono)" text-anchor="${anc}">${t}</text>`;
+  const cursor = (x, y, click = true) =>
+    (click ? `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${V}" stroke-width="1.2" stroke-opacity=".45"/><circle cx="${x}" cy="${y}" r="4.2" fill="${V}" fill-opacity=".22"/>` : '') +
+    `<path d="M${x} ${y} l2 12.5 3.2-3.8 5.2-.4z" fill="${INK}" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>`;
+  let body = '';
+  if (kind === 'toggle-marquee') {
+    body = box(14, 10, 352, 136, '#f8f8fa', LN, 6) +
+      box(14, 10, 352, 30, '#fff', LN, 6) +
+      txt(24, 28, '产物预览顶栏', INK, 9.4, 600) +
+      box(170, 16, 56, 18, '#f5f6f8', LN, 3) + txt(198, 28, '点选元素', M, 8.2, 500, 'middle') +
+      box(232, 16, 62, 18, VL, V, 3) + txt(263, 28, '框选批注', V, 8.2, 600, 'middle') +
+      box(300, 16, 56, 18, '#f5f6f8', LN, 3) + txt(328, 28, '0 批注', M, 8.2, 500, 'middle') +
+      cursor(266, 27, true) +
+      box(26, 50, 152, 84, '#fff', LN, 4) + `<rect x="36" y="64" width="70" height="7" rx="2" fill="#d4d5dd"/><rect x="36" y="78" width="110" height="5" rx="2" fill="#e6e7ec"/>` +
+      box(188, 50, 166, 84, '#fff', LN, 4) + `<rect x="198" y="64" width="84" height="7" rx="2" fill="#d4d5dd"/><rect x="198" y="78" width="124" height="5" rx="2" fill="#e6e7ec"/>`;
+  } else if (kind === 'drag-box') {
+    body = box(14, 10, 352, 136, '#f8f8fa', LN, 6) +
+      box(24, 22, 146, 110, 'rgba(107,91,210,.07)', V, 4, '4 3') +
+      `<circle cx="32" cy="30" r="3" fill="${V}"/><path d="M32 30 L160 122" stroke="${V}" stroke-width="1.2" stroke-dasharray="3 3"/>` +
+      cursor(164, 124, false) +
+      // Floating comment popover next to selection
+      box(182, 28, 174, 86, '#232428', '#3c3e47', 5) +
+      txt(192, 46, '输入修改意图（锚定当前选区）', '#c8cad3', 8.4, 500) +
+      box(192, 54, 154, 26, '#17181c', '#3d404a', 3) + txt(198, 70, '优化卡片层级与主标题对比度', '#f0f0f4', 8.3) +
+      box(192, 88, 72, 18, '#30323a', '#4f525e', 3) + txt(228, 100, '添加批注', '#ececef', 8.2, 500, 'middle') +
+      box(272, 88, 74, 18, V, V, 3) + txt(309, 100, '立即提交', '#fff', 8.2, 600, 'middle') +
+      txt(182, 132, '单点直接「立即提交」，多点先「添加批注」暂存', M, 8.3);
+  } else if (kind === 'add-pins') {
+    body = box(14, 10, 352, 136, '#f8f8fa', LN, 6) +
+      box(14, 10, 352, 28, '#fff', LN, 6) +
+      txt(24, 27, '画布已挂起多处编号锚点', INK, 9, 600) +
+      box(294, 15, 62, 18, VL, V, 3) + txt(325, 27, '2 批注 ▾', V, 8.2, 600, 'middle') +
+      box(26, 48, 152, 84, 'rgba(107,91,210,.06)', V, 4, '3 2') +
+      box(24, 42, 24, 16, '#232428', V, 3) + mono(36, 53, '#1', '#fff', 8.2, 'middle') +
+      txt(36, 88, '优化卡片布局与层次', V, 8.5, 500) +
+      box(192, 48, 162, 84, 'rgba(107,91,210,.06)', V, 4, '3 2') +
+      box(190, 42, 24, 16, '#232428', V, 3) + mono(202, 53, '#2', '#fff', 8.2, 'middle') +
+      txt(202, 88, '精简指标说明文案', V, 8.5, 500);
+  } else if (kind === 'batch-submit') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      `<line x1="168" y1="10" x2="168" y2="146" stroke="${LN}"/>` +
+      txt(22, 26, '左侧 AI 会话自动接收', V, 8.8, 600) +
+      box(22, 36, 136, 18, '#fff', LN, 3) + mono(28, 48, 'index.html', INK, 8) +
+      box(22, 58, 136, 18, VL, V, 3) + txt(28, 70, '#1 优化卡片布局与层次', V, 8, 500) +
+      box(22, 80, 136, 18, VL, V, 3) + txt(28, 92, '#2 精简指标说明文案', V, 8, 500) +
+      txt(22, 122, '● 围绕 2 处选区生成修订…', V, 8.4, 600) +
+      // Right top dropdown batch checklist
+      box(180, 18, 176, 114, '#232428', '#3c3e47', 5) +
+      txt(190, 34, '共计 2 条批注（可删除单条）', '#b9bcc6', 8.2) +
+      box(190, 42, 156, 24, '#2e3038', '#424550', 3) + txt(198, 57, '#1 优化卡片布局与层次   ×', '#f0f0f4', 8) +
+      box(190, 72, 156, 24, '#2e3038', '#424550', 3) + txt(198, 87, '#2 精简指标说明文案     ×', '#f0f0f4', 8) +
+      box(276, 104, 70, 19, V, V, 3) + txt(311, 117, '批量提交 →', '#fff', 8.2, 600, 'middle') +
+      cursor(314, 115, true);
+  } else if (kind === 'hover-snap') {
+    body = box(14, 10, 352, 136, '#f8f8fa', LN, 6) +
+      box(14, 10, 352, 28, '#fff', LN, 6) +
+      box(212, 15, 62, 18, VL, V, 3) + txt(243, 27, '点选元素', V, 8.2, 600, 'middle') +
+      box(280, 15, 62, 18, '#f5f6f8', LN, 3) + txt(311, 27, '框选批注', M, 8.2, 500, 'middle') +
+      box(34, 56, 146, 76, '#fbfaff', V, 4) +
+      box(34, 40, 72, 16, '#232428', '#232428', 2) + mono(70, 51, 'div · hero-l', '#fff', 8, 'middle') +
+      cursor(116, 94, false) +
+      box(198, 56, 150, 76, '#fff', LN, 4) +
+      txt(206, 98, '移动光标自动吸附节点轮廓', M, 8.5);
+  } else if (kind === 'click-qbar') {
+    body = box(14, 10, 352, 136, '#f8f8fa', LN, 6) +
+      box(32, 60, 186, 72, '#fbfaff', V, 4) +
+      box(32, 34, 214, 22, '#232428', '#3c3e47', 4) +
+      txt(42, 48, '一键美化   添加到会话   批注', '#d8dae2', 8.2) +
+      box(184, 37, 56, 16, V, V, 3) + txt(212, 48, '属性编辑', '#fff', 8.2, 600, 'middle') +
+      cursor(216, 48, true) +
+      txt(44, 96, '已点击选中 div · hero-l', V, 8.8, 600) +
+      txt(44, 114, '快捷浮条直达 AI 动作或原位样式面板', M, 8.3);
+  } else if (kind === 'inline-style') {
+    body = box(14, 10, 352, 136, '#f8f8fa', LN, 6) +
+      box(24, 24, 154, 108, '#eee9fb', V, 6) +
+      txt(36, 48, '目标卡片实时刷新', V, 9.2, 600) +
+      mono(36, 66, 'padding: 20px', M, 8.2) +
+      mono(36, 82, 'bg: #cbbdee', V, 8.2) +
+      // Right inline property inspector
+      box(192, 18, 164, 120, '#232428', '#3c3e47', 5) +
+      txt(202, 34, '原位属性面板 · div.hero-l', '#fff', 8.5, 600) +
+      txt(202, 56, '内边距', '#b0b3be', 8.2) + box(264, 45, 80, 16, '#17181c', '#454854', 3) + mono(304, 56, '20px', '#f0f0f4', 8.2, 'middle') +
+      txt(202, 79, '圆角', '#b0b3be', 8.2) + box(264, 68, 80, 16, '#17181c', '#454854', 3) + mono(304, 79, '6px', '#f0f0f4', 8.2, 'middle') +
+      txt(202, 102, '背景色', '#b0b3be', 8.2) + box(264, 91, 80, 16, '#17181c', V, 3) + mono(304, 102, '#cbbdee', '#d6ceff', 8.2, 'middle') +
+      cursor(316, 101, true) +
+      txt(202, 126, '确定性微调所见即所得，无需等 AI', '#a8abb6', 7.8);
+  } else {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(24, 28, '产物原位核对改动边界，支持一键撤销', INK, 9.4, 600) +
+      box(24, 40, 152, 74, '#f3faf5', '#8ccca6', 4) +
+      txt(34, 58, '✓ 选区 #1 已更新', GR, 8.8, 600) +
+      txt(34, 76, '仅改动授权选区，', INK, 8.4) +
+      txt(34, 92, '其余卡片保持原样未受影响', M, 8.2) +
+      box(190, 40, 166, 74, '#fafafa', LN, 4) +
+      txt(200, 58, '未选中区域（只读保护）', M, 8.6, 500) +
+      box(24, 120, 74, 18, '#f5f6f8', LN, 3) + txt(61, 132, '↶ 撤销修改', INK, 8.2, 500, 'middle') +
+      box(106, 120, 106, 18, VL, V, 3) + txt(159, 132, '继续框选下一轮 →', V, 8.2, 600, 'middle') +
+      cursor(64, 130, true);
+  }
+  return `<svg viewBox="0 0 380 156" width="100%" style="display:block;border:1px solid var(--line);background:#fff" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${kind}">${body}</svg>`;
+}
+
+function buildScopedEditDetailedSteps() {
+  const groups = element('div', 'search-steps');
+  const rows = [
+    ['01 顶栏开启「框选批注」并拖拽圈选局部区域', '点击顶栏「框选批注」进入选区模式', 'toggle-marquee', '拖拽拉出选框，紧贴弹出批注输入框', 'drag-box',
+      '默认浏览态不拦截产物交互；点击顶栏「框选批注」后在画布上按住拖拽拉出虚线选框，松手即贴边弹出批注输入框，并直接提供「立即提交（单条即发 AI）」与「添加批注（暂存队列）」两种提交方式。'],
+    ['02 单条即发或挂起多锚点批量提交给 AI', '连续框选添加 #1 / #2 编号锚点', 'add-pins', '展开顶栏批注清单核对后一键批量提交', 'batch-submit',
+      '需要多处修改时点击「添加批注」在画布留下 #1、#2 编号锚点；随后点击顶栏「N 批注」展开缩略清单核对或删减单条，点击「批量提交」将目标产物与全部选区批注一次性打包发给左侧 AI 会话。'],
+    ['03 切换「点选元素」吸附轮廓并唤出快捷浮条', '移动光标自动吸附目标元素边界', 'hover-snap', '点击选中弹出快捷浮条并进入属性编辑', 'click-qbar',
+      '对于间距、尺寸、背景色等确定性微调，切换「点选元素」悬停吸附目标节点并显示元素标识（如 div · hero-l）；点击后上方浮出「一键美化 / 添加到会话 / 批注 / 属性编辑」快捷浮条。'],
+    ['04 原位属性直调即时生效，支持原位核对与撤销', '在原位属性面板直接修改间距与颜色', 'inline-style', '原位核对改动边界，不满意一键撤销', 'verify-undo',
+      '在右侧属性面板修改数值或色值时画布即时反馈，无需等待 AI 生成往返；无论是 AI 批注改写还是原位编辑，未选中区域均保持不受影响，并支持一键撤销或继续下一轮框选。']
+  ];
+  for (const [title, leftLabel, leftKind, rightLabel, rightKind, note] of rows) {
+    const block = element('section', 'search-step');
+    const pair = element('div', 'search-states');
+    [[leftLabel, leftKind], [rightLabel, rightKind]].forEach(([label, kind]) => {
+      const state = element('div', 'investigation-state');
+      const plot = element('div');
+      plot.innerHTML = scopedEditPlot(kind);
+      state.append(element('strong', '', label), plot);
+      pair.append(state);
+    });
+    block.append(element('h3', '', title), pair, element('p', 'search-step-note', note));
+    groups.append(block);
+  }
+  return groups;
+}
+
+function batchReviewPlot(kind) {
+  const V = '#6B5BD2', VL = '#EEEAFB', INK = '#191A1B', M = '#6E717A', LN = '#DCDDE3', GR = '#237A4B', GRL = '#EAF6EE';
+  const box = (x, y, w, h, f = '#fff', s = LN, r = 4, dash = '') =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+  const txt = (x, y, t, c = INK, sz = 9.4, fw = 500, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${fw}" font-family="var(--f-sans)" text-anchor="${anc}">${t}</text>`;
+  const mono = (x, y, t, c = M, sz = 8.4, anc = 'start') =>
+    `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-family="var(--f-mono)" text-anchor="${anc}">${t}</text>`;
+  const cursor = (x, y, click = true) =>
+    (click ? `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${V}" stroke-width="1.2" stroke-opacity=".45"/><circle cx="${x}" cy="${y}" r="4.2" fill="${V}" fill-opacity=".22"/>` : '') +
+    `<path d="M${x} ${y} l2 12.5 3.2-3.8 5.2-.4z" fill="${INK}" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>`;
+  let body = '';
+  if (kind === 'toggle-review') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      box(14, 10, 352, 30, '#fff', LN, 6) +
+      mono(24, 28, 'spec-doc.md', INK, 9) +
+      box(262, 16, 92, 18, VL, V, 9) + `<circle cx="274" cy="25" r="4" fill="${V}"/>` + txt(284, 28, '检视模式 · 开', V, 8.2, 600) +
+      cursor(316, 26, true) +
+      box(24, 50, 332, 86, '#fff', LN, 4) +
+      txt(36, 68, '# 方案规格文档', INK, 10.5, 600) +
+      `<rect x="36" y="78" width="260" height="5.5" rx="2" fill="#dcdde4"/><rect x="36" y="90" width="220" height="5.5" rx="2" fill="#e6e7ec"/>` +
+      txt(36, 120, '开启「检视模式」后，在正文划词即可添加锚定批注', M, 8.5);
+  } else if (kind === 'text-select') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(26, 30, '在 Markdown 正文中按住光标划词拖选片段', INK, 9.2, 600) +
+      box(24, 40, 332, 40, '#fafafa', LN, 4) +
+      txt(34, 58, '当前方案采用默认静态分块，', M, 8.6) +
+      box(148, 46, 136, 17, VL, V, 2) + txt(154, 58, '暂未说明非对齐尾块边界', V, 8.6, 600) +
+      cursor(284, 57, false) +
+      // Popover under selection
+      box(148, 70, 198, 64, '#232428', '#3c3e47', 5) +
+      txt(158, 86, '添加检视意见（锚定选中文本）', '#b8bbc5', 8) +
+      box(158, 92, 178, 19, '#17181c', '#454854', 3) + txt(164, 105, '补充非对齐尾块的 mask 处理说明', '#f0f0f4', 8) +
+      box(274, 115, 62, 15, V, V, 3) + txt(305, 125.5, '提交批注', '#fff', 8, 600, 'middle');
+  } else if (kind === 'submit-comment') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      `<line x1="202" y1="10" x2="202" y2="146" stroke="${LN}"/>` +
+      txt(22, 26, '左侧原文保留高亮与角标', INK, 8.8, 600) +
+      box(22, 36, 170, 98, '#fff', LN, 4) +
+      box(30, 48, 124, 16, VL, V, 2) + txt(35, 59, '参数命名口径不一致', V, 8.2, 600) + box(156, 48, 18, 16, V, V, 2) + mono(165, 59, '#1', '#fff', 7.8, 'middle') +
+      `<rect x="30" y="72" width="136" height="5" rx="2" fill="#e2e3ea"/>` +
+      box(30, 86, 124, 16, VL, V, 2) + txt(35, 97, '未说明非对齐尾块边界', V, 8.2, 600) + box(156, 86, 18, 16, V, V, 2) + mono(165, 97, '#2', '#fff', 7.8, 'middle') +
+      txt(212, 26, '右侧检视面板（3 人检视）', V, 8.8, 600) +
+      box(212, 36, 144, 42, '#fff', V, 4) + txt(220, 50, '#1 检视人 A · 已提交', V, 8, 600) + txt(220, 66, '统一输入参数命名规范', INK, 8) +
+      box(212, 84, 144, 42, '#fff', LN, 4) + txt(220, 98, '#2 检视人 B · 已提交', INK, 8, 600) + txt(220, 114, '补充尾块边界处理规则', M, 8);
+  } else if (kind === 'bidir-sync') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      `<line x1="196" y1="10" x2="196" y2="146" stroke="${LN}"/>` +
+      box(24, 24, 160, 108, '#fff', LN, 4) +
+      box(32, 62, 136, 20, VL, V, 3) + txt(38, 75, '未说明非对齐尾块边界 #2', V, 8.2, 600) +
+      `<path d="M168 72 H208" stroke="${V}" stroke-width="1.4" stroke-dasharray="3 2"/>` +
+      box(208, 48, 148, 52, '#faf9fe', V, 4) +
+      txt(216, 65, '#2 检视人 B（选中定位）', V, 8.4, 600) +
+      txt(216, 82, '点击评论卡片 ↔ 左侧原文', INK, 8.2) +
+      txt(216, 94, '双向滚动高亮，不丢上下文', M, 7.8) +
+      cursor(272, 74, true);
+  } else if (kind === 'switch-version') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      `<line x1="14" y1="42" x2="366" y2="42" stroke="${LN}"/>` +
+      txt(24, 29, '右侧检视面板 · 版本切换器', INK, 9.4, 600) +
+      box(204, 16, 72, 19, '#f5f6f8', LN, 3) + txt(240, 29, 'v1 检视版', M, 8.2, 500, 'middle') +
+      box(282, 16, 74, 19, VL, V, 3) + txt(319, 29, 'v2 修复版', V, 8.2, 600, 'middle') +
+      cursor(320, 28, true) +
+      box(24, 54, 156, 78, '#fafafa', LN, 4) +
+      txt(34, 72, 'v1 检视版快照', M, 8.8, 600) +
+      txt(34, 90, '保留原始正文高亮与', M, 8.2) + txt(34, 104, '3 条待修复检视意见', M, 8.2) +
+      box(196, 54, 160, 78, GRL, '#9ad1b0', 4) +
+      txt(206, 72, 'v2 修复版快照', GR, 8.8, 600) +
+      txt(206, 90, '同步展示 AI 修复后正文', INK, 8.2) + txt(206, 104, '与逐条意见对应改动', INK, 8.2);
+  } else if (kind === 'version-compare') {
+    body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
+      `<line x1="196" y1="10" x2="196" y2="146" stroke="${LN}"/>` +
+      txt(24, 26, '左侧正文 · v2 修复前后对照', INK, 8.8, 600) +
+      box(24, 36, 162, 96, '#fff', LN, 4) +
+      box(32, 48, 146, 20, '#fdf2f0', '#e3b3ab', 2) + txt(38, 61, '- 暂未说明非对齐尾块边界', '#9e3c28', 7.8) +
+      box(32, 74, 146, 22, GRL, '#8ccca6', 2) + txt(38, 88, '+ 补齐非 16 对齐尾块 mask', GR, 7.8, 600) +
+      txt(206, 26, '右侧对应版本意见状态', V, 8.8, 600) +
+      box(206, 36, 150, 40, GRL, '#8ccca6', 4) + txt(214, 51, '#1 参数命名 · 已修复 ✓', GR, 8.2, 600) + txt(214, 66, '已统一为 spec_input', M, 7.8) +
+      box(206, 82, 150, 40, GRL, '#8ccca6', 4) + txt(214, 97, '#2 尾块边界 · 已修复 ✓', GR, 8.2, 600) + txt(214, 112, '已补充 mask 处理说明', M, 7.8);
+  } else if (kind === 'click-ai-fix') {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(24, 28, '全员检视完成（3/3 检视人）· 被检视人触发一键修复', INK, 9.2, 600) +
+      box(24, 38, 332, 54, '#fafafa', LN, 4) +
+      txt(34, 55, '✓ 检视人 A（1 条）   ✓ 检视人 B（1 条）   ✓ 检视人 C（1 条）', GR, 8.4, 500) +
+      txt(34, 75, '汇总 3 条原文锚定意见，将基于 v1 基线生成 v2 修订版本', M, 8.3) +
+      box(24, 102, 332, 28, V, V, 4) +
+      txt(190, 120, '✦ 一键让 AI 修复检视任务（共 3 条意见）', '#fff', 9.2, 600, 'middle') +
+      cursor(244, 118, true);
+  } else {
+    body = box(14, 10, 352, 136, '#fff', LN, 6) +
+      txt(24, 28, 'AI 产出 v2 修订 · 逐条核对意见与改动后关闭', INK, 9.2, 600) +
+      box(24, 38, 332, 28, GRL, '#9ad1b0', 4) + txt(34, 55, '#1 参数命名不一致 → 已改写 L12', GR, 8.4, 600) + box(294, 43, 52, 18, '#fff', '#8ccca6', 3) + txt(320, 55, '已确认 ✓', GR, 8, 600, 'middle') +
+      box(24, 72, 332, 28, '#faf9fe', V, 4) + txt(34, 89, '#2 缺少尾块边界说明 → 已补充 L28', V, 8.4, 600) + box(294, 77, 52, 18, V, V, 3) + txt(320, 89, '确认关闭', '#fff', 8, 600, 'middle') +
+      cursor(322, 87, true) +
+      txt(24, 124, '每条改动可追溯回原始检视意见，作者核对无误后逐条关闭闭环', M, 8.5);
+  }
+  return `<svg viewBox="0 0 380 156" width="100%" style="display:block;border:1px solid var(--line);background:#fff" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${kind}">${body}</svg>`;
+}
+
+function buildBatchReviewDetailedSteps() {
+  const groups = element('div', 'search-steps');
+  const rows = [
+    ['01 开启「检视模式」并在原文划词选中片段', '点击顶栏开关进入检视模式', 'toggle-review', '按住光标划词拖选片段，弹出批注框', 'text-select',
+      '打开 Markdown 产物预览后点击顶栏「检视模式」开启批注态；检视人在左侧正文中按住划词选中待修改句子或段落，松手即紧贴选区弹出批注输入框并绑定该段原文。'],
+    ['02 提交批注并建立「原文高亮 ↔ 右侧面板」双向联动', '提交后原文保留高亮与 #编号，右侧汇总评论', 'submit-comment', '点击原文高亮或右侧评论卡片双向滚动定位', 'bidir-sync',
+      '批注提交后左侧原文保留紫色高亮与编号角标，右侧检视面板同步汇集多位检视人的意见与完成进度；点击任一侧条目另一侧自动定位高亮，避免评审脱离正文上下文。'],
+    ['03 右侧面板顶部切换版本，跨版本对照意见与改动', '点击版本切换器（v1 检视版 ⇄ v2 修复版）', 'switch-version', '同步刷新对应版本的正文差异与意见状态', 'version-compare',
+      '检视与修复过程中，可随时在右侧面板顶部切换不同版本快照：v1 保留原始正文与待修意见，v2 展示修复后差异与逐条状态，方便跨版本核对修改是否到位。'],
+    ['04 全员检视完成后一键交由 AI 修复并逐条确认关闭', '点击「一键让 AI 修复检视任务」生成 v2 修订', 'click-ai-fix', '逐条核对意见与改动对应关系后确认关闭', 'verify-resolve',
+      '待多位检视人完成检视后，由被检视人显式点击「一键让 AI 修复检视任务」；AI 基于 v1 基线与全部意见产出 v2 修订并逐条映射改动位置，作者核对无误后逐项确认关闭完成闭环。']
+  ];
+  for (const [title, leftLabel, leftKind, rightLabel, rightKind, note] of rows) {
+    const block = element('section', 'search-step');
+    const pair = element('div', 'search-states');
+    [[leftLabel, leftKind], [rightLabel, rightKind]].forEach(([label, kind]) => {
+      const state = element('div', 'investigation-state');
+      const plot = element('div');
+      plot.innerHTML = batchReviewPlot(kind);
+      state.append(element('strong', '', label), plot);
+      pair.append(state);
+    });
+    block.append(element('h3', '', title), pair, element('p', 'search-step-note', note));
+    groups.append(block);
+  }
+  return groups;
+}
+
 function buildSubagentInteractions() {
   const wrap=element('div','sub-shell sub-player');
   const agents=[
@@ -12121,10 +13018,15 @@ function showCard() {
   const aliases = {
     T10:'T07', T11:'T08', T12:'T09',
     'AI-OVERVIEW':'G00', 'AI-PRINCIPLES':'G00', 'TUI-OVERVIEW':'C00',
+    A00:'AI-MODES', P00:'AI-MODES',
+    AP01:'AI-MODES', AP02:'AI-MODES', AP03:'AI-MODES', AP04:'AI-MODES', AP05:'AI-MODES', AP06:'AI-MODES',
     p01:'C01', p02:'C02', p03:'C03', p04:'C04', p05:'C05',
     p06:'C06', p07:'C07', p08:'C08', p09:'C09'
   };
-  const jumpAnchor = {'AI-OVERVIEW':'ai-overview', 'AI-PRINCIPLES':'ai-principles'}[requestedId];
+  const jumpAnchor = {
+    'AI-OVERVIEW':'ai-overview', 'AI-PRINCIPLES':'ai-principles',
+    AP01:'mode-P01', AP02:'mode-P02', AP03:'mode-P03', AP04:'mode-P04', AP05:'mode-P05', AP06:'mode-P06'
+  }[requestedId];
   const id = aliases[requestedId] || requestedId;
   const visibleCards = reviewPages;
   const card = visibleCards.find(item => item.id === id) ?? visibleCards[0];
@@ -12214,14 +13116,14 @@ function showCard() {
   } else {
     const illustration = card.id === 'A01' ? buildContextEntryStructure()
       : card.id === 'A02' ? buildClarifyStructure()
-      : card.id === 'A03' ? buildAgentTeamStructure()
-      : card.id === 'A04' ? buildSubagentStructure()
-      : card.id === 'A05' ? buildWorkflowStructure()
-      : card.id === 'A06' ? buildScopedEditStructure()
-      : card.id === 'A07' ? buildBatchReviewStructure()
+      : card.id === 'A_TEAM' ? buildAgentTeamStructure()
+      : card.id === 'A03' ? buildSubagentStructure()
+      : card.id === 'A04' ? buildWorkflowStructure()
+      : card.id === 'A05' ? buildScopedEditStructure()
+      : card.id === 'A06' ? buildBatchReviewStructure()
       : buildAnatomyExample(card);
-    const structureIntro = card.id === 'A03' ? '在主线查看任务分配，点开成员进入子任务会话，核对后可原路返回。'
-      : card.id === 'A05' ? '顶部索引按阶段排列步骤，标明各步的执行状态。点击步骤可切换查看。'
+    const structureIntro = card.id === 'A_TEAM' ? '在主线查看任务分配，点开成员进入子任务会话，核对后可原路返回。'
+      : card.id === 'A04' ? '顶部索引按阶段排列步骤，标明各步的执行状态。点击步骤可切换查看。'
       : card.id === 'A01' ? contextEntryStructureIntro
       : card.id === 'A02' ? '以 Softmax 验收为例，卡片一次呈现一个问题。可通过右上角的题号或箭头切换，比较各题的选项。'
       : card.surface + '的主要内容区和操作入口。' + (illustration ? '悬浮画布编号或下方图例可联动对照。' : '');
@@ -12231,43 +13133,43 @@ function showCard() {
     content.append(principles, anatomy);
     if (card.id === 'A01') {
       const interaction = makePanel('交互说明');
-      interaction.append(buildContextEntryInteractions());
+      interaction.append(buildContextEntryDetailedSteps(), buildStates(card));
       const example = makePanel('落地案例与设计储备');
       example.append(element('p', '', toolkitDrafts[card.id].example), buildShippedCases(card));
       content.append(interaction, example);
     } else if (card.id === 'A02') {
       const interaction = makePanel('交互说明');
-      interaction.append(buildClarifyInteractions(), buildStates(card));
+      interaction.append(buildClarifyDetailedSteps(), buildClarifyInteractions(), buildStates(card));
       const example = makePanel('待落地案例 · 确认算子输入规格');
       example.append(element('p', 'example-text', card.example), buildClarifyOperatorCase());
       content.append(interaction, example);
-    } else if (card.id === 'A03') {
+    } else if (card.id === 'A_TEAM') {
       const interaction = makePanel('交互说明');
       interaction.append(buildPatternWalkthrough(card.id), buildAgentTeamStructure(true), buildStates(card));
       const example = makePanel('落地案例与算子迁移');
       example.append(element('p', 'example-text', card.example), buildShippedCases(card), buildAgentTeamOperatorCase());
       content.append(interaction, example);
-    } else if (card.id === 'A04') {
+    } else if (card.id === 'A03') {
       const interaction = makePanel('交互说明');
-      interaction.append(buildPatternWalkthrough(card.id), buildSubagentInteractions(), buildStates(card));
+      interaction.append(buildSubagentDetailedSteps(), buildSubagentInteractions(), buildStates(card));
       const example = makePanel('落地案例与算子设计储备');
       example.append(buildShippedCases(card), buildSubagentOperatorCase());
       content.append(interaction, example);
-    } else if (card.id === 'A05') {
+    } else if (card.id === 'A04') {
       const interaction = makePanel('交互说明');
-      interaction.append(buildPatternWalkthrough(card.id), buildWorkflowInteractions(), buildStates(card));
+      interaction.append(buildWorkflowDetailedSteps(), buildWorkflowInteractions(), buildStates(card));
       const example = makePanel('落地案例与算子迁移');
       example.append(element('p', 'example-text', card.example), buildShippedCases(card), buildWorkflowOperatorCase());
       content.append(interaction, example);
-    } else if (card.id === 'A06') {
+    } else if (card.id === 'A05') {
       const interaction = makePanel('交互说明');
-      interaction.append(buildPatternWalkthrough(card.id), buildScopedEditInteractions(), buildStates(card));
+      interaction.append(buildScopedEditDetailedSteps(), buildScopedEditInteractions(), buildStates(card));
       const example = makePanel('落地案例-码道（开发者领域）');
       example.append(element('p', 'example-text', card.example), buildShippedCases(card), buildOperatorReportTransfer());
       content.append(interaction, example);
-    } else if (card.id === 'A07') {
+    } else if (card.id === 'A06') {
       const interaction = makePanel('交互说明');
-      interaction.append(buildPatternWalkthrough(card.id), buildBatchReviewInteractions(), buildStates(card));
+      interaction.append(buildBatchReviewDetailedSteps(), buildBatchReviewInteractions(), buildStates(card));
       const example = makePanel('落地案例与算子映射');
       example.append(element('p', 'example-text', card.example), buildCoEditScenario(card));
       content.append(interaction, example);
