@@ -6541,7 +6541,6 @@ function buildDomainIntro() {
           <div class="lib-head"><div><span class="lib-kicker">工具交互 · 设计模式</span><h3>看清对象、定位问题、核对证据</h3></div><strong class="lib-count">${toolIds.length}</strong></div>
           <p>围绕计算图、控制流、代码联动、泳道和内存视图，提炼搜索、定位、锁定、下钻、对比与测量。</p>
           <div class="lib-chips">${toolIds.map(id => chip(id)).join('')}</div>
-          <p class="lib-foot">落地产品 · PyPTO Toolkit</p>
         </div>
         <div class="lib-block is-ai">
           <div class="lib-head"><div><span class="lib-kicker">AI 辅助 · 设计模式</span><h3>明确意图、掌握过程、验收结果</h3></div><strong class="lib-count">${uiIds.length + tuiPatternIds.length}</strong></div>
@@ -7100,8 +7099,7 @@ function buildCatalog() {
       tuiSub.append(tuiHead, tuiBody);
       group.append(tuiSub);
     } else {
-      for (const [index, card] of items.entries()) {
-        if (prefix === 'T' && index === 0) group.append(element('p', 'nav-section-label', '落地产品 · PyPTO Toolkit'));
+      for (const card of items) {
         appendNavItem(group, card);
       }
     }
