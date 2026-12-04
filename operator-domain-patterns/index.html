@@ -1774,6 +1774,18 @@
   .wf-pinned-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
   .wf-pinned-title { display:inline-flex; align-items:center; gap:7px; font:600 12.5px/1.4 var(--f-sans); color:var(--ink); }
   .wf-dots-pill { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border:1px solid var(--line-strong); border-radius:999px; background:#fff; }
+  .wf-minimap { position:relative; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border:1px solid var(--line-strong); border-radius:999px; background:#fff; user-select:none; touch-action:none; cursor:grab; }
+  .wf-minimap:active { cursor:grabbing; }
+  .wf-minimap-thumb { position:absolute; top:2px; bottom:2px; border:1.5px solid var(--ai); border-radius:999px; background:rgba(107,91,210,.14); pointer-events:none; transition:left .22s cubic-bezier(.22,1,.36,1), width .22s; }
+  .wf-minimap.is-dragging .wf-minimap-thumb { transition:none; }
+  .wf-mdot { position:relative; z-index:1; width:10px; height:10px; padding:0; border:0; background:transparent; display:grid; place-items:center; cursor:pointer; }
+  .wf-mdot i { width:7px; height:7px; border-radius:50%; background:#cfd1da; display:block; transition:transform .12s; }
+  .wf-mdot:hover i, .wf-mdot.is-hl i { transform:scale(1.35); box-shadow:0 0 0 2px rgba(107,91,210,.28); }
+  .wf-mdot.is-done i { background:#2e9d60; }
+  .wf-mdot.is-run i { background:var(--ai); }
+  .wf-mdot.is-wait i { background:#d48c28; }
+  .wf-minimap-tip { position:absolute; top:calc(100% + 6px); right:0; z-index:9; padding:5px 9px; background:#232428; color:#f2f2f5; border:1px solid #3c3e47; border-radius:4px; font:500 10.5px/1.4 var(--f-sans); white-space:nowrap; box-shadow:0 6px 16px rgba(0,0,0,.18); pointer-events:none; }
+  .wf-minimap-tip b { color:#cfc8ff; margin-left:6px; font-weight:500; }
   .wf-dot { width:7px; height:7px; border-radius:50%; background:#d2d4dc; display:inline-block; flex:none; }
   .wf-dot.is-done { background:#2e9d60; }
   .wf-dot.is-run { background:var(--ai); box-shadow:0 0 0 2px rgba(107,91,210,.2); }
@@ -5208,7 +5220,7 @@ const cards = [
     sources:[['AscendC Toolkit 可视化报告与 CANNWork 联动分析','https://gitcode.com/cann/asc-vscode/blob/master/docs/user_guide.md#%E5%8F%AF%E8%A7%86%E5%8C%96%E6%8A%A5%E5%91%8A%E5%8A%9F%E8%83%BD%E7%89%B9%E6%80%A7']]
   },
   {
-    id:'A02', title:'任务挂起澄清与确认', section:'设计模式 · 任务委托式', surface:'输入框上方停靠澄清面板 + 对话流等待态', maturity:'设计提案（含算子规格确认待落地案例）', updatedAt:'2026-12-03',
+    id:'A02', title:'任务挂起澄清与确认', section:'设计模式 · 任务委托式', surface:'输入框上方停靠澄清面板 + 对话流等待态', maturity:'已落地案例 · CANN Bot、码道', updatedAt:'2026-12-03',
     one:'任务缺少关键信息时暂停，等你确认后继续。',
     scene:'Agent 执行任务时遇到缺失参数或方案分歧，会暂停并列出待确认的问题。开发者补齐答案后，任务从原步骤继续。',
     question:'Agent 执行中途卡住需要我补充或拍板时，如何一眼看清它在等我回答什么，并就近以最低成本完成确认？',
@@ -5269,7 +5281,7 @@ const cards = [
     sources:[]
   },
   {
-    id:'A03', title:'Subagent执行与按需查看', en:'Subagent On-Demand Drawer', section:'设计模式 · 任务委托式', surface:'主对话流精简状态耗时条 → 右侧工具面板「子智能体」一级 Tab + 已打开 Subagent 二级 Tab', maturity:'已落地案例 · 码道 CodeArts', reserve:'待落地案例 · 算子开发', updatedAt:'2026-12-03',
+    id:'A03', title:'Subagent执行与按需查看', en:'Subagent On-Demand Drawer', section:'设计模式 · 任务委托式', surface:'主对话流精简状态耗时条 → 右侧工具面板「子智能体」一级 Tab + 已打开 Subagent 二级 Tab', maturity:'已落地案例 · 码道 CodeArts、CANN Bot', updatedAt:'2026-12-03',
     one:'在主会话看子智能体进度，点开摘要查看执行记录。',
     scene:'主 Agent 同时委派代码检索、日志分析等子任务时，主会话展示各项进度。需要核查某个结果时，可在右侧查看该子智能体的执行记录。',
     question:'主 Agent 后台调用多个 Subagent 时，如何避免主对话流被过程日志刷屏，又能随时按需点开并切换查看多个 Subagent 的详细执行过程？',
@@ -5316,7 +5328,7 @@ const cards = [
     ],
     parts:[
       ['固定流程标题','标题标明当前 Workflow。滚动步骤详情时，标题和索引留在顶部。'],
-      ['全流程状态总览','每个圆点对应一个步骤，顺序与下方索引一致，可快速找到等待确认的位置。'],
+      ['全流程状态总览','每个圆点对应一个步骤，顺序与下方索引一致；支持悬停预览、点击直达，并在步骤较多时拖动视口滑块快速定位某一区间。'],
       ['阶段分组','阶段名称标在步骤上方，将一段连续工作归入同一组。'],
       ['步骤切换入口','点击步骤名称查看该步记录。高亮边框标出正在查看的步骤。'],
       ['单步执行状态','步骤名称前的图标表示执行状态。回看其他步骤时，已完成、等待确认和待执行的标记保持准确。']
@@ -11908,27 +11920,34 @@ function workflowPlot(kind) {
       box(34, 108, 312, 20, '#f7f7fa', LN, 3) + mono(42, 121, '✓ 读取文件 context-brief.md   ✓ 检索上游依赖 4 处', M, 8.4);
   } else if (kind === 'hover-dots') {
     body = box(14, 10, 352, 136, '#fff', LN, 6) +
-      txt(24, 30, '多阶段研发交付 Workflow', INK, 10.5, 600) +
-      box(238, 17, 114, 18, '#fff', V, 9) +
-      `<circle cx="252" cy="26" r="3.5" fill="${GR}"/><circle cx="268" cy="26" r="3.5" fill="${GR}"/><circle cx="284" cy="26" r="4.5" fill="${AMB}" stroke="${V}" stroke-width="1.2"/><circle cx="300" cy="26" r="3.5" fill="#cfd1da"/><circle cx="316" cy="26" r="3.5" fill="#cfd1da"/><circle cx="332" cy="26" r="3.5" fill="#cfd1da"/>` +
-      cursor(286, 28, false) +
-      box(176, 48, 176, 44, '#232428', '#232428', 5) +
-      txt(186, 65, '1.3 等待 Owner 确认', '#fff', 9.5, 600) +
-      txt(186, 81, '状态：等待确认 ⊖ · 点击直接定位', '#cfc8ff', 8.5, 400) +
-      txt(24, 118, '悬停右上角圆点胶囊，无需横向滚动即可预览任意步状态', M, 9, 400);
+      txt(24, 30, '超长多阶段 Workflow（10 步）', INK, 10, 600) +
+      box(208, 17, 146, 18, '#fff', LN, 9) +
+      box(214, 19.5, 48, 13, VL, V, 6) +
+      `<circle cx="222" cy="26" r="3" fill="${GR}"/><circle cx="234" cy="26" r="3" fill="${GR}"/><circle cx="246" cy="26" r="3.8" fill="${AMB}" stroke="${V}" stroke-width="1.1"/><circle cx="258" cy="26" r="3" fill="#cfd1da"/><circle cx="270" cy="26" r="3" fill="#cfd1da"/><circle cx="282" cy="26" r="3" fill="#cfd1da"/><circle cx="294" cy="26" r="3" fill="#cfd1da"/><circle cx="306" cy="26" r="3" fill="#cfd1da"/><circle cx="318" cy="26" r="3" fill="#cfd1da"/><circle cx="330" cy="26" r="3" fill="#cfd1da"/><circle cx="342" cy="26" r="3" fill="#cfd1da"/>` +
+      cursor(248, 28, true) +
+      box(176, 48, 178, 44, '#232428', '#232428', 5) +
+      txt(186, 65, '1.3 等待 Owner 确认', '#fff', 9.4, 600) +
+      txt(186, 81, '状态：等待确认 ⊖ · 点击直达该步', '#cfc8ff', 8.4, 400) +
+      txt(24, 118, '悬停任意圆点预览摘要，点击单个圆点直接定位到对应步骤', M, 8.8, 400);
   } else if (kind === 'click-dot-jump') {
     body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
-      box(14, 10, 352, 54, '#fff', LN, 6) +
-      box(262, 16, 92, 15, '#fff', V, 7) +
-      `<circle cx="274" cy="23.5" r="3" fill="${GR}"/><circle cx="288" cy="23.5" r="3" fill="${GR}"/><circle cx="302" cy="23.5" r="3.6" fill="${AMB}"/><circle cx="316" cy="23.5" r="3" fill="#cfd1da"/><circle cx="330" cy="23.5" r="3" fill="#cfd1da"/>` +
-      cursor(303, 25, true) +
-      pill(24, 37, 74, '1.2 草稿', 'done') + txt(102, 50, '→', M, 9) +
-      pill(112, 37, 116, '1.3 等待确认（居中）', 'wait', true) + txt(232, 50, '→', M, 9) +
-      pill(242, 37, 84, '2.1 执行', 'pending') +
-      `<path d="M302 32 C260 36 220 35 174 37" stroke="${V}" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>` +
-      box(24, 74, 332, 60, '#fff', V, 5) +
-      txt(34, 92, '对话流同步锚定至「1.3 等待 Owner 确认」现场', V, 9.5, 600) +
-      txt(34, 110, '横向轨道自动将目标胶囊滚入中央，并展开该步执行与确认卡。', M, 8.8, 400);
+      box(14, 10, 352, 62, '#fff', LN, 6) +
+      txt(24, 26, '按住视口滑块快速拖动', V, 9.2, 600) +
+      // Long 10-dot minimap capsule with dragged viewport thumb on the right range (Stage 3)
+      box(188, 15, 166, 18, '#f8f8fb', LN, 9) +
+      box(195, 18, 42, 12, 'none', '#c9cad4', 6, '2 2') +
+      box(282, 17.5, 64, 13, VL, V, 6) +
+      `<circle cx="200" cy="24" r="2.8" fill="${GR}"/><circle cx="213" cy="24" r="2.8" fill="${GR}"/><circle cx="226" cy="24" r="2.8" fill="${GR}"/><circle cx="239" cy="24" r="2.8" fill="${GR}"/><circle cx="252" cy="24" r="2.8" fill="${GR}"/><circle cx="265" cy="24" r="2.8" fill="${GR}"/><circle cx="278" cy="24" r="2.8" fill="${GR}"/><circle cx="292" cy="24" r="3.2" fill="${V}"/><circle cx="306" cy="24" r="2.8" fill="#cfd1da"/><circle cx="320" cy="24" r="2.8" fill="#cfd1da"/><circle cx="334" cy="24" r="2.8" fill="#cfd1da"/>` +
+      `<path d="M238 24 H279 M274 20.5 L279 24 L274 27.5" stroke="${V}" stroke-width="1.3" fill="none"/>` +
+      cursor(314, 26, false) +
+      // Synced Stage 3 range revealed below
+      pill(24, 43, 98, '3.1 瓶颈分析 ●', 'run', true) + txt(126, 56, '→', M, 9) +
+      pill(136, 43, 96, '3.2 性能回归', 'pending') + txt(236, 56, '→', M, 9) +
+      pill(246, 43, 98, '3.3 交付汇总', 'pending') +
+      `<path d="M312 31 C278 39 148 37 86 43" stroke="${V}" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>` +
+      box(24, 82, 332, 54, '#fff', V, 5) +
+      txt(34, 100, '实时联动平移下方横向索引条至所拖区间（Stage 3）', V, 9.2, 600) +
+      txt(34, 118, '面对 10+ 步长流程时，拖动圆点滑块即可秒级定位任意范围。', M, 8.6, 400);
   } else if (kind === 'step-wait') {
     body = box(14, 10, 352, 136, '#fafafa', LN, 6) +
       box(14, 10, 352, 42, '#fff', LN, 6) +
@@ -11964,10 +11983,8 @@ function buildWorkflowDetailedSteps() {
       'Workflow 启动后固定吸附在对话窗口顶部，下方执行日志滚动时不被顶出视口；每个 Step 胶囊与右上角圆点序列严格映射「已完成 ✓ / 执行中 ● / 等待确认 ⊖ / 执行失败 ✕ / 未执行 ○」，拒绝笼统百分比。'],
     ['02 横向滚动索引条并点击切换步骤', '步骤较多时横向滚动浏览全部 Stage / Step', 'h-scroll', '点击任意 Step 胶囊，下方即刻定位执行详情', 'click-switch',
       '多 Stage 长流程超出窗口宽度时，横向索引条支持平滑滚动浏览；点击任意已完成或进行中的 Step 胶囊，该胶囊切为紫色查看态，下方对话流立即切换并锚定至该步的耗时、思考摘要与工具调用详情。'],
-    ['03 右上角圆点总览悬停预览与点击直达', '悬停圆点胶囊快速查看各步名称与状态', 'hover-dots', '点击目标圆点同步居中胶囊并跳转现场', 'click-dot-jump',
-      '右上角圆点胶囊作为全局微缩总览始终全量可见：悬停任意圆点浮出对应步骤名称与状态，点击后下方索引条自动将该 Step 居中高亮，对话流同步滚至该步现场，适合跨多个 Stage 快速跳转。'],
-    ['04 单步挂起确认与失败精准停靠续跑', '等待确认：停靠检查点，确认后解锁下一 Stage', 'step-wait', '执行失败：标红停靠出错步，支持单步重试', 'step-fail',
-      '遇到人工确认节点（⊖）时停靠当前步，拍板确认后立即转绿并解锁下一 Stage；若某步执行失败（✕），顶部与下方同步标红停靠，后续步骤保持「未执行 ○」，修复后可从出错步单步重试续跑，不重跑前置已通过 Stage。']
+    ['03 右上角圆点总览：悬停预览、点击直达与拖动定位', '悬停圆点预览状态，点击单个圆点直达步骤', 'hover-dots', '按住视口滑块快速拖动，平移查看长流程任意区间', 'click-dot-jump',
+      '右上角圆点胶囊兼作“全局微缩索引条”，尤其适用于 Step 数量较多的超长流程：悬停圆点可预览对应步骤名称与状态，点击单个圆点直接定位；按住胶囊内的视口滑块左右快速拖动，可实时联动平移下方 Stage/Step 横向轨道，迅速定位任意范围的步骤。']
   ];
   for (const [title, leftLabel, leftKind, rightLabel, rightKind, note] of rows) {
     const block = element('section', 'search-step');
@@ -11987,38 +12004,52 @@ function buildWorkflowDetailedSteps() {
 
 function buildWorkflowInteractions() {
   const wrap = element('div', 'sk16-card');
+  const steps = [
+    { id:'1.1', stage:'Stage 1 · 准备', title:'1.1 收集输入', status:'done', dur:'1.4s', lines:[76, 88, 54] },
+    { id:'1.2', stage:'Stage 1 · 准备', title:'1.2 依赖扫描', status:'done', dur:'2.1s', lines:[82, 62, 70] },
+    { id:'1.3', stage:'Stage 1 · 准备', title:'1.3 方案草稿', status:'done', dur:'2.8s', lines:[70, 90, 48] },
+    { id:'2.1', stage:'Stage 2 · 执行', title:'2.1 代码生成', status:'done', dur:'6.4s', lines:[86, 74, 60] },
+    { id:'2.2', stage:'Stage 2 · 执行', title:'2.2 构建校验', status:'run',  dur:'进行中', lines:[80, 66, 52] },
+    { id:'2.3', stage:'Stage 2 · 执行', title:'2.3 边界回归', status:'pending', dur:'待执行', lines:[60, 44] },
+    { id:'3.1', stage:'Stage 3 · 验收', title:'3.1 瓶颈分析', status:'pending', dur:'待执行', lines:[68, 48] },
+    { id:'3.2', stage:'Stage 3 · 验收', title:'3.2 性能对比', status:'pending', dur:'待执行', lines:[64, 42] },
+    { id:'3.3', stage:'Stage 3 · 验收', title:'3.3 交付汇总', status:'pending', dur:'待执行', lines:[58, 40] }
+  ];
   const frames = [
-    { key:'01 顶部吸顶总览', view:'1.3', st:['done','done','wait','pending','pending','pending'],
-      cap:'Workflow 索引条固定于窗口顶部，右上角圆点胶囊与各 Stage/Step 胶囊实时反映 1.1–1.2 完成、1.3 等待确认、Stage 2–3 未执行。',
-      block:'1.3 检查点挂起 · 等待确认', lines:[82, 64], confirm:true },
-    { key:'02 点击 1.1 回看步骤', view:'1.1', st:['done','done','wait','pending','pending','pending'],
-      cap:'点击顶部索引条中的历史步骤「1.1」，下方对话流即刻锚定/切换至 1.1 的执行过程，无需手动翻找几十屏历史记录。',
-      block:'1.1 历史执行过程 · 已完成 (1.4s)', lines:[74, 90, 56], confirm:false },
-    { key:'03 确认并解锁 Stage 2', view:'2.1', st:['done','done','done','run','pending','pending'],
-      cap:'回到 1.3 完成拍板确认后，顶部 1.3 胶囊与状态圆点立即转绿 ✓，自动流转并高亮进入 Stage 2 / 2.1 执行中。',
-      block:'2.1 核心变更执行中 ●', lines:[86, 68, 48], confirm:false },
-    { key:'04 单步异常精准停靠', view:'2.1', st:['done','done','done','fail','pending','pending'],
-      cap:'若 2.1 发生编译或校验失败，顶部索引条精准标红 ✕ 停靠在 2.1，后续 2.2 与 3.1 严格保持「未执行 ○」，支持单步重试续跑。',
-      block:'2.1 执行失败 ✕ · 后续步骤保持未执行', lines:[78, 54], fail:true }
+    { key:'01 顶部吸顶总览', view:4, pan:0.38, tip:null,
+      cap:'超长多阶段 Workflow（9 步）固定在顶部，右上角圆点胶囊用紫色视口滑块标出当前可见区间，并同步呈现每步状态。' },
+    { key:'02 点击历史步骤回看', view:0, pan:0, tip:null,
+      cap:'点击索引条中的「1.1 收集输入」，下方对话流即刻定位展示 1.1 的执行过程，右上角视口滑块同步回移至 Stage 1。' },
+    { key:'03 圆点悬停预览与点击直达', view:4, pan:0.42, tip:4,
+      cap:'悬停右上角圆点即可预览「2.2 构建校验 · 执行中 ●」摘要，点击该圆点直接居中对应胶囊并切回执行现场。' },
+    { key:'04 拖动圆点滑块定位长区间', view:7, pan:1, tip:7,
+      cap:'面对步骤很长的 Workflow，按住右上角圆点胶囊里的紫色视口滑块向右拖动，实时联动平移下方索引条直达 Stage 3 区间。' }
   ];
-  const stepMeta = [
-    ['1.1','Stage 1','1.1 收集输入'], ['1.2','Stage 1','1.2 整理草稿'], ['1.3','Stage 1','1.3 等待确认'],
-    ['2.1','Stage 2','2.1 核心执行'], ['2.2','Stage 2','2.2 自动检查'], ['3.1','Stage 3','3.1 交付汇总']
-  ];
-  const icoOf = s => s === 'done' ? '✓' : s === 'run' ? '●' : s === 'wait' ? '⊖' : s === 'fail' ? '✕' : '○';
+  const icoOf = s => s === 'done' ? '✓' : s === 'run' ? '●' : '○';
+  const stText = s => s === 'done' ? '已完成 ✓' : s === 'run' ? '执行中 ●' : '未执行 ○';
 
   let idx = 0;
+  let viewIdx = frames[0].view;
+  let pan = frames[0].pan; // 0..1
+  let hoverIdx = frames[0].tip;
   let playing = !window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   let visible = false;
   let timer = null;
 
+  function applyFrame(i) {
+    idx = i;
+    viewIdx = frames[i].view;
+    pan = frames[i].pan;
+    hoverIdx = frames[i].tip;
+  }
+
   function render() {
     const f = frames[idx];
+    const cur = steps[viewIdx] || steps[0];
     wrap.replaceChildren();
     const win = element('div', 'sk16-win');
-    win.innerHTML = `
-      <div class="sk16-winbar">
-        <span class="sk16-dots"><i></i><i></i><i></i><span style="margin-left:6px">Desktop Workspace · Workflow 顶部索引交互</span></span>
+    win.innerHTML = `<div class="sk16-winbar">
+        <span class="sk16-dots"><i></i><i></i><i></i><span style="margin-left:6px">Desktop Workspace · 可悬停、点击或拖动右上角圆点总览</span></span>
         <span style="color:var(--ai-ink)">${f.key}</span>
       </div>`;
     const lay = element('div', 'sk16-layout');
@@ -12031,13 +12062,51 @@ function buildWorkflowInteractions() {
     const main = element('div', 'sk16-main');
     const pinned = element('div', 'wf-pinned');
     pinned.style.padding = '9px 12px';
-    pinned.innerHTML = `<div class="wf-pinned-head" style="margin-bottom:7px">
-        <span class="wf-pinned-title" style="font-size:11.5px">多阶段交付 Workflow</span>
-        <span class="wf-dots-pill" style="padding:3px 8px">${f.st.map(st => `<i class="wf-dot${st !== 'pending' ? ' is-' + st : ''}"></i>`).join('')}</span>
-      </div>`;
+
+    const pHead = element('div', 'wf-pinned-head');
+    pHead.style.marginBottom = '7px';
+    pHead.innerHTML = `<span class="wf-pinned-title" style="font-size:11.5px">多阶段研发交付 Workflow <span style="font-weight:400;color:var(--muted);font-size:10.5px">(9 步 · 支持拖动右侧滑块定位)</span></span>`;
+
+    // Draggable + hoverable + clickable dots minimap
+    const minimap = element('div', 'wf-minimap');
+    minimap.setAttribute('aria-label', '全流程状态圆点总览，可悬停预览、点击直达或按住拖动');
+    const thumb = element('span', 'wf-minimap-thumb');
+    const thumbPct = 36;
+    thumb.style.width = thumbPct + '%';
+    thumb.style.left = (2 + pan * (96 - thumbPct)) + '%';
+    minimap.append(thumb);
+
+    steps.forEach((s, si) => {
+      const dot = element('button', `wf-mdot is-${s.status}` + (hoverIdx === si || viewIdx === si ? ' is-hl' : ''));
+      dot.append(element('i'));
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `${s.title} · ${stText(s.status)}`);
+      dot.onmouseenter = () => { playing = false; hoverIdx = si; updateTip(); };
+      dot.onmouseleave = () => { if (!minimap.classList.contains('is-dragging')) { hoverIdx = null; updateTip(); } };
+      dot.onclick = e => {
+        e.stopPropagation();
+        playing = false;
+        viewIdx = si;
+        pan = Math.max(0, Math.min(1, si / (steps.length - 1)));
+        hoverIdx = si;
+        render();
+      };
+      minimap.append(dot);
+    });
+
+    const tipEl = element('div', 'wf-minimap-tip');
+    function updateTip() {
+      if (hoverIdx === null || hoverIdx === undefined) { tipEl.hidden = true; return; }
+      const s = steps[hoverIdx];
+      tipEl.hidden = false;
+      tipEl.innerHTML = `${s.title}<b>${stText(s.status)}</b>`;
+    }
+    updateTip();
+    minimap.append(tipEl);
+
     const track = element('div', 'wf-track');
     track.style.gap = '6px';
-    const groups = [['Stage 1', [0,1,2]], ['Stage 2', [3,4]], ['Stage 3', [5]]];
+    const groups = [['Stage 1 · 准备', [0,1,2]], ['Stage 2 · 执行', [3,4,5]], ['Stage 3 · 验收', [6,7,8]]];
     groups.forEach(([sn, idxs], gi) => {
       if (gi > 0) { const a = element('span', 'wf-arrow', '→'); a.style.paddingBottom = '6px'; track.append(a); }
       const stEl = element('div', 'wf-stage');
@@ -12046,15 +12115,16 @@ function buildWorkflowInteractions() {
       row.style.gap = '4px';
       idxs.forEach((si, k) => {
         if (k > 0) row.append(element('span', 'wf-arrow', '→'));
-        const [sid, , slabel] = stepMeta[si];
-        const status = f.st[si];
-        const btn = element('button', `wf-step-pill is-${status}` + (f.view === sid ? ' is-view' : ''), '');
+        const s = steps[si];
+        const btn = element('button', `wf-step-pill is-${s.status}` + (viewIdx === si ? ' is-view' : ''), '');
         btn.type = 'button';
         btn.style.padding = '4px 7px'; btn.style.fontSize = '10.5px';
-        btn.innerHTML = `<i class="wf-step-ico is-${status}">${icoOf(status)}</i><span>${slabel}</span>`;
+        btn.innerHTML = `<i class="wf-step-ico is-${s.status}">${icoOf(s.status)}</i><span>${s.title}</span>`;
         btn.onclick = () => {
           playing = false;
-          idx = sid === '1.1' ? 1 : sid === '1.3' ? 0 : sid === '2.1' ? 2 : idx;
+          viewIdx = si;
+          pan = Math.max(0, Math.min(1, si / (steps.length - 1)));
+          hoverIdx = null;
           render();
         };
         row.append(btn);
@@ -12062,18 +12132,59 @@ function buildWorkflowInteractions() {
       stEl.append(row);
       track.append(stEl);
     });
-    pinned.append(track);
+
+    // Pointer scrubbing on minimap capsule
+    const scrubTo = clientX => {
+      const rect = minimap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+      pan = ratio;
+      thumb.style.left = (2 + pan * (96 - thumbPct)) + '%';
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      track.scrollLeft = pan * maxScroll;
+      const near = Math.round(pan * (steps.length - 1));
+      hoverIdx = near;
+      updateTip();
+    };
+    minimap.onpointerdown = e => {
+      playing = false;
+      minimap.classList.add('is-dragging');
+      minimap.setPointerCapture?.(e.pointerId);
+      scrubTo(e.clientX);
+    };
+    minimap.onpointermove = e => {
+      if (!minimap.classList.contains('is-dragging')) return;
+      scrubTo(e.clientX);
+    };
+    const endDrag = () => {
+      if (!minimap.classList.contains('is-dragging')) return;
+      minimap.classList.remove('is-dragging');
+      viewIdx = Math.round(pan * (steps.length - 1));
+      render();
+    };
+    minimap.onpointerup = endDrag;
+    minimap.onpointercancel = endDrag;
+
+    // Sync track scroll back to minimap thumb
+    track.onscroll = () => {
+      if (minimap.classList.contains('is-dragging')) return;
+      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+      pan = Math.max(0, Math.min(1, track.scrollLeft / maxScroll));
+      thumb.style.left = (2 + pan * (96 - thumbPct)) + '%';
+    };
+
+    pHead.append(minimap);
+    pinned.append(pHead, track);
 
     const body = element('div', 'sk16-body');
     body.style.justifyContent = 'space-between';
     body.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px">
-        <div class="sk16-inset" style="${f.fail ? 'border-color:#cc4b37;box-shadow:0 4px 14px rgba(204,75,55,.12)' : ''}">
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;color:${f.fail ? '#9e3c28' : 'var(--ai-ink)'}">
-            <span>${f.block}</span><span style="font-family:var(--f-mono);font-size:10px;color:var(--muted)">Step ${f.view}</span>
+        <div class="sk16-inset">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ai-ink)">
+            <span>${cur.title} · ${stText(cur.status)}</span>
+            <span style="font-family:var(--f-mono);font-size:10px;color:var(--muted)">${cur.stage} · ${cur.dur}</span>
           </div>
-          ${f.lines.map(w => `<i class="sk16-bar" style="width:${w}%"></i>`).join('')}
-          ${f.confirm ? `<div style="display:flex;gap:6px;margin-top:2px"><span class="sk16-pill-tag is-run">● 完整范围（推荐）</span><span class="sk16-pill-tag">○ 仅核心链路</span></div>` : ''}
-          ${f.fail ? `<div style="display:flex;gap:6px;margin-top:2px"><span class="sk16-pill-tag is-fail">✕ 编译错误 · 查看日志</span><span class="sk16-pill-tag is-run">单步重试</span></div>` : ''}
+          ${cur.lines.map(w => `<i class="sk16-bar" style="width:${w}%"></i>`).join('')}
+          <div style="font-size:10.5px;color:var(--muted)">${cur.status === 'pending' ? '该步骤尚未触发执行，完成前置步骤后按序推进。' : '当前对话流已定位到该步骤的执行过程与工具记录。'}</div>
         </div>
       </div>
       <div class="sk16-comp"><i class="sk16-bar" style="width:36%"></i><span class="mdo-chat-send">↑</span></div>`;
@@ -12089,7 +12200,7 @@ function buildWorkflowInteractions() {
     frames.forEach((fr, i) => {
       const p = element('button', 'mdo-step-pill' + (i === idx ? ' is-on' : ''), fr.key);
       p.type = 'button';
-      p.onclick = () => { playing = false; idx = i; render(); };
+      p.onclick = () => { playing = false; applyFrame(i); render(); };
       bar.append(p);
     });
     const playBtn = element('button', 'co-btn', playing ? '暂停' : '继续播放');
@@ -12098,11 +12209,15 @@ function buildWorkflowInteractions() {
     foot.append(bar, playBtn);
 
     wrap.append(win, cap, foot);
+    requestAnimationFrame(() => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      track.scrollLeft = pan * maxScroll;
+    });
   }
   function schedule() {
     clearTimeout(timer);
     if (!playing || !visible || document.hidden) return;
-    timer = setTimeout(() => { idx = (idx + 1) % frames.length; render(); schedule(); }, 3400);
+    timer = setTimeout(() => { applyFrame((idx + 1) % frames.length); render(); schedule(); }, 3400);
   }
   const obs = new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, {threshold: .15});
   obs.observe(wrap);
