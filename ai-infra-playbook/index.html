@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Infra 全景知识体系 · Interactive Playbook (2026.12)</title>
+  <style>
+    /* =====================================================================
+       ANATOMY-INSPIRED DUAL-THEME DESIGN TOKENS (Drafting Paper / Slate)
+       Four-tone isometric shading + crisp drafting ink + tabular readouts
+       ===================================================================== */
+    :root, [data-theme="light"] {
+      --bg-canvas: #f7f7f5;
+      --bg-surface: #ffffff;
+      --bg-stage: #fafaf8;
+      --bg-subtle: #f0f0ec;
+      --bg-hover: #f5f5f2;
+      --ink-primary: #171716;
+      --ink-secondary: #5c5c57;
+      --ink-tertiary: #8a8a83;
+      --ink-line: #232320;
+      --ink-crease: rgba(35, 35, 32, 0.20);
+      --grid-dot: rgba(35, 35, 32, 0.06);
+      --border-hairline: #e7e7e2;
+      --border-strong: #d4d4cd;
+
+      /* Restrained Precision Accents (Anatomy Gallery Palette) */
+      --accent: #181817;
+      --accent-soft: #f2f2ee;
+      --accent-border: #d8d8d0;
+      --amber: #b45309;
+      --amber-soft: #fdf6ee;
+      --amber-border: #edd5b8;
+      --green: #166534;
+      --green-soft: #f0f7f2;
+      --green-border: #c6e0ce;
+      --purple: #5b4b8a;
+      --purple-soft: #f4f2f8;
+      --teal: #0f6278;
+      --teal-soft: #eef6f8;
+      --rust: #b03a2e;
+      --rust-soft: #fbf1f0;
+      --sig-blue: #2563eb;
+
+      /* Monochrome Dieter Rams / Anatomy Precision Instrument Tokens */
+      --iso-stage-bg: #fafaf8;
+      --iso-t: #ffffff;
+      --iso-l: #f1f1ee;
+      --iso-r: #e3e3de;
+      --iso-t-lo: #fafaf7;
+      --iso-l-lo: #efefeb;
+      --iso-r-lo: #e5e5e0;
+      --iso-t-hi: #ffffff;
+      --iso-l-hi: #ededeb;
+      --iso-r-hi: #dcdcd7;
+      --iso-dark-t: #3b3b38;
+      --iso-dark-l: #2b2b28;
+      --iso-dark-r: #1f1f1d;
+      --iso-ink-lo: #a6a69f;
+      --iso-ink-mid: #74746e;
+      --iso-ink-hi: #242422;
+      --iso-crease: rgba(45, 45, 42, 0.24);
+      --iso-tick: #8c8c85;
+      --iso-shadow: rgba(24, 24, 22, 0.09);
+      --iso-wash-cobalt: rgba(29, 86, 216, 0.08);
+      --iso-wash-amber: rgba(184, 79, 0, 0.10);
+      --iso-wash-green: rgba(20, 116, 81, 0.09);
+      --iso-wash-rust: rgba(181, 59, 50, 0.11);
+
+      --sidebar-w: 264px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-card: 0 1px 2px rgba(26, 25, 23, 0.05), 0 4px 12px rgba(26, 25, 23, 0.03);
+      --shadow-hover: 0 6px 18px rgba(26, 25, 23, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0c0d10;
+      --bg-surface: #13151a;
+      --bg-stage: #101217;
+      --bg-subtle: #1b1e26;
+      --bg-hover: #181b22;
+      --ink-primary: #eceef2;
+      --ink-secondary: #9ba2b0;
+      --ink-tertiary: #666e7e;
+      --ink-line: #d4dce8;
+      --ink-crease: rgba(212, 220, 232, 0.22);
+      --grid-dot: rgba(212, 220, 232, 0.06);
+      --border-hairline: #222630;
+      --border-strong: #343a48;
+
+      --accent: #eceef2;
+      --accent-soft: rgba(236, 238, 242, 0.09);
+      --accent-border: rgba(236, 238, 242, 0.24);
+      --amber: #f29d4b;
+      --amber-soft: rgba(242, 157, 75, 0.11);
+      --amber-border: rgba(242, 157, 75, 0.30);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.10);
+      --green-border: rgba(74, 222, 128, 0.28);
+      --purple: #b4a4e8;
+      --purple-soft: rgba(180, 164, 232, 0.11);
+      --teal: #5bc8e4;
+      --teal-soft: rgba(91, 200, 228, 0.11);
+      --rust: #f87171;
+      --rust-soft: rgba(248, 113, 113, 0.12);
+      --sig-blue: #60a5fa;
+
+      --iso-stage-bg: #11141a;
+      --iso-t: #252a34;
+      --iso-l: #1c2028;
+      --iso-r: #14171e;
+      --iso-t-lo: #1d212a;
+      --iso-l-lo: #171a22;
+      --iso-r-lo: #12151b;
+      --iso-t-hi: #2e3441;
+      --iso-l-hi: #222732;
+      --iso-r-hi: #181c24;
+      --iso-dark-t: #d4dce8;
+      --iso-dark-l: #9aa5b8;
+      --iso-dark-r: #6f7a8e;
+      --iso-ink-lo: #4b5466;
+      --iso-ink-mid: #7d889e;
+      --iso-ink-hi: #e2e8f4;
+      --iso-crease: rgba(210, 222, 240, 0.20);
+      --iso-tick: #737e94;
+      --iso-shadow: rgba(0, 0, 0, 0.48);
+      --iso-wash-cobalt: rgba(94, 148, 255, 0.14);
+      --iso-wash-amber: rgba(245, 154, 71, 0.14);
+      --iso-wash-green: rgba(60, 208, 151, 0.13);
+      --iso-wash-rust: rgba(248, 113, 113, 0.16);
+
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.44);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 15px; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s, color 0.2s;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none; position: sticky; top: 0; z-index: 90;
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline);
+      padding: 11px 16px; align-items: center; justify-content: space-between;
+    }
+    .menu-btn {
+      background: var(--bg-subtle); border: 1px solid var(--border-strong); color: var(--ink-primary);
+      border-radius: var(--radius-sm); padding: 5px 11px; font-size: 0.84rem; cursor: pointer;
+    }
+
+    /* Shell */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+      background: var(--bg-surface); border-right: 1px solid var(--border-hairline);
+      display: flex; flex-direction: column; z-index: 100; overflow-y: auto; padding: 20px 15px 20px;
+    }
+    .sidebar-brand { padding-bottom: 13px; margin-bottom: 12px; border-bottom: 1px solid var(--border-hairline); }
+    .brand-eyebrow {
+      font-family: var(--font-mono); font-size: 0.67rem; letter-spacing: 0.08em;
+      color: var(--ink-tertiary); display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;
+    }
+    .version-pill {
+      background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border);
+      padding: 1px 6px; border-radius: 99px; font-size: 0.65rem; font-weight: 650;
+    }
+    .sidebar-brand h1 { margin: 0; font-size: 1rem; font-weight: 760; letter-spacing: -0.02em; }
+    .sidebar-brand p { margin: 4px 0 0; font-size: 0.75rem; color: var(--ink-secondary); }
+
+    .nav-group { margin-bottom: 12px; }
+    .nav-group-label {
+      font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--ink-tertiary); padding: 3px 8px; margin-bottom: 2px;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: 7px; padding: 5px 8px;
+      border-radius: var(--radius-sm); color: var(--ink-secondary); font-size: 0.82rem; transition: all 0.14s;
+    }
+    .nav-link:hover { background: var(--bg-subtle); color: var(--ink-primary); text-decoration: none; }
+    .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+    .nav-code { font-family: var(--font-mono); font-size: 0.69rem; color: var(--ink-tertiary); min-width: 26px; }
+    .nav-link.active .nav-code { color: var(--accent); }
+    .nav-star { margin-left: auto; color: var(--amber); font-size: 0.7rem; }
+
+    .sidebar-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-hairline); font-size: 0.73rem; color: var(--ink-tertiary); display: flex; flex-direction: column; gap: 7px; }
+    .sidebar-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-stage); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm); padding: 6px 9px; cursor: pointer; color: var(--ink-secondary);
+      font-family: var(--font-sans); font-size: 0.76rem; width: 100%;
+    }
+    .sidebar-btn:hover { border-color: var(--border-strong); color: var(--ink-primary); }
+    kbd {
+      font-family: var(--font-mono); font-size: 0.67rem; background: var(--bg-subtle);
+      border: 1px solid var(--border-strong); border-radius: 4px; padding: 1px 5px; color: var(--ink-primary);
+    }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w); flex: 1;
+      padding: 32px 42px 88px; max-width: calc(var(--sidebar-w) + 1100px);
+    }
+    section { scroll-margin-top: 22px; margin-bottom: 58px; }
+
+    /* Hero */
+    .hero { padding-bottom: 26px; border-bottom: 1px solid var(--border-hairline); margin-bottom: 38px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-tertiary); margin-bottom: 11px;
+    }
+    .tag { background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 2px 9px; border-radius: 99px; color: var(--ink-secondary); }
+    .tag-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); font-weight: 650; }
+    .tag-blue { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 650; }
+    .hero h2 { margin: 0 0 10px; font-size: clamp(1.8rem, 2.9vw, 2.38rem); font-weight: 780; letter-spacing: -0.03em; line-height: 1.18; }
+    .hero-lead { font-size: 0.96rem; color: var(--ink-secondary); max-width: 820px; margin: 0 0 20px; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+      margin-bottom: 15px; padding-bottom: 9px; border-bottom: 1px solid var(--border-hairline); flex-wrap: wrap;
+    }
+    .sec-head-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .sec-index {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 760;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 2px 8px; border-radius: var(--radius-sm);
+    }
+    .sec-title { margin: 0; font-size: 1.32rem; font-weight: 740; letter-spacing: -0.02em; }
+    .sec-en { font-family: var(--font-mono); font-size: 0.77rem; color: var(--ink-tertiary); }
+    .badge-2026 {
+      display: inline-flex; align-items: center; gap: 4px; background: var(--amber-soft);
+      color: var(--amber); border: 1px solid var(--amber-border); border-radius: 99px;
+      padding: 2px 10px; font-size: 0.72rem; font-weight: 650;
+    }
+
+    /* Anatomy Instrument Card */
+    .viz-board {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+    .viz-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 11px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .viz-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+    .fig-plate {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase;
+    }
+    .viz-title { font-size: 0.96rem; font-weight: 720; color: var(--ink-primary); }
+    .viz-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-tertiary); }
+
+    /* Isometric Precision Instrument Stage (Clean Museum Paper) */
+    .iso-stage {
+      background: var(--iso-stage-bg);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 12px 10px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+    .iso-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      display: block;
+    }
+    #svgTower { max-height: 470px; }
+    .iso-stage-split {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: stretch;
+    }
+    .iso-badge {
+      position: absolute; top: 9px; left: 11px;
+      font-family: var(--font-mono); font-size: 0.63rem; letter-spacing: 0.08em;
+      color: var(--ink-tertiary); background: var(--bg-surface);
+      border: 1px solid var(--border-hairline); padding: 2px 7px; border-radius: 4px;
+      pointer-events: none; z-index: 2;
+    }
+    .iso-badge-right {
+      left: auto; right: 11px; color: var(--ink-primary); border-color: var(--border-strong); background: var(--bg-surface); font-weight: 650;
+    }
+
+    /* Live Telemetry Readout Bar */
+    .readout-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px; margin-top: 12px;
+    }
+    .readout-cell {
+      background: var(--bg-stage); border: 1px solid var(--border-hairline);
+      border-radius: 8px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .readout-cell.alert { border-color: var(--amber-border); background: var(--amber-soft); }
+    .readout-cell.good { border-color: var(--green-border); background: var(--green-soft); }
+    .readout-cell.danger { border-color: rgba(176, 58, 46, 0.35); background: var(--rust-soft); }
+    .ro-k { font-family: var(--font-mono); font-size: 0.64rem; color: var(--ink-tertiary); text-transform: uppercase; letter-spacing: 0.06em; }
+    .ro-v { font-family: var(--font-mono); font-size: 1.04rem; font-weight: 740; color: var(--ink-primary); font-variant-numeric: tabular-nums; }
+    .ro-s { font-size: 0.71rem; color: var(--ink-secondary); }
+
+    /* Control Deck (Sliders + Segmented Buttons) */
+    .control-deck {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      background: var(--bg-stage); border: 1px solid var(--border-hairline);
+      border-radius: 8px; padding: 9px 13px; margin-bottom: 12px;
+    }
+    .ctrl-item { display: flex; flex-direction: column; gap: 4px; min-width: 155px; flex: 1; }
+    .ctrl-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 0.74rem; color: var(--ink-secondary); font-weight: 550;
+    }
+    .ctrl-val { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 720; color: var(--ink-primary); }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+      border-radius: 99px; background: var(--border-strong); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--ink-primary); border: 2px solid var(--bg-surface);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); cursor: pointer;
+    }
+
+    .seg-group {
+      display: inline-flex; flex-wrap: wrap; gap: 2px;
+      background: var(--bg-subtle); padding: 3px; border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--ink-secondary);
+      padding: 4.5px 10px; border-radius: 6px; font-size: 0.75rem; font-family: var(--font-sans);
+      cursor: pointer; transition: all 0.14s; font-weight: 520;
+    }
+    .seg-btn:hover { color: var(--ink-primary); }
+    .seg-btn.active {
+      background: var(--ink-primary); color: var(--bg-surface); font-weight: 650;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+    .seg-btn.active-amber { background: var(--ink-primary); color: var(--bg-surface); font-weight: 650; }
+
+    /* Animated SVG Conduits */
+    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
+    @keyframes dashFlowFast { to { stroke-dashoffset: -36; } }
+    .flow-line { stroke-dasharray: 6 4; animation: dashFlow 1.1s linear infinite; }
+    .flow-fast { stroke-dasharray: 6 4; animation: dashFlowFast 0.55s linear infinite; }
+    .iso-solid { transition: transform 0.25s ease, opacity 0.22s ease; }
+
+    /* Hero 9-Layer Blueprint Layout */
+    .blueprint-wrap {
+      display: grid; grid-template-columns: 310px 1fr 270px; gap: 16px; align-items: start;
+    }
+    .stack-canvas { display: flex; flex-direction: column; gap: 5px; }
+    .bp-layer {
+      display: grid; grid-template-columns: 44px 136px 1fr;
+      align-items: center; gap: 10px;
+      padding: 8px 11px; border-radius: 8px;
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--lc, var(--accent));
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .bp-layer:hover { transform: translateX(3px); box-shadow: var(--shadow-hover); border-color: var(--lc, var(--accent)); }
+    .bp-layer.dimmed { opacity: 0.28; filter: grayscale(0.5); }
+    .bp-layer.lit { background: var(--lit-bg, var(--accent-soft)); border-color: var(--lc, var(--accent)); transform: translateX(3px); }
+    .bp-code { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 760; color: var(--lc, var(--accent)); }
+    .bp-name { font-size: 0.84rem; font-weight: 700; color: var(--ink-primary); line-height: 1.2; }
+    .bp-name small { display: block; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 500; color: var(--ink-tertiary); }
+    .bp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .micro-chip {
+      font-size: 0.69rem; padding: 1.5px 6px; border-radius: 4px;
+      background: var(--bg-subtle); color: var(--ink-secondary); white-space: nowrap;
+    }
+    .micro-chip.star { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); font-weight: 650; }
+
+    .inspector {
+      background: var(--bg-stage); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 14px 15px;
+    }
+    .inspector-eyebrow {
+      font-family: var(--font-mono); font-size: 0.67rem; letter-spacing: 0.06em;
+      color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 5px;
+    }
+    .inspector h3 { margin: 0 0 6px; font-size: 0.95rem; font-weight: 740; }
+    .inspector p { margin: 0 0 11px; font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.55; }
+    .inspector-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    .inspector-steps li {
+      font-size: 0.78rem; color: var(--ink-primary); background: var(--bg-surface);
+      border: 1px solid var(--border-hairline); border-radius: 6px; padding: 6px 9px;
+      display: flex; gap: 7px; align-items: baseline;
+    }
+    .inspector-steps li span.step-n { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 750; color: var(--accent); min-width: 22px; }
+
+    /* Evolution Strip */
+    .evo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .evo-node {
+      background: var(--bg-stage); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 11px 13px;
+    }
+    .evo-node.now { border-color: var(--amber-border); background: var(--amber-soft); }
+    .evo-yr { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 750; color: var(--ink-tertiary); }
+    .evo-node.now .evo-yr { color: var(--amber); }
+    .evo-main { font-size: 0.88rem; font-weight: 720; margin: 2px 0; color: var(--ink-primary); }
+    .evo-sub { font-size: 0.74rem; color: var(--ink-secondary); }
+
+    /* Engineering Callout & Supplement Cards */
+    .parallel-note {
+      background: var(--bg-stage); border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent); border-radius: 6px;
+      padding: 10px 14px; font-size: 0.82rem; color: var(--ink-secondary); margin-top: 12px;
+    }
+    .parallel-note strong { color: var(--ink-primary); }
+    .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .mini-card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 13px 15px; box-shadow: var(--shadow-card);
+    }
+    .mini-card.amber { border-color: var(--amber-border); }
+    .mini-card-k { font-family: var(--font-mono); font-size: 0.66rem; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    .mini-card.amber .mini-card-k { color: var(--amber); }
+    .mini-card h4 { margin: 0 0 5px; font-size: 0.88rem; font-weight: 720; color: var(--ink-primary); }
+    .mini-card p { margin: 0; font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.56; }
+
+    /* Formula Strip */
+    .formula-box {
+      font-family: var(--font-mono); font-size: 0.78rem; background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline); border-radius: 6px; padding: 8px 12px;
+      color: var(--ink-primary); margin-top: 10px; overflow-x: auto;
+    }
+
+    /* Citations */
+    .cite-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin-top: 14px; padding-top: 11px; border-top: 1px dashed var(--border-hairline);
+    }
+    .cite-label { font-family: var(--font-mono); font-size: 0.67rem; color: var(--ink-tertiary); text-transform: uppercase; margin-right: 2px; }
+    .cite-pill {
+      display: inline-flex; align-items: center; gap: 5px; background: var(--bg-stage);
+      border: 1px solid var(--border-hairline); border-radius: 99px; padding: 2.5px 9px;
+      font-size: 0.73rem; color: var(--ink-primary); transition: all 0.14s;
+    }
+    .cite-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .cite-pill span { font-family: var(--font-mono); font-size: 0.65rem; color: var(--ink-tertiary); }
+
+    /* Lexicon & Bibliography */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+    .filter-btn {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 99px;
+      padding: 4px 11px; font-size: 0.76rem; color: var(--ink-secondary); cursor: pointer; font-family: var(--font-sans);
+    }
+    .filter-btn:hover { border-color: var(--border-strong); color: var(--ink-primary); }
+    .filter-btn.active { background: var(--ink-primary); border-color: var(--ink-primary); color: var(--bg-surface); font-weight: 600; }
+    .search-input {
+      width: 100%; background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 9px 13px; font-size: 0.86rem; margin-bottom: 11px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .lexicon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .lex-card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 12px 14px; }
+    .lex-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .lex-term { font-weight: 720; font-size: 0.88rem; }
+    .lex-cat { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-tertiary); background: var(--bg-subtle); padding: 1px 6px; border-radius: 4px; }
+    .lex-def { margin: 0; font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.54; }
+
+    .bib-list { display: flex; flex-direction: column; gap: 7px; }
+    .bib-item {
+      display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 12px;
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 10px 14px; transition: border-color 0.14s;
+    }
+    .bib-item:hover { border-color: var(--accent-border); text-decoration: none; }
+    .bib-layer { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 720; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 3px 6px; text-align: center; }
+    .bib-title { font-weight: 660; font-size: 0.86rem; color: var(--ink-primary); display: block; }
+    .bib-note { font-size: 0.77rem; color: var(--ink-secondary); }
+    .bib-venue { font-family: var(--font-mono); font-size: 0.69rem; color: var(--ink-tertiary); white-space: nowrap; }
+
+    .site-footer {
+      margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--border-hairline);
+      font-size: 0.76rem; color: var(--ink-tertiary); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    svg { width: 100%; height: auto; display: block; }
+    svg text { font-family: var(--font-sans); user-select: none; }
+    svg .t-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 1180px) {
+      .blueprint-wrap { grid-template-columns: 1fr; }
+      .iso-stage-split { grid-template-columns: 1fr; }
+      .evo-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .mobile-header { display: flex; }
+      .sidebar { transform: translateX(-100%); transition: transform 0.2s; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 20px 14px 60px; }
+      .card-grid-2, .card-grid-3, .lexicon-grid { grid-template-columns: 1fr; }
+      .bp-layer { grid-template-columns: 40px 1fr; }
+      .bp-chips { grid-column: 1 / -1; }
+      .bib-item { grid-template-columns: 1fr; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="mobile-header">
+    <span style="font-weight:750;font-size:0.92rem;">AI Infra Playbook</span>
+    <div style="display:flex;gap:8px;">
+      <button class="menu-btn" id="mobileThemeBtn" type="button">切换明暗</button>
+      <button class="menu-btn" id="menuToggle" type="button">目录</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-eyebrow">
+          <span>AI INFRA PLAYBOOK</span>
+          <span class="version-pill">2026.12</span>
+        </div>
+        <h1>AI Infra 全景图谱</h1>
+        <p>九层全栈交互模型 · 28 篇一手文献</p>
+      </div>
+
+      <nav aria-label="章节导航">
+        <div class="nav-group">
+          <div class="nav-group-label">00 · 全局架构</div>
+          <a class="nav-link active" href="#blueprint"><span class="nav-code">MAP</span>九层全栈架构蓝图</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">下层基础 · Foundation</div>
+          <a class="nav-link" href="#l1"><span class="nav-code">L1</span>双裸片 GPU 与 Roofline</a>
+          <a class="nav-link" href="#l2"><span class="nav-code">L2</span>FlashAttention 泵与 NCCL</a>
+          <a class="nav-link" href="#l3"><span class="nav-code">L3</span>语料精炼塔与日志飞轮<span class="nav-star">★</span></a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">模型与推理 · Core</div>
+          <a class="nav-link" href="#l4"><span class="nav-code">L4</span>8 卡机架 3D+ 并行模拟</a>
+          <a class="nav-link" href="#l5"><span class="nav-code">L5</span>GRPO 与 Agentic RL 引擎<span class="nav-star">★</span></a>
+          <a class="nav-link" href="#l6"><span class="nav-code">L6</span>KV 显存体与 PD 分离工厂<span class="nav-star">★</span></a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">上层应用 · Runtime &amp; Ops</div>
+          <a class="nav-link" href="#l7"><span class="nav-code">L7</span>Agent OS 与 Harness 引擎<span class="nav-star">★</span></a>
+          <a class="nav-link" href="#l8-l9"><span class="nav-code">L8-9</span>路由配电盘与安全联锁<span class="nav-star">★</span></a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">附录 · Reference</div>
+          <a class="nav-link" href="#lexicon"><span class="nav-code">A0</span>核心术语词典 (32)</a>
+          <a class="nav-link" href="#bibliography"><span class="nav-code">A1</span>一手论文与资料 (28)</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-btn" id="themeToggleBtn" type="button">
+          <span id="themeLabel">浅色模式 · Light</span>
+          <kbd>T</kbd>
+        </button>
+        <button class="sidebar-btn" id="quickSearchBtn" type="button">
+          <span>快速检索术语</span>
+          <kbd>/</kbd>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- =================================================================
+           000 HERO · ISOMETRIC EXPLODED 9-LAYER ARCHITECTURE
+           ================================================================= -->
+      <section id="blueprint" class="hero">
+        <div class="hero-meta">
+          <span class="tag">000 · FULL-STACK ARCHITECTURE</span>
+          <span class="tag tag-blue">INTERACTIVE SIMULATORS</span>
+          <span class="tag tag-amber">★ 2026.12</span>
+        </div>
+        <h2>AI Infra 全景图谱：九层工业体系与核心运行机理</h2>
+        <p class="hero-lead">
+          覆盖从芯片算力、集群算子、数据飞轮、大规模预训练与后训练，到高并发推理与 Agent Runtime 的完整工程技术栈。切换运行链路并调节各层关键参数，直观观察带宽瓶颈、显存切分、KV 调度与系统延迟的定量变化。
+        </p>
+
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 01 · FULL-STACK ARCHITECTURE</span>
+              <span class="viz-title">九层全栈架构与核心运行链路</span>
+              <span class="viz-sub">切换右侧链路模式高亮对应层级 · 点击任意层直达该层详解</span>
+            </div>
+            <div class="seg-group" id="flowModeBtns">
+              <button class="seg-btn active" data-mode="all" type="button">全景 9 层</button>
+              <button class="seg-btn" data-mode="2026" type="button">★ 2026 强化</button>
+              <button class="seg-btn" data-mode="pretrain" type="button">预训练链路</button>
+              <button class="seg-btn" data-mode="infer" type="button">PD 推理链路</button>
+              <button class="seg-btn" data-mode="agent" type="button">Agent 闭环</button>
+            </div>
+          </div>
+
+          <div class="blueprint-wrap">
+            <!-- Left: Isometric 9-Layer Exploded Tower -->
+            <div class="iso-stage" style="padding:6px;">
+              <span class="iso-badge">9-LAYER STACK</span>
+              <svg id="svgTower" viewBox="0 0 320 455" role="img" aria-label="九层 AI Infra 等轴测爆炸图"></svg>
+            </div>
+
+            <!-- Middle: Interactive Layer Index -->
+            <div class="stack-canvas" id="bpStack">
+              <div class="bp-layer" data-id="L9" data-target="#l8-l9" style="--lc:var(--purple);--lit-bg:var(--purple-soft);">
+                <span class="bp-code">L9</span>
+                <div class="bp-name">观测 / 评估 / 安全<small>Ops, Eval &amp; Guardrail</small></div>
+                <div class="bp-chips"><span class="micro-chip">Tracing / Eval 金字塔</span><span class="micro-chip star">★ FinOps 路由 · RBAC</span></div>
+              </div>
+              <div class="bp-layer" data-id="L8" data-target="#l8-l9" style="--lc:var(--rust);--lit-bg:var(--rust-soft);">
+                <span class="bp-code">L8</span>
+                <div class="bp-name">应用与工作流层<small>Vertical Workflows</small></div>
+                <div class="bp-chips"><span class="micro-chip">Coding / Research</span><span class="micro-chip">Design / Enterprise</span></div>
+              </div>
+              <div class="bp-layer" data-id="L7" data-target="#l7" style="--lc:var(--teal);--lit-bg:var(--teal-soft);">
+                <span class="bp-code">L7</span>
+                <div class="bp-name">Agent Runtime 层<small>AI 操作系统</small></div>
+                <div class="bp-chips"><span class="micro-chip">Context 压缩 · MicroVM</span><span class="micro-chip star">★ MCP / A2A · Harness</span></div>
+              </div>
+              <div class="bp-layer" data-id="L6" data-target="#l6" style="--lc:var(--green);--lit-bg:var(--green-soft);">
+                <span class="bp-code">L6</span>
+                <div class="bp-name">推理层<small>Inference Infra</small></div>
+                <div class="bp-chips"><span class="micro-chip">Paged / Radix / MLA</span><span class="micro-chip star">★ PD 分离 · NIXL / Mooncake</span></div>
+              </div>
+              <div class="bp-layer" data-id="L5" data-target="#l5" style="--lc:#b58428;--lit-bg:var(--amber-soft);">
+                <span class="bp-code">L5</span>
+                <div class="bp-name">后训练层<small>Post-training</small></div>
+                <div class="bp-chips"><span class="micro-chip">SFT / DPO / GRPO</span><span class="micro-chip star">★ Agentic RL · verl 胶水层</span></div>
+              </div>
+              <div class="bp-layer" data-id="L4" data-target="#l4" style="--lc:var(--amber);--lit-bg:var(--amber-soft);">
+                <span class="bp-code">L4</span>
+                <div class="bp-name">模型训练层<small>Pretraining</small></div>
+                <div class="bp-chips"><span class="micro-chip">DP/ZeRO/TP/PP/CP/EP</span><span class="micro-chip">DualPipe · MFU</span></div>
+              </div>
+              <div class="bp-layer" data-id="L3" data-target="#l3" style="--lc:#b45d4a;--lit-bg:var(--rust-soft);">
+                <span class="bp-code">L3</span>
+                <div class="bp-name">数据层<small>Data Infra</small></div>
+                <div class="bp-chips"><span class="micro-chip">MinHash 去重 / 课程配比</span><span class="micro-chip star">★ Agent 交互日志飞轮</span></div>
+              </div>
+              <div class="bp-layer" data-id="L2" data-target="#l2" style="--lc:#6b52a3;--lit-bg:var(--purple-soft);">
+                <span class="bp-code">L2</span>
+                <div class="bp-name">算力与集群层<small>Cluster &amp; Kernels</small></div>
+                <div class="bp-chips"><span class="micro-chip">CUDA / Triton / FA-3</span><span class="micro-chip">NCCL · 万卡容错 Goodput</span></div>
+              </div>
+              <div class="bp-layer" data-id="L1" data-target="#l1" style="--lc:var(--accent);--lit-bg:var(--accent-soft);">
+                <span class="bp-code">L1</span>
+                <div class="bp-name">芯片层<small>Compute Hardware</small></div>
+                <div class="bp-chips"><span class="micro-chip">Blackwell / TPU / ASIC</span><span class="micro-chip">SRAM · HBM3e · NVLink 5</span></div>
+              </div>
+            </div>
+
+            <!-- Right: Dynamic Inspector -->
+            <aside class="inspector" id="flowInspector">
+              <div class="inspector-eyebrow" id="inspEyebrow">FULL STACK · 9 LAYERS</div>
+              <h3 id="inspTitle">一句话看懂四段价值链</h3>
+              <p id="inspDesc">AI Infra 本质上是把“底层电力与硅片”逐级转化为“可信赖的数字劳动力”的工程流水线。</p>
+              <ul class="inspector-steps" id="inspSteps">
+                <li><span class="step-n">01</span><span><strong>预训练 (L1–L4)</strong> = 培养通用底座的“学徒”</span></li>
+                <li><span class="step-n">02</span><span><strong>推理层 (L6)</strong> = 低成本规模化的“算力工厂”</span></li>
+                <li><span class="step-n">03</span><span><strong>Agent Runtime (L7)</strong> = 自主规划执行的“真正劳动力”</span></li>
+                <li><span class="step-n">04</span><span><strong>工作流与安全 (L8–L9)</strong> = 最终交付客户的“商业价值”</span></li>
+              </ul>
+            </aside>
+          </div>
+
+          <div class="evo-strip">
+            <div class="evo-node"><div class="evo-yr">2023</div><div class="evo-main">拼模型参数</div><div class="evo-sub">Scaling Law 算力堆叠竞赛</div></div>
+            <div class="evo-node"><div class="evo-yr">2024</div><div class="evo-main">拼推理成本</div><div class="evo-sub">MoE / 量化 / 单位 Token 降本</div></div>
+            <div class="evo-node"><div class="evo-yr">2025</div><div class="evo-main">拼推理 (Reasoning)</div><div class="evo-sub">GRPO / R1 长思维链后训练</div></div>
+            <div class="evo-node now"><div class="evo-yr">2026 ★</div><div class="evo-main">推理之年 + Agent Runtime</div><div class="evo-sub">PD 分离 · MCP/A2A · 数据中心 OS</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           L1 · HARDWARE CUTAWAY & LIVE ROOFLINE INSTRUMENT
+           ================================================================= -->
+      <section id="l1">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">L1</span>
+            <h2 class="sec-title">芯片层 · 双裸片封装与 Roofline 瓶颈模型</h2>
+            <span class="sec-en">Compute Hardware · SRAM / HBM3e / NV-HBI / Roofline</span>
+          </div>
+        </div>
+
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 02 · SILICON &amp; ROOFLINE INSTRUMENT</span>
+              <span class="viz-title">调节 Batch Size 与精度，观察运行点跨越 Roofline 拐点（访存墙 vs 算力墙）</span>
+              <span class="viz-sub">左：Blackwell 双裸片与 HBM 互联结构 · 右：对数坐标 Roofline 算力与访存边界曲线</span>
+            </div>
+            <div class="seg-group" id="l1ChipBtns">
+              <button class="seg-btn" data-chip="h100" type="button">H100 SXM</button>
+              <button class="seg-btn active" data-chip="b200" type="button">Blackwell B200</button>
+              <button class="seg-btn" data-chip="tpu" type="button">TPU v6e / Ironwood</button>
+            </div>
+          </div>
+
+          <div class="control-deck">
+            <div class="ctrl-item">
+              <div class="ctrl-head"><span>并发 Batch Size（Decode 算术强度核心）</span><span class="ctrl-val" id="l1BatchVal">B = 16</span></div>
+              <input type="range" id="l1BatchSlider" min="0" max="8" step="1" value="4" />
+            </div>
+            <div class="ctrl-item" style="flex:0 0 auto;min-width:auto;">
+              <div class="ctrl-head"><span>计算与权重精度</span></div>
+              <div class="seg-group" id="l1PrecBtns">
+                <button class="seg-btn" data-prec="bf16" type="button">BF16 (2B)</button>
+                <button class="seg-btn active" data-prec="fp8" type="button">FP8 (1B)</button>
+                <button class="seg-btn" data-prec="fp4" type="button">NVFP4 (0.5B)</button>
+              </div>
+            </div>
+            <div class="ctrl-item" style="flex:0 0 auto;min-width:auto;">
+              <div class="ctrl-head"><span>推理阶段预设</span></div>
+              <div class="seg-group" id="l1StageBtns">
+                <button class="seg-btn active" data-stage="decode" type="button">Decode 逐字生成</button>
+                <button class="seg-btn" data-stage="prefill" type="button">Prefill 长上下文</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="iso-stage-split">
+            <div class="iso-stage">
+              <span class="iso-badge">DUAL-DIE PACKAGE</span>
+              <span class="iso-badge iso-badge-right" id="l1DieBadge">HBM-BOUND</span>
+              <svg id="svgL1Die" viewBox="0 0 470 300" role="img" aria-label="Blackwell 双裸片与 HBM 堆栈等轴测解剖图"></svg>
+            </div>
+            <div class="iso-stage">
+              <span class="iso-badge">LOG-LOG ROOFLINE · LIVE MODEL</span>
+              <svg id="svgL1Roof" viewBox="0 0 420 300" role="img" aria-label="实时 Roofline 算术强度与算力曲线"></svg>
+            </div>
+          </div>
+
+          <div class="readout-bar" id="l1Readouts"></div>
+
+          <div class="formula-box">
+            Roofline 真实公式：Attainable_FLOPs = min(Peak_Compute, Arithmetic_Intensity × HBM_BW) ｜ 拐点 Ridge_Point = Peak_Compute / HBM_BW ｜ Decode 算术强度 ≈ 2 × Batch / Bytes_per_Param
+          </div>
+
+          <div class="card-grid-3">
+            <div class="mini-card">
+              <div class="mini-card-k">ARCHITECTURE · NVIDIA</div>
+              <h4>Blackwell / GB300 NVL72</h4>
+              <p>双裸片经 <strong>10 TB/s NV-HBI</strong> 统一视图，原生 FP4 Transformer Engine；NVL72 将 72 卡通过 1.8 TB/s NVLink 5 池化为单机柜巨型显存域，支撑超大 MoE 低延迟推理。</p>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-k">ARCHITECTURE · GOOGLE</div>
+              <h4>TPU v6e / Ironwood (Systolic Array)</h4>
+              <p>脉动阵列（MXU）省去复杂调度逻辑换取极致能效比，配合 3D Torus 光电路交换（OCS）光互联，在超大规模同步训练与长上下文推理中极具 TCO 优势。</p>
+            </div>
+            <div class="mini-card amber">
+              <div class="mini-card-k">ARCHITECTURE · SRAM ASIC</div>
+              <h4>Groq LPU / Cerebras（片上 SRAM 路线）</h4>
+              <p>彻底放弃 HBM，用确定性片上 SRAM 提供 <strong>80 TB/s 级</strong>带宽，Decode 延迟压到毫秒级；代价是单卡容量极小，需多卡级联承载大模型权重。</p>
+            </div>
+          </div>
+
+          <div class="cite-strip">
+            <span class="cite-label">Primary Sources</span>
+            <a class="cite-pill" href="https://resources.nvidia.com/en-us-blackwell-architecture" target="_blank" rel="noopener noreferrer">NVIDIA Blackwell Architecture <span>NVIDIA</span></a>
+            <a class="cite-pill" href="https://raw.githubusercontent.com/tpn/pdfs/master/NVIDIA%20Blackwell%20Architecture%20Technical%20Brief%20(2024).pdf" target="_blank" rel="noopener noreferrer">Blackwell Technical Brief <span>PDF</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           L2 · FLASHATTENTION TILING PUMP & NCCL SWITCHBOARD
+           ================================================================= -->
+      <section id="l2">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">L2</span>
+            <h2 class="sec-title">算力与集群层 · FlashAttention 分块泵与 NCCL 集合通信</h2>
+            <span class="sec-en">Cluster Infra · CUDA / Triton / FlashAttention-3 / NCCL / Goodput</span>
+          </div>
+        </div>
+
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 03 · IO-AWARE KERNEL &amp; FABRIC MACHINE</span>
+              <span class="viz-title">拖动序列长度 N，对比标准 Attention 与 FlashAttention 的 HBM 显存泵送流量</span>
+              <span class="viz-sub">切换模式查看：片上 SRAM 分块融合泵 vs 4-GPU NVLink/RDMA 集合通信织网</span>
+            </div>
+            <div class="seg-group" id="l2ModeBtns">
+              <button class="seg-btn active" data-mode="flash" type="button">FlashAttention v3 (融合)</button>
+              <button class="seg-btn" data-mode="std" type="button">Standard Attention (O(N²))</button>
+              <button class="seg-btn" data-mode="allreduce" type="button">NCCL AllReduce</button>
+              <button class="seg-btn" data-mode="alltoall" type="button">NCCL AlltoAll (MoE)</button>
+            </div>
+          </div>
+
+          <div class="control-deck" id="l2SeqDeck">
+            <div class="ctrl-item">
+              <div class="ctrl-head"><span>上下文序列长度 Sequence Length N（单层 32 Heads, BF16）</span><span class="ctrl-val" id="l2SeqVal">N = 16,384 (16K)</span></div>
+              <input type="range" id="l2SeqSlider" min="0" max="5" step="1" value="3" />
+            </div>
+          </div>
+
+          <div class="iso-stage">
+            <span class="iso-badge" id="l2StageBadge">SRAM TILING CHAMBER</span>
+            <svg id="svgL2" viewBox="0 0 880 290" role="img" aria-label="FlashAttention 分块泵与 NCCL 多卡通信等轴测图"></svg>
+          </div>
+
+          <div class="readout-bar" id="l2Readouts"></div>
+
+          <div class="card-grid-3">
+            <div class="mini-card">
+              <div class="mini-card-k">KERNEL STACK</div>
+              <h4>CUDA → Triton → TileLang</h4>
+              <p>手写 CUDA / PTX（含 Hopper/Blackwell TMA 异步拷贝与 WGMMA）追求极限峰值；OpenAI <strong>Triton</strong> 与 TileLang 让算法工程师以块级抽象快速写出高利用率融合算子。</p>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-k">COLLECTIVE COMMS</div>
+              <h4>Ring AllReduce vs NVLS (SHARP)</h4>
+              <p>跨机常用 Ring/Tree 算法打满 RDMA 带宽；机内 NVSwitch 支持 <strong>NVLS 在网规约</strong>，直接在交换芯片完成梯度聚合，通信延迟进一步减半。</p>
+            </div>
+            <div class="mini-card amber">
+              <div class="mini-card-k">★ CLUSTER RESILIENCE</div>
+              <h4>万卡集群容错与有效算力 Goodput</h4>
+              <p>万卡规模下平均每数小时即出现单卡 ECC/光模块故障。工业标配 <strong>Async Checkpointing（内存异步快照）</strong> + 备节点热替换 + <strong>Slurm / K8s / Ray</strong> 弹性调度，守护有效训练时间 Goodput &gt; 95%。</p>
+            </div>
+          </div>
+
+          <div class="cite-strip">
+            <span class="cite-label">Primary Sources</span>
+            <a class="cite-pill" href="https://docs.nvidia.com/cuda/cuda-programming-guide/pdf/cuda-programming-guide.pdf" target="_blank" rel="noopener noreferrer">CUDA Guide v13.5 <span>NVIDIA</span></a>
+            <a class="cite-pill" href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/" target="_blank" rel="noopener noreferrer">NCCL User Guide <span>NVIDIA</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener noreferrer">FlashAttention <span>arXiv:2205</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2307.08691" target="_blank" rel="noopener noreferrer">FlashAttention-2 <span>arXiv:2307</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2407.08608" target="_blank" rel="noopener noreferrer">FlashAttention-3 <span>arXiv:2407</span></a>
+            <a class="cite-pill" href="https://docs.ray.io/en/latest/ray-overview/getting-started.html" target="_blank" rel="noopener noreferrer">Ray Docs <span>Official</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           L3 · ISOMETRIC DATA REFINERY & AGENT FLYWHEEL
+           ================================================================= -->
+      <section id="l3">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">L3</span>
+            <h2 class="sec-title">数据层 · 语料精炼管线与 2026 交互日志飞轮</h2>
+            <span class="sec-en">Data Infra · MinHash Dedup / FineWeb / Agent Interaction Logs</span>
+          </div>
+          <span class="badge-2026">★ Agent Interaction Logs</span>
+        </div>
+
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 04 · TOKEN REFINERY &amp; TRAJECTORY FLYWHEEL</span>
+              <span class="viz-title">调节清洗过滤阈值，观察 100T 原始网页如何精炼为高密度语料与交互轨迹</span>
+              <span class="viz-sub">按 FineWeb 15T → FineWeb-Edu 1.3T 提纯比例与 2026 线上 Agent 轨迹闭环构建</span>
+            </div>
+            <div class="seg-group" id="l3PresetBtns">
+              <button class="seg-btn active" data-p="fineweb" type="button">FineWeb-Edu 精炼</button>
+              <button class="seg-btn" data-p="agent" type="button">★ Agent 交互飞轮</button>
+              <button class="seg-btn" data-p="multimodal" type="button">多模态对齐管线</button>
+            </div>
+          </div>
+
+          <div class="iso-stage">
+            <span class="iso-badge">4-STAGE REFINERY + RETURN LOOP</span>
+            <svg id="svgL3" viewBox="0 0 880 250" role="img" aria-label="语料精炼塔与 Agent 交互日志飞轮等轴测图"></svg>
+          </div>
+
+          <div class="readout-bar" id="l3Readouts"></div>
+
+          <div class="card-grid-2">
+            <div class="mini-card">
+              <div class="mini-card-k">PRETRAIN CURATION</div>
+              <h4>去重（MinHash LSH）与课程配比（Data Mixing）</h4>
+              <p>重复文本会导致模型死记硬背与 Loss 尖峰；现代管线在预训练末期（Annealing / Mid-training）大幅拉高代码、数学与高教育价值语料占比，以极小算力换取推理能力跃升。</p>
+            </div>
+            <div class="mini-card amber">
+              <div class="mini-card-k">★ 2026 DATA MOAT</div>
+              <h4>可验证轨迹沉淀（Verifiable Trajectory Filtering）</h4>
+              <p>静态互联网文本已近枯竭。2026 核心壁垒是 <strong>Agent Interaction Logs</strong>：记录“规划→工具调用→报错堆栈→自我修复→单测通过”的完整多轮轨迹，经沙箱验真后直供 L5 Agentic RL。</p>
+            </div>
+          </div>
+
+          <div class="cite-strip">
+            <span class="cite-label">Primary Sources</span>
+            <a class="cite-pill" href="https://arxiv.org/abs/2406.17557" target="_blank" rel="noopener noreferrer">The FineWeb Datasets <span>arXiv:2406</span></a>
+            <a class="cite-pill" href="https://huggingface.co/datasets/allenai/dolma" target="_blank" rel="noopener noreferrer">AllenAI Dolma (3T) <span>Hugging Face</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           L4 · ISOMETRIC 8-GPU RACK 3D+ PARALLELISM SIMULATOR
+           ================================================================= -->
+      <section id="l4">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">L4</span>
+            <h2 class="sec-title">模型训练层 · 8 卡集群 3D+ 并行与显存拆解</h2>
+            <span class="sec-en">Pretraining · DP / ZeRO-3 / TP / PP / CP / EP / DualPipe</span>
+          </div>
+        </div>
+
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 05 · 2-NODE × 4-GPU CLUSTER MEMORY</span>
+              <span class="viz-title">切换并行策略与模型规格，实时拆解单卡显存堆叠（权重/梯度/优化器/激活）</span>
+              <span class="viz-sub">每张 GPU 的分层高度严格对应真实 GB 占用（横梁警戒线 = 单卡 80GB / 192GB HBM 上限）</span>
+            </div>
+            <div class="seg-group" id="l4ModelBtns">
+              <button class="seg-btn active" data-m="70b" type="button">70B Dense (BF16)</button>
+              <button class="seg-btn" data-m="671b" type="button">671B MoE / 37B Act (FP8)</button>
+            </div>
+          </div>
+
+          <div class="control-deck">
+            <div class="seg-group" id="parallelBtns">
+              <button class="seg-btn active" data-p="dp" type="button">DP 数据并行</button>
+              <button class="seg-btn" data-p="zero" type="button">ZeRO-3 / FSDP</button>
+              <button class="seg-btn" data-p="tp" type="button">TP 张量并行 (4-way)</button>
+              <button class="seg-btn" data-p="pp" type="button">PP 流水线 (DualPipe)</button>
+              <button class="seg-btn" data-p="cp" type="button">CP 上下文并行 (Ring)</button>
+              <button class="seg-btn" data-p="ep" type="button">EP 专家并行 (MoE)</button>
+            </div>
+          </div>
+
+          <div class="iso-stage">
+            <span class="iso-badge">2 NODES × 4 GPUS · NVLINK + IB SPINE</span>
+            <span class="iso-badge iso-badge-right" id="l4OomBadge">VRAM CHECK</span>
+            <svg id="svgL4Rack" viewBox="0 0 880 315" role="img" aria-label="8 卡集群等轴测机架与并行显存分布图"></svg>
+          </div>
+
+          <div class="readout-bar" id="l4Readouts"></div>
+          <div class="parallel-note" id="parallelNote"></div>
+
+          <div class="formula-box">
+            混合精度训练单副本显存经验值：Weights (2B) + Gradients (2B) + FP32 Master/Adam States (12B) = <strong>16 Bytes / 参数</strong>（70B 模型静态状态约 1,120 GB，必须经 ZeRO-3 / TP / PP 分片）｜ MFU = 实测吞吐 FLOPs / 硬件理论峰值 FLOPs
+          </div>
+
+          <div class="cite-strip">
+            <span class="cite-label">Primary Sources</span>
+            <a class="cite-pill" href="https://arxiv.org/abs/1909.08053" target="_blank" rel="noopener noreferrer">Megatron-LM (TP) <span>arXiv:1909</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/1910.02054" target="_blank" rel="noopener noreferrer">DeepSpeed ZeRO <span>arXiv:1910</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2304.11277" target="_blank" rel="noopener noreferrer">PyTorch FSDP <span>VLDB 2023</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener noreferrer">DeepSeek-V3 (DualPipe / FP8) <span>arXiv:2412</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           L5 · ISOMETRIC GRPO & AGENTIC RL ENGINE
+           ================================================================= -->
+      <section id="l5">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">L5</span>
+            <h2 class="sec-title">后训练层 · GRPO 组相对优化器与 Agentic RL 训推胶水层</h2>
+            <span class="sec-en">Post-training · GRPO / Verifier / HybridFlow (verl)</span>
+          </div>
+          <span class="badge-2026">★ Agentic RL &amp; 3D-HybridEngine</span>
+        </div>
+
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 06 · GRPO ADVANTAGE &amp; HYBRIDFLOW ENGINE</span>
+              <span class="viz-title">调节组采样数 G 并触发重新采样，实时观察组内相对优势 Aᵢ 与训推权重重分片</span>
+              <span class="viz-sub">无需 Critic 网络 · 绿色柱体强化高分思维链，锈色柱体抑制错误路径</span>
+            </div>
+            <div class="seg-group" id="l5AlgoBtns">
+              <button class="seg-btn active" data-a="grpo" type="button">GRPO (省去 Critic)</button>
+              <button class="seg-btn" data-a="ppo" type="button">传统 PPO (含 Critic)</button>
+            </div>
+          </div>
+
+          <div class="control-deck">
+            <div class="ctrl-item">
+              <div class="ctrl-head"><span>同 Prompt 采样组大小 Group Size G</span><span class="ctrl-val" id="l5GroupVal">G = 8 条轨迹</span></div>
+              <input type="range" id="l5GroupSlider" min="4" max="12" step="2" value="8" />
+            </div>
+            <button class="seg-btn active-amber" id="l5ResampleBtn" type="button" style="padding:7px 14px;">↻ 沙箱重新采样判分</button>
+          </div>
+
+          <div class="iso-stage">
+            <span class="iso-badge">ROLLOUT → VERIFIER → 3D-HYBRIDENGINE → TRAINER</span>
+            <svg id="svgL5" viewBox="0 0 880 295" role="img" aria-label="GRPO 组相对优化与 HybridFlow 训推引擎等轴测图"></svg>
+          </div>
+
+          <div class="readout-bar" id="l5Readouts"></div>
+
+          <div class="card-grid-2">
+            <div class="mini-card">
+              <div class="mini-card-k">REASONING SCALING</div>
+              <h4>Test-Time Compute 与可验证奖励（RLVR）</h4>
+              <p>数学求解、单测编译与代码沙箱提供零幻觉的客观 0/1 奖励信号，使 GRPO 得以在无人工标注下自发涌现“验算、回溯、长思维链”，将算力投入从预训练延伸至测试时推理。</p>
+            </div>
+            <div class="mini-card amber">
+              <div class="mini-card-k">★ AGENTIC RL INFRA</div>
+              <h4>长尾轨迹与 Off-Policy 异步解耦</h4>
+              <p>Agent 多轮工具调用耗时极不均匀（短则 2 秒、长则 120 秒）。若同步等待最慢轨迹会令训练卡空转，2026 主流框架通过<strong>异步 Rollout 队列 + 3D-HybridEngine 零冗余重分片</strong>消除训推气泡。</p>
+            </div>
+          </div>
+
+          <div class="cite-strip">
+            <span class="cite-label">Primary Sources</span>
+            <a class="cite-pill" href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener noreferrer">DeepSeekMath &amp; GRPO <span>arXiv:2402</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener noreferrer">DeepSeek-R1 <span>Nature / arXiv:2501</span></a>
+            <a class="cite-pill" href="https://arxiv.org/html/2409.19256v1" target="_blank" rel="noopener noreferrer">HybridFlow / verl <span>arXiv:2409</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           L6 · CROWN JEWEL: ISOMETRIC KV MEMORY BANK + PD DISAGGREGATION FACTORY
+           ================================================================= -->
+      <section id="l6">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">L6</span>
+            <h2 class="sec-title">推理层 · KV Cache 显存管理与 PD 分离架构</h2>
+            <span class="sec-en">Inference Infra · Paged / Radix / MLA / Chunked Prefill / NIXL / Mooncake</span>
+          </div>
+          <span class="badge-2026">★ 2026 核心主战场</span>
+        </div>
+
+        <!-- FIG 07A: Isometric 3D Physical KV Memory Bank -->
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 07A · 3D HBM PAGE BANK &amp; ATTENTION COMPRESSION</span>
+              <span class="viz-title">物理显存库对比：连续预留、vLLM 分页、SGLang 基数树与 MLA 低秩压缩</span>
+              <span class="viz-sub">切换显存管理模式与 Attention 架构，实时计算 70B/671B 模型的单 Token KV 显存占用</span>
+            </div>
+            <div class="seg-group" id="kvBtns">
+              <button class="seg-btn active" data-kv="naive" type="button">传统连续预留</button>
+              <button class="seg-btn" data-kv="paged" type="button">vLLM PagedAttention</button>
+              <button class="seg-btn" data-kv="radix" type="button">SGLang RadixAttention</button>
+            </div>
+          </div>
+
+          <div class="control-deck">
+            <div class="ctrl-item" style="flex:0 0 auto;min-width:auto;">
+              <div class="ctrl-head"><span>Attention KV 压缩架构（真实显存压缩比）</span></div>
+              <div class="seg-group" id="kvAttnBtns">
+                <button class="seg-btn" data-attn="mha" type="button">MHA (1× 基准)</button>
+                <button class="seg-btn active" data-attn="gqa" type="button">GQA 8:1 (省 87.5%)</button>
+                <button class="seg-btn" data-attn="mla" type="button">DeepSeek MLA (省 93%+)</button>
+              </div>
+            </div>
+            <div class="ctrl-item">
+              <div class="ctrl-head"><span>上下文长度（用于计算单请求 KV 体积）</span><span class="ctrl-val" id="kvCtxVal">32K Tokens</span></div>
+              <input type="range" id="kvCtxSlider" min="0" max="4" step="1" value="2" />
+            </div>
+          </div>
+
+          <div class="iso-stage">
+            <span class="iso-badge">HBM BANK · 16 PHYSICAL BLOCKS + PAGE INDEX</span>
+            <svg id="svgL6KV" viewBox="0 0 880 265" role="img" aria-label="等轴测 3D KV Cache 显存分页与前缀复用模拟器"></svg>
+          </div>
+
+          <div class="readout-bar" id="kvReadouts"></div>
+          <div class="parallel-note" id="kvNote"></div>
+        </div>
+
+        <!-- FIG 07B: Isometric PD Disaggregation & NIXL/Mooncake Factory -->
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 07B · ★ PD DISAGGREGATION &amp; NIXL/MOONCAKE FACTORY</span>
+              <span class="viz-title">PD 分离实时工厂模拟器：体验“混布阻塞”与“PD 解耦 + 前缀命中”的性能断崖</span>
+              <span class="viz-sub">拖动 Prompt 长度与前缀命中率，观察 P-Pool 压机、NIXL RDMA 传送桥、Mooncake 缓存库与 D-Pool 协同</span>
+            </div>
+            <div class="seg-group" id="pdModeBtns">
+              <button class="seg-btn" data-pd="colocated" type="button">传统混布 (Colocated)</button>
+              <button class="seg-btn active-amber" data-pd="disagg" type="button">★ PD 分离 (llm-d + NIXL)</button>
+            </div>
+          </div>
+
+          <div class="control-deck">
+            <div class="ctrl-item">
+              <div class="ctrl-head"><span>输入 Prompt 长度</span><span class="ctrl-val" id="pdPromptVal">8,192 tok</span></div>
+              <input type="range" id="pdPromptSlider" min="0" max="4" step="1" value="2" />
+            </div>
+            <div class="ctrl-item">
+              <div class="ctrl-head"><span>前缀缓存命中率 (Radix / Mooncake)</span><span class="ctrl-val" id="pdHitVal">60%</span></div>
+              <input type="range" id="pdHitSlider" min="0" max="90" step="10" value="60" />
+            </div>
+            <div class="ctrl-item">
+              <div class="ctrl-head"><span>并发请求数 Batch</span><span class="ctrl-val" id="pdBatchVal">32 req</span></div>
+              <input type="range" id="pdBatchSlider" min="8" max="128" step="8" value="32" />
+            </div>
+          </div>
+
+          <div class="iso-stage">
+            <span class="iso-badge">EPP ROUTER → P-POOL → NIXL/RDMA → D-POOL</span>
+            <span class="iso-badge iso-badge-right" id="pdBadge">TTFT &amp; TPOT DECOUPLED</span>
+            <svg id="svgL6PD" viewBox="0 0 880 305" role="img" aria-label="PD 分离与 NIXL/Mooncake 推理工厂等轴测模拟器"></svg>
+          </div>
+
+          <div class="readout-bar" id="pdReadouts"></div>
+
+          <div class="formula-box">
+            KV Cache 精确显存公式：KV_Bytes = 2 (K&amp;V) × Layers × KV_Heads × Head_Dim × Seq_Len × Batch × Precision_Bytes ｜ NIXL 传输耗时 ≈ KV_Size / RDMA_BW (400–800 Gbps)
+          </div>
+
+          <div class="card-grid-3">
+            <div class="mini-card">
+              <div class="mini-card-k">SCHEDULING</div>
+              <h4>Chunked Prefill（分块预填充）</h4>
+              <p>混布模式下，把 32K 长 Prompt 切成 512-token 小块与 Decode 交错执行（Sarathi-Serve），可缓解 Decode 卡顿，但在超长上下文与高 SLA 场景下仍不如 PD 分离彻底。</p>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-k">DECODE ACCELERATION</div>
+              <h4>Speculative Decoding（投机解码）</h4>
+              <p>因为 Decode 受困于 HBM 访存墙，单步验证 5 个 Token 与生成 1 个耗时几乎相同。用极小 Draft 模型/MTP 连续猜测多字，大模型一次前向并行验证，<strong>无损提速 1.8–3×</strong>。</p>
+            </div>
+            <div class="mini-card amber">
+              <div class="mini-card-k">★ QUANTIZATION</div>
+              <h4>FP8 / W4A16 / NVFP4 量化</h4>
+              <p>Decode 速度直接反比于权重字节数。从 BF16 降至 FP8 吞吐近乎翻倍，Blackwell 原生 <strong>NVFP4</strong>（微缩放块量化）进一步把单卡显存带宽有效吞吐拉升至 4×。</p>
+            </div>
+          </div>
+
+          <div class="cite-strip">
+            <span class="cite-label">Primary Sources</span>
+            <a class="cite-pill" href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">vLLM / PagedAttention <span>SOSP 2023</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2312.07104v1" target="_blank" rel="noopener noreferrer">SGLang / RadixAttention <span>arXiv:2312</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2401.09670" target="_blank" rel="noopener noreferrer">DistServe (PD Disagg) <span>OSDI 2024</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2403.02310" target="_blank" rel="noopener noreferrer">Sarathi-Serve (Chunked) <span>OSDI 2024</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener noreferrer">DeepSeek-V2 (MLA) <span>arXiv:2405</span></a>
+            <a class="cite-pill" href="https://arxiv.org/abs/2407.00079" target="_blank" rel="noopener noreferrer">Mooncake <span>arXiv:2407</span></a>
+            <a class="cite-pill" href="https://llm-d.ai/docs/dev/architecture/disaggregation/pd-disaggregation" target="_blank" rel="noopener noreferrer">llm-d PD Docs <span>Official</span></a>
+            <a class="cite-pill" href="https://developer.nvidia.com/blog/enhancing-distributed-inference-performance-with-the-nvidia-inference-transfer-library/" target="_blank" rel="noopener noreferrer">NVIDIA NIXL <span>2026</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           L7 · ISOMETRIC AGENT RUNTIME & HARNESS ENGINE
+           ================================================================= -->
+      <section id="l7">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">L7</span>
+            <h2 class="sec-title">Agent Runtime 层 · AI 操作系统与 Harness 步进引擎</h2>
+            <span class="sec-en">Agent Runtime · Context Compaction / MicroVM / MCP / A2A</span>
+          </div>
+          <span class="badge-2026">★ MCP / A2A &amp; Harness 工程</span>
+        </div>
+
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 08 · AGENT OS &amp; HARNESS STEPPER</span>
+              <span class="viz-title">单步演练一个真实 Agent 任务，观察上下文气压表、MCP 接口与 HITL 审批锁如何联动</span>
+              <span class="viz-sub">点击下方 5 个执行步骤，查看 Harness 确定性外骨骼如何把概率模型约束为可靠系统</span>
+            </div>
+          </div>
+
+          <div class="control-deck">
+            <div class="seg-group" id="l7StepBtns">
+              <button class="seg-btn active" data-step="0" type="button">1. 规划与状态建档</button>
+              <button class="seg-btn" data-step="1" type="button">2. MCP 读代码/DB</button>
+              <button class="seg-btn" data-step="2" type="button">3. MicroVM 沙箱自测</button>
+              <button class="seg-btn" data-step="3" type="button">4. Harness 上下文压缩</button>
+              <button class="seg-btn" data-step="4" type="button">5. A2A 协同 + HITL 审批</button>
+            </div>
+          </div>
+
+          <div class="iso-stage">
+            <span class="iso-badge">HARNESS EXOSKELETON + MCP BUS + A2A BAY</span>
+            <svg id="svgL7" viewBox="0 0 880 295" role="img" aria-label="Agent Runtime 与 Harness 外骨骼等轴测引擎图"></svg>
+          </div>
+
+          <div class="readout-bar" id="l7Readouts"></div>
+          <div class="parallel-note" id="l7Note"></div>
+
+          <div class="card-grid-3">
+            <div class="mini-card">
+              <div class="mini-card-k">PROTOCOL BOUNDARY</div>
+              <h4>MCP vs A2A vs Function Calling</h4>
+              <p><strong>Function Calling</strong> 是模型层原生输出格式；<strong>MCP</strong> 纵向标准化“Agent ↔ 工具/数据源”连接（USB-C）；<strong>A2A</strong> 横向标准化“Agent ↔ 异构 Agent”能力发现与异步委派。</p>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-k">EXECUTION ISOLATION</div>
+              <h4>MicroVM 隔离沙箱（Firecracker / gVisor）</h4>
+              <p>Coding / Computer Use Agent 必须运行在毫秒级冷启动的轻量级 MicroVM 中，隔离文件系统与外网权限，支持快照回滚与并行 Branch 试错。</p>
+            </div>
+            <div class="mini-card amber">
+              <div class="mini-card-k">★ CONTEXT ENGINEERING</div>
+              <h4>上下文预算与自动压缩（Compaction）</h4>
+              <p>长程任务极易撑爆上下文并引发注意力衰减。Harness 通过分层记忆、工具输出截断与摘要压缩（Compaction），在保持关键状态的同时稳定命中 L6 前缀缓存。</p>
+            </div>
+          </div>
+
+          <div class="cite-strip">
+            <span class="cite-label">Primary Sources</span>
+            <a class="cite-pill" href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" target="_blank" rel="noopener noreferrer">MCP Official Docs <span>2026</span></a>
+            <a class="cite-pill" href="https://modelcontextprotocol.io/specification/2025-11-25" target="_blank" rel="noopener noreferrer">MCP Spec <span>JSON-RPC 2.0</span></a>
+            <a class="cite-pill" href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" target="_blank" rel="noopener noreferrer">Google A2A Protocol <span>Official</span></a>
+            <a class="cite-pill" href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener noreferrer">LangGraph Overview <span>Official</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           L8-L9 · ISOMETRIC FINOPS ROUTER & GUARDRAIL SWITCHBOARD
+           ================================================================= -->
+      <section id="l8-l9">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">L8–L9</span>
+            <h2 class="sec-title">应用工作流与观测安全层 · 级联路由配电盘与双侧护栏联锁</h2>
+            <span class="sec-en">Workflow Value + FinOps Model Router + Eval Pyramid + Guardrails</span>
+          </div>
+          <span class="badge-2026">★ Safety &amp; FinOps Switchboard</span>
+        </div>
+
+        <div class="viz-board">
+          <div class="viz-toolbar">
+            <div class="viz-title-wrap">
+              <span class="fig-plate">FIG. 09 · GUARDRAIL INTERLOCK &amp; MODEL ROUTER</span>
+              <span class="viz-title">注入 4 类真实生产流量，测试双侧 Guardrail 安全闸门与大小模型级联路由</span>
+              <span class="viz-sub">观察正常流量如何在小模型与强推理模型间省本分流，以及恶意载荷如何被机械闸门物理阻断</span>
+            </div>
+          </div>
+
+          <div class="control-deck">
+            <div class="seg-group" id="l8CaseBtns">
+              <button class="seg-btn active" data-case="simple" type="button">① 常规文档摘要 (小模型)</button>
+              <button class="seg-btn" data-case="complex" type="button">② 复杂架构重构 (强推理)</button>
+              <button class="seg-btn" data-case="inject" type="button">③ 间接提示词注入 (拦截)</button>
+              <button class="seg-btn" data-case="rbac" type="button">④ 越权删库调用 (RBAC 阻断)</button>
+            </div>
+          </div>
+
+          <div class="iso-stage">
+            <span class="iso-badge">INPUT GATE → MODEL ROUTER → OUTPUT DLP → TELEMETRY</span>
+            <svg id="svgL8" viewBox="0 0 880 250" role="img" aria-label="模型级联路由配电盘与双侧安全护栏等轴测图"></svg>
+          </div>
+
+          <div class="readout-bar" id="l8Readouts"></div>
+
+          <div class="card-grid-2">
+            <div class="mini-card">
+              <div class="mini-card-k">EVALUATION PYRAMID</div>
+              <h4>三层评测金字塔（把模糊体感变确定指标）</h4>
+              <p><strong>底层</strong>：确定性单测 / Schema / 编译校验（毫秒级全量跑）；<strong>中层</strong>：LLM-as-a-Judge 维度打分与校准集；<strong>顶层</strong>：线上真实轨迹抽检、人工验收率与回归防退化门禁。</p>
+            </div>
+            <div class="mini-card amber">
+              <div class="mini-card-k">FINOPS ECONOMICS</div>
+              <h4>大小模型级联路由（Model Cascade / Router）</h4>
+              <p>企业工作流中 65%–80% 的子步骤（分类、抽取、格式转换）可由低成本小模型完成，仅将高难度规划与终审路由至旗舰推理模型，端到端 Token 成本可直降 <strong>60%–85%</strong>。</p>
+            </div>
+          </div>
+
+          <div class="cite-strip">
+            <span class="cite-label">Primary Sources</span>
+            <a class="cite-pill" href="https://docs.langchain.com/" target="_blank" rel="noopener noreferrer">LangChain &amp; LangSmith Docs <span>Official</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           A0 · SEARCHABLE LEXICON (32 TERMS)
+           ================================================================= -->
+      <section id="lexicon">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">A0</span>
+            <h2 class="sec-title">核心术语词典</h2>
+            <span class="sec-en">Searchable Lexicon · 32 Terms</span>
+          </div>
+        </div>
+        <input type="search" id="lexSearch" class="search-input" placeholder="输入关键词搜索（Roofline / MFU / MLA / DualPipe / Chunked Prefill / NIXL / MCP...）按 / 快速聚焦" />
+        <div class="filter-bar" id="lexFilters">
+          <button class="filter-btn active" data-cat="all" type="button">全部 (32)</button>
+          <button class="filter-btn" data-cat="hw" type="button">硬件与互联</button>
+          <button class="filter-btn" data-cat="train" type="button">训练与后训练</button>
+          <button class="filter-btn" data-cat="infer" type="button">推理与缓存</button>
+          <button class="filter-btn" data-cat="agent" type="button">Agent 与安全</button>
+        </div>
+        <div class="lexicon-grid" id="lexGrid"></div>
+      </section>
+
+      <!-- =================================================================
+           A1 · PRIMARY BIBLIOGRAPHY (28 SOURCES)
+           ================================================================= -->
+      <section id="bibliography">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-index">A1</span>
+            <h2 class="sec-title">一手论文与官方资料库</h2>
+            <span class="sec-en">Verified Primary Sources · 28 Links</span>
+          </div>
+        </div>
+        <div class="filter-bar" id="bibFilters">
+          <button class="filter-btn active" data-layer="all" type="button">全部 (28)</button>
+          <button class="filter-btn" data-layer="L1" type="button">L1 芯片</button>
+          <button class="filter-btn" data-layer="L2" type="button">L2 集群与算子</button>
+          <button class="filter-btn" data-layer="L3" type="button">L3 数据</button>
+          <button class="filter-btn" data-layer="L4" type="button">L4 预训练</button>
+          <button class="filter-btn" data-layer="L5" type="button">L5 后训练</button>
+          <button class="filter-btn" data-layer="L6" type="button">L6 推理</button>
+          <button class="filter-btn" data-layer="L7-L9" type="button">L7–L9 Agent与运维</button>
+        </div>
+        <div class="bib-list" id="bibList"></div>
+      </section>
+
+      <footer class="site-footer">
+        <div>AI Infra 全景知识体系 · 2026.12</div>
+        <div>L1 芯片 → L9 观测与安全 · 32 条核心术语 · 28 篇一手文献</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ISOKIT v2: ANATOMY PRECISION MONOCHROME ISOMETRIC ENGINE
+       - Dieter Rams / Braun matte ceramic 4-tone shading + 3-tier line weights
+       - Machined baseplates (ambient shadow, corner screws, engraved rulers)
+       - Analog dial gauges, linear guide rails, columns, collars, probes
+       - Auto-Fit Bounding-Box viewBox: mathematically guarantees ZERO clipping
+       ===================================================================== */
+    const COS30 = 0.8660254;
+    const SIN30 = 0.5;
+
+    function createIsoScene(scale = 1) {
+      const items = [];
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+      function track(sx, sy) {
+        if (sx < minX) minX = sx;
+        if (sx > maxX) maxX = sx;
+        if (sy < minY) minY = sy;
+        if (sy > maxY) maxY = sy;
+      }
+
+      const proj = (x, y, z) => {
+        const sx = +((x - y) * COS30 * scale).toFixed(2);
+        const sy = +((x + y) * SIN30 * scale - z * scale).toFixed(2);
+        return [sx, sy];
+      };
+      const projT = (x, y, z) => {
+        const p = proj(x, y, z);
+        track(p[0], p[1]);
+        return p;
+      };
+      const pts = arr => arr.map(p => p[0] + "," + p[1]).join(" ");
+
+      function tierSpec(tier = "mid") {
+        if (tier === "lo") return { t: "var(--iso-t-lo)", l: "var(--iso-l-lo)", r: "var(--iso-r-lo)", ink: "var(--iso-ink-lo)", sw: 0.85 };
+        if (tier === "hi") return { t: "var(--iso-t-hi)", l: "var(--iso-l-hi)", r: "var(--iso-r-hi)", ink: "var(--iso-ink-hi)", sw: 1.25 };
+        if (tier === "dark") return { t: "var(--iso-dark-t)", l: "var(--iso-dark-l)", r: "var(--iso-dark-r)", ink: "var(--iso-ink-hi)", sw: 1.1 };
+        return { t: "var(--iso-t)", l: "var(--iso-l)", r: "var(--iso-r)", ink: "var(--iso-ink-mid)", sw: 1.0 };
+      }
+
+      function washVar(accent) {
+        if (accent === "cobalt") return { wash: "var(--iso-wash-cobalt)", dot: "var(--sig-blue)" };
+        if (accent === "amber") return { wash: "var(--iso-wash-amber)", dot: "var(--amber)" };
+        if (accent === "green") return { wash: "var(--iso-wash-green)", dot: "var(--green)" };
+        if (accent === "rust") return { wash: "var(--iso-wash-rust)", dot: "var(--rust)" };
+        return null;
+      }
+
+      // 1. Machined Baseplate with soft ambient shadow, recessed channel, corner screws & optional ruler
+      function baseplate(x, y, dx, dy, h = 10, opts = {}) {
+        const c = tierSpec("lo");
+        const p000 = projT(x, y, -h), p100 = projT(x + dx, y, -h), p110 = projT(x + dx, y + dy, -h), p010 = projT(x, y + dy, -h);
+        const p001 = projT(x, y, 0), p101 = projT(x + dx, y, 0), p111 = projT(x + dx, y + dy, 0), p011 = projT(x, y + dy, 0);
+        track(p110[0], p110[1] + 12); // room for soft drop shadow
+
+        let svg = `<g filter="url(#isoDrop)">`;
+        svg += `<polygon points="${pts([p001, p101, p111, p011])}" fill="${c.t}"/>`;
+        svg += `<polygon points="${pts([p010, p110, p111, p011])}" fill="${c.l}"/>`;
+        svg += `<polygon points="${pts([p100, p110, p111, p101])}" fill="${c.r}"/>`;
+        svg += `<polyline points="${pts([p011, p111, p101])}" fill="none" stroke="var(--iso-crease)" stroke-width="0.75"/>`;
+        svg += `<line x1="${p111[0]}" y1="${p111[1]}" x2="${p110[0]}" y2="${p110[1]}" stroke="var(--iso-crease)" stroke-width="0.75"/>`;
+        svg += `<polygon points="${pts([p001, p101, p100, p110, p010, p011])}" fill="none" stroke="${c.ink}" stroke-width="0.9" stroke-linejoin="round"/>`;
+        svg += `</g>`;
+
+        // Recessed perimeter channel
+        const ins = 7;
+        const g0 = proj(x + ins, y + ins, 0), g1 = proj(x + dx - ins, y + ins, 0), g2 = proj(x + dx - ins, y + dy - ins, 0), g3 = proj(x + ins, y + dy - ins, 0);
+        svg += `<polygon points="${pts([g0, g1, g2, g3])}" fill="none" stroke="var(--iso-crease)" stroke-width="0.65"/>`;
+
+        // 4 Corner slotted mounting screws
+        [[x + 12, y + 12], [x + dx - 12, y + 12], [x + dx - 12, y + dy - 12], [x + 12, y + dy - 12]].forEach(([sx, sy]) => {
+          const sp = proj(sx, sy, 0);
+          svg += `<ellipse cx="${sp[0]}" cy="${sp[1]}" rx="2.6" ry="1.5" fill="var(--iso-l)" stroke="var(--iso-ink-lo)" stroke-width="0.65"/>`;
+          svg += `<line x1="${sp[0]-1.6}" y1="${sp[1]-0.4}" x2="${sp[0]+1.6}" y2="${sp[1]+0.4}" stroke="var(--iso-ink-lo)" stroke-width="0.55"/>`;
+        });
+
+        // Engraved isometric ruler along the front-left (+y) edge
+        if (opts.ruler !== false) {
+          const ry = y + dy - 15;
+          const rx0 = x + 22, rx1 = x + dx - 22;
+          const rA = proj(rx0, ry, 0), rB = proj(rx1, ry, 0);
+          const rC = proj(rx1, ry - 9, 0), rD = proj(rx0, ry - 9, 0);
+          svg += `<polygon points="${pts([rA, rB, rC, rD])}" fill="var(--iso-t)" stroke="var(--iso-ink-lo)" stroke-width="0.65"/>`;
+          const ticks = Math.max(12, Math.floor((rx1 - rx0) / 10));
+          for (let i = 0; i <= ticks; i++) {
+            const tx = rx0 + (rx1 - rx0) * (i / ticks);
+            const major = i % 5 === 0;
+            const t1 = proj(tx, ry, 0);
+            const t2 = proj(tx, ry - (major ? 6.5 : 3.5), 0);
+            svg += `<line x1="${t1[0]}" y1="${t1[1]}" x2="${t2[0]}" y2="${t2[1]}" stroke="var(--iso-tick)" stroke-width="${major ? 0.8 : 0.55}"/>`;
+          }
+        }
+        items.push({ depth: -9999, layer: 0, svg });
+      }
+
+      // 2. Machined Isometric Solid (4-tone ceramic, bevel, fins, surgical accent)
+      function solid(x, y, z, dx, dy, dz, opts = {}) {
+        const c = tierSpec(opts.tier || "mid");
+        const p000 = projT(x, y, z), p100 = projT(x + dx, y, z), p110 = projT(x + dx, y + dy, z), p010 = projT(x, y + dy, z);
+        const p001 = projT(x, y, z + dz), p101 = projT(x + dx, y, z + dz), p111 = projT(x + dx, y + dy, z + dz), p011 = projT(x, y + dy, z + dz);
+        const op = opts.opacity ?? 1;
+        const dash = opts.dashed ? `stroke-dasharray="${opts.dashed}"` : "";
+        const w = washVar(opts.accent);
+
+        let svg = `<g class="iso-solid" opacity="${op}">`;
+        svg += `<polygon points="${pts([p001, p101, p111, p011])}" fill="${c.t}"/>`;
+        svg += `<polygon points="${pts([p010, p110, p111, p011])}" fill="${c.l}"/>`;
+        svg += `<polygon points="${pts([p100, p110, p111, p101])}" fill="${c.r}"/>`;
+
+        if (w) {
+          svg += `<polygon points="${pts([p001, p101, p111, p011])}" fill="${w.wash}"/>`;
+        }
+        if (opts.hatch) {
+          svg += `<polygon points="${pts([p001, p101, p111, p011])}" fill="url(#isoHatch)" opacity="0.45"/>`;
+        }
+        if (opts.bevel && dx > 14 && dy > 14) {
+          const b = 3;
+          const b0 = proj(x + b, y + b, z + dz), b1 = proj(x + dx - b, y + b, z + dz), b2 = proj(x + dx - b, y + dy - b, z + dz), b3 = proj(x + b, y + dy - b, z + dz);
+          svg += `<polygon points="${pts([b0, b1, b2, b3])}" fill="none" stroke="var(--iso-crease)" stroke-width="0.65"/>`;
+        }
+        if (opts.fins && dz > 14) {
+          for (let f = 1; f <= opts.fins; f++) {
+            const fz = z + (dz * f) / (opts.fins + 1);
+            const f1 = proj(x + dx, y + 2, fz), f2 = proj(x + dx, y + dy - 2, fz);
+            svg += `<line x1="${f1[0]}" y1="${f1[1]}" x2="${f2[0]}" y2="${f2[1]}" stroke="var(--iso-crease)" stroke-width="0.65"/>`;
+          }
+        }
+        // Inner creases
+        svg += `<polyline points="${pts([p011, p111, p101])}" fill="none" stroke="var(--iso-crease)" stroke-width="0.75"/>`;
+        svg += `<line x1="${p111[0]}" y1="${p111[1]}" x2="${p110[0]}" y2="${p110[1]}" stroke="var(--iso-crease)" stroke-width="0.75"/>`;
+        // Crisp outer silhouette
+        svg += `<polygon points="${pts([p001, p101, p100, p110, p010, p011])}" fill="none" stroke="${opts.stroke || c.ink}" stroke-width="${opts.sw || c.sw}" stroke-linejoin="round" ${dash}/>`;
+
+        // Precision status LED dot on top front corner
+        if (w && opts.led !== false) {
+          const lp = proj(x + dx - Math.min(8, dx * 0.22), y + dy - Math.min(8, dy * 0.22), z + dz);
+          svg += `<circle cx="${lp[0]}" cy="${lp[1]}" r="2.2" fill="${w.dot}"/>`;
+        }
+        if (opts.topLabel) {
+          const tc = proj(x + dx / 2, y + dy / 2, z + dz);
+          svg += `<text x="${tc[0]}" y="${tc[1] + 3}" text-anchor="middle" font-size="${opts.fontSize || 9}" font-weight="650" class="${opts.mono ? "t-mono" : ""}" fill="${opts.labelColor || "var(--ink-primary)"}">${opts.topLabel}</text>`;
+        }
+        svg += `</g>`;
+
+        const depth = opts.depth ?? (x + dx * 0.5 + y + dy * 0.5 + z * 0.015);
+        items.push({ depth, layer: opts.layer ?? 1, svg });
+      }
+
+      // 3. Precision Machined Cylinder / Column / Drum
+      function cylinder(cx, cy, z, r, h, opts = {}) {
+        const c = tierSpec(opts.tier || "mid");
+        const topC = projT(cx, cy, z + h);
+        const botC = projT(cx, cy, z);
+        const rx = +(r * COS30 * scale * 1.12).toFixed(2);
+        const ry = +(r * SIN30 * scale * 1.12).toFixed(2);
+        track(topC[0] - rx, topC[1] - ry);
+        track(topC[0] + rx, botC[1] + ry);
+        const w = washVar(opts.accent);
+
+        let svg = `<g class="iso-solid" opacity="${opts.opacity ?? 1}">`;
+        svg += `<path d="M ${topC[0]-rx} ${topC[1]} L ${botC[0]-rx} ${botC[1]} A ${rx} ${ry} 0 0 0 ${botC[0]} ${botC[1]+ry} L ${topC[0]} ${topC[1]+ry} A ${rx} ${ry} 0 0 1 ${topC[0]-rx} ${topC[1]} Z" fill="${c.l}"/>`;
+        svg += `<path d="M ${topC[0]} ${topC[1]+ry} L ${botC[0]} ${botC[1]+ry} A ${rx} ${ry} 0 0 0 ${botC[0]+rx} ${botC[1]} L ${topC[0]+rx} ${topC[1]} A ${rx} ${ry} 0 0 1 ${topC[0]} ${topC[1]+ry} Z" fill="${c.r}"/>`;
+        svg += `<ellipse cx="${topC[0]}" cy="${topC[1]}" rx="${rx}" ry="${ry}" fill="${c.t}"/>`;
+        if (w) svg += `<ellipse cx="${topC[0]}" cy="${topC[1]}" rx="${rx}" ry="${ry}" fill="${w.wash}"/>`;
+        svg += `<ellipse cx="${topC[0]}" cy="${topC[1]}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--iso-crease)" stroke-width="0.75"/>`;
+
+        // Optional horizontal collar grooves
+        if (opts.collars) {
+          opts.collars.forEach(frac => {
+            const cc = proj(cx, cy, z + h * frac);
+            svg += `<path d="M ${cc[0]-rx} ${cc[1]} A ${rx} ${ry} 0 0 0 ${cc[0]+rx} ${cc[1]}" fill="none" stroke="var(--iso-crease)" stroke-width="0.75"/>`;
+          });
+        }
+        svg += `<path d="M ${topC[0]-rx} ${topC[1]} A ${rx} ${ry} 0 0 1 ${topC[0]+rx} ${topC[1]} L ${botC[0]+rx} ${botC[1]} A ${rx} ${ry} 0 0 1 ${botC[0]-rx} ${botC[1]} Z" fill="none" stroke="${c.ink}" stroke-width="${c.sw}" stroke-linejoin="round"/>`;
+        if (opts.label) {
+          svg += `<text x="${topC[0]}" y="${topC[1] + 3}" text-anchor="middle" font-size="${opts.fontSize || 8.5}" font-weight="650" class="t-mono" fill="var(--ink-primary)">${opts.label}</text>`;
+        }
+        svg += `</g>`;
+        items.push({ depth: cx + cy + z * 0.015, layer: opts.layer ?? 1, svg });
+      }
+
+      // 4. Signature Anatomy Analog Dial Gauge (like reference image!)
+      function dialGauge(cx, cy, z, r, h, val01 = 0.5, opts = {}) {
+        const c = tierSpec("hi");
+        const topC = projT(cx, cy, z + h);
+        const botC = projT(cx, cy, z);
+        const rx = +(r * COS30 * scale * 1.18).toFixed(2);
+        const ry = +(r * SIN30 * scale * 1.18).toFixed(2);
+        track(topC[0] - rx - 6, topC[1] - ry - 4);
+        track(topC[0] + rx + 8, botC[1] + ry + 4);
+
+        let svg = `<g class="iso-solid">`;
+        // Bezel body
+        svg += `<path d="M ${topC[0]-rx} ${topC[1]} L ${botC[0]-rx} ${botC[1]} A ${rx} ${ry} 0 0 0 ${botC[0]} ${botC[1]+ry} L ${topC[0]} ${topC[1]+ry} A ${rx} ${ry} 0 0 1 ${topC[0]-rx} ${topC[1]} Z" fill="${c.l}"/>`;
+        svg += `<path d="M ${topC[0]} ${topC[1]+ry} L ${botC[0]} ${botC[1]+ry} A ${rx} ${ry} 0 0 0 ${botC[0]+rx} ${botC[1]} L ${topC[0]+rx} ${topC[1]} A ${rx} ${ry} 0 0 1 ${topC[0]} ${topC[1]+ry} Z" fill="${c.r}"/>`;
+        // Outer white dial face
+        svg += `<ellipse cx="${topC[0]}" cy="${topC[1]}" rx="${rx}" ry="${ry}" fill="var(--iso-t-hi)" stroke="${c.ink}" stroke-width="1.2"/>`;
+        // Inner recessed dial ring
+        svg += `<ellipse cx="${topC[0]}" cy="${topC[1]}" rx="${(rx*0.86).toFixed(2)}" ry="${(ry*0.86).toFixed(2)}" fill="none" stroke="var(--iso-crease)" stroke-width="0.7"/>`;
+        // 20 Radial dial ticks projected onto isometric ellipse
+        for (let i = 0; i < 20; i++) {
+          const ang = (i / 20) * Math.PI * 2;
+          const major = i % 5 === 0;
+          const r1 = major ? 0.68 : 0.77, r2 = 0.86;
+          const x1 = topC[0] + Math.cos(ang) * rx * r1, y1 = topC[1] + Math.sin(ang) * ry * r1;
+          const x2 = topC[0] + Math.cos(ang) * rx * r2, y2 = topC[1] + Math.sin(ang) * ry * r2;
+          svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--iso-ink-mid)" stroke-width="${major ? 1.0 : 0.6}"/>`;
+        }
+        // Live rotating precision needle (-140° to +40° sweep)
+        const clamped = Math.max(0, Math.min(1, val01));
+        const needleAng = (-2.35 + clamped * 3.1);
+        const nx = topC[0] + Math.cos(needleAng) * rx * 0.72;
+        const ny = topC[1] + Math.sin(needleAng) * ry * 0.72;
+        const tx = topC[0] - Math.cos(needleAng) * rx * 0.2;
+        const ty = topC[1] - Math.sin(needleAng) * ry * 0.2;
+        const needleCol = opts.needleColor || "var(--iso-ink-hi)";
+        svg += `<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${needleCol}" stroke-width="1.8" stroke-linecap="round"/>`;
+        svg += `<circle cx="${topC[0]}" cy="${topC[1]}" r="2.4" fill="${needleCol}"/>`;
+        // Outer silhouette of bezel
+        svg += `<path d="M ${topC[0]-rx} ${topC[1]} A ${rx} ${ry} 0 0 1 ${topC[0]+rx} ${topC[1]} L ${botC[0]+rx} ${botC[1]} A ${rx} ${ry} 0 0 1 ${botC[0]-rx} ${botC[1]} Z" fill="none" stroke="${c.ink}" stroke-width="1.2"/>`;
+        // Tiny side knurled knob on front-right
+        svg += `<ellipse cx="${(topC[0]+rx*0.72).toFixed(1)}" cy="${(botC[1]+ry*0.72).toFixed(1)}" rx="3.4" ry="4.4" fill="var(--iso-l)" stroke="var(--iso-ink-mid)" stroke-width="0.9"/>`;
+        svg += `</g>`;
+        items.push({ depth: cx + cy + z * 0.02 + 20, layer: opts.layer ?? 3, svg });
+      }
+
+      // 5. Twin Linear Guide Rails with End-Stop Brackets
+      function railPair(x1, x2, yc, z, spread = 24) {
+        solid(x1 - 5, yc - spread / 2 - 6, z, 8, spread + 12, 6, { tier: "lo", layer: 1 });
+        solid(x2 - 3, yc - spread / 2 - 6, z, 8, spread + 12, 6, { tier: "lo", layer: 1 });
+        rod([x1, yc - spread / 2, z + 3], [x2, yc - spread / 2, z + 3], 3.2, { layer: 1 });
+        rod([x1, yc + spread / 2, z + 3], [x2, yc + spread / 2, z + 3], 3.2, { layer: 1 });
+      }
+
+      // 6. Machined Cylindrical Structural Rod / Boom / Probe Spindle
+      function rod(p1, p2, w = 4, opts = {}) {
+        const a = projT(p1[0], p1[1], p1[2]);
+        const b = projT(p2[0], p2[1], p2[2]);
+        const ink = opts.tier === "hi" ? "var(--iso-ink-hi)" : "var(--iso-ink-mid)";
+        let svg = `<g>`;
+        svg += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${ink}" stroke-width="${w + 1.6}" stroke-linecap="round"/>`;
+        svg += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--iso-t-hi)" stroke-width="${Math.max(1.2, w - 0.6)}" stroke-linecap="round"/>`;
+        svg += `</g>`;
+        items.push({ depth: (p1[0]+p2[0]+p1[1]+p2[1])/2 + (p1[2]+p2[2])*0.01, layer: opts.layer ?? 2, svg });
+      }
+
+      // 7. Precision Hairline Signal Thread (restrained live animation)
+      function signal(points3D, color = "var(--sig-blue)", opts = {}) {
+        const pts2 = points3D.map(p => projT(p[0], p[1], p[2]));
+        const d = pts2.map((p, i) => (i === 0 ? "M" : "L") + " " + p[0] + " " + p[1]).join(" ");
+        const w = opts.width || 1.65;
+        const cls = opts.fast ? "flow-fast" : (opts.flow === false ? "" : "flow-line");
+        let svg = `<g opacity="${opts.opacity ?? 0.92}">`;
+        svg += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" class="${cls}"/>`;
+        if (opts.endDot) {
+          const last = pts2[pts2.length - 1];
+          svg += `<circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="${color}" stroke="var(--iso-stage-bg)" stroke-width="1"/>`;
+        }
+        svg += `</g>`;
+        items.push({ depth: 9999, layer: opts.layer ?? 4, svg });
+      }
+
+      // 8. Relative Auto-Tracked Technical Callout (NEVER clips!)
+      function callout(x, y, z, dxPx, dyPx, title, sub = "", opts = {}) {
+        const a = projT(x, y, z);
+        const tx = +(a[0] + dxPx).toFixed(1);
+        const ty = +(a[1] + dyPx).toFixed(1);
+        const align = opts.align || (dxPx < -8 ? "end" : (dxPx > 8 ? "start" : "middle"));
+        const color = opts.color || "var(--ink-primary)";
+        const estW = Math.max(title.length * 7.2, sub.length * 5.6) + 12;
+        if (align === "start") { track(tx, ty - 10); track(tx + estW, ty + 16); }
+        else if (align === "end") { track(tx - estW, ty - 10); track(tx, ty + 16); }
+        else { track(tx - estW / 2, ty - 10); track(tx + estW / 2, ty + 16); }
+
+        const textX = align === "start" ? tx + 4 : (align === "end" ? tx - 4 : tx);
+        const endY = align === "middle" ? (dyPx < 0 ? ty + (sub ? 18 : 6) : ty - 10) : ty;
+        let svg = `<g>`;
+        svg += `<polyline points="${a[0]},${a[1]} ${tx},${endY}" fill="none" stroke="var(--iso-ink-lo)" stroke-width="0.85" stroke-dasharray="2 2"/>`;
+        svg += `<circle cx="${a[0]}" cy="${a[1]}" r="2.2" fill="${color}" stroke="var(--iso-stage-bg)" stroke-width="1"/>`;
+        svg += `<text x="${textX}" y="${ty + 2}" text-anchor="${align}" font-size="9.5" font-weight="650" fill="${color}">${title}</text>`;
+        if (sub) {
+          svg += `<text x="${textX}" y="${ty + 13}" text-anchor="${align}" font-size="8.2" class="t-mono" fill="var(--ink-tertiary)">${sub}</text>`;
+        }
+        svg += `</g>`;
+        items.push({ depth: 99999, layer: 6, svg });
+      }
+
+      function render(svgEl, opts = {}) {
+        items.sort((a, b) => (a.layer - b.layer) || (a.depth - b.depth));
+        const padX = opts.padX ?? 26;
+        const padY = opts.padY ?? 22;
+        const topReserve = opts.topReserve ?? 24;
+        const vx = Math.floor(minX - padX);
+        const vy = Math.floor(minY - padY - topReserve);
+        const vw = Math.ceil((maxX - minX) + padX * 2);
+        const vh = Math.ceil((maxY - minY) + padY * 2 + topReserve);
+        svgEl.setAttribute("viewBox", `${vx} ${vy} ${vw} ${vh}`);
+        svgEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+        const defs = `<defs>
+          <filter id="isoDrop" x="-15%" y="-15%" width="130%" height="145%">
+            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#141412" flood-opacity="0.09"/>
+          </filter>
+          <pattern id="isoHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="5" stroke="var(--iso-ink-lo)" stroke-width="0.9"/>
+          </pattern>
+        </defs>`;
+        svgEl.innerHTML = defs + items.map(i => i.svg).join("");
+      }
+
+      return { proj, baseplate, solid, cylinder, dialGauge, railPair, rod, signal, callout, render };
+    }
+
+    function renderReadouts(elId, list) {
+      document.getElementById(elId).innerHTML = list.map(r => `
+        <div class="readout-cell ${r.cls || ""}">
+          <span class="ro-k">${r.k}</span>
+          <span class="ro-v">${r.v}</span>
+          ${r.s ? `<span class="ro-s">${r.s}</span>` : ""}
+        </div>
+      `).join("");
+    }
+
+    /* =====================================================================
+       0. THEME TOGGLE (GALLERY PAPER LIGHT / OBSIDIAN INSTRUMENT DARK)
+       ===================================================================== */
+    const htmlEl = document.documentElement;
+    function toggleTheme() {
+      const next = htmlEl.dataset.theme === "dark" ? "light" : "dark";
+      htmlEl.dataset.theme = next;
+      document.getElementById("themeLabel").textContent = next === "dark" ? "深色模式 · Dark" : "浅色模式 · Light";
+    }
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+    document.getElementById("mobileThemeBtn").addEventListener("click", toggleTheme);
+    document.addEventListener("keydown", e => {
+      if ((e.key === "t" || e.key === "T") && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) toggleTheme();
+    });
+
+    /* =====================================================================
+       FIG. 01 · EXPLODED 9-LAYER PRECISION STACK
+       ===================================================================== */
+    const TOWER_LAYERS = [
+      { id: "L1", name: "L1 芯片", z: 4 },
+      { id: "L2", name: "L2 集群/算子", z: 34 },
+      { id: "L3", name: "L3 数据/日志", z: 64 },
+      { id: "L4", name: "L4 预训练 3D+", z: 94 },
+      { id: "L5", name: "L5 后训练 GRPO", z: 124 },
+      { id: "L6", name: "L6 推理 PD/KV", z: 154 },
+      { id: "L7", name: "L7 Agent OS", z: 184 },
+      { id: "L8", name: "L8 工作流", z: 214 },
+      { id: "L9", name: "L9 观测/护栏", z: 244 }
+    ];
+
+    const FLOW_MODES = {
+      all: {
+        lit: ["L1","L2","L3","L4","L5","L6","L7","L8","L9"],
+        eyebrow: "FULL STACK · 9 LAYERS",
+        title: "一句话看懂四段价值链",
+        desc: "AI Infra 本质上是把“底层电力与硅片”逐级转化为“可信赖的数字劳动力”的工程流水线。",
+        steps: [
+          ["01", "<strong>预训练 (L1–L4)</strong> = 培养通用底座的“学徒”"],
+          ["02", "<strong>推理层 (L6)</strong> = 低成本规模化的“算力工厂”"],
+          ["03", "<strong>Agent Runtime (L7)</strong> = 自主规划执行的“真正劳动力”"],
+          ["04", "<strong>工作流与安全 (L8–L9)</strong> = 最终交付客户的“商业价值”"]
+        ]
+      },
+      "2026": {
+        lit: ["L3","L5","L6","L7","L9"],
+        eyebrow: "★ 2026 BREAKTHROUGHS",
+        title: "2026 五大新增与强化主战场",
+        desc: "行业竞争已从单纯拼模型参数，全面转向推理吞吐、Agent 操作系统与可验证轨迹闭环。",
+        steps: [
+          ["L3", "<strong>Agent Interaction Logs</strong>：真实轨迹取代静态网页成为新壁垒"],
+          ["L5", "<strong>Agentic RL + verl 胶水层</strong>：打通 Rollout 与策略更新"],
+          ["L6", "<strong>PD 分离 + NIXL/Mooncake</strong>：彻底解耦 TTFT 与 TPOT"],
+          ["L7", "<strong>MCP / A2A + Harness</strong>：工具与智能体协议标准化"],
+          ["L9", "<strong>FinOps 路由 + Guardrail</strong>：企业级 Agent 落地闸门"]
+        ]
+      },
+      pretrain: {
+        lit: ["L1","L2","L3","L4"],
+        eyebrow: "PRETRAINING PIPELINE",
+        title: "万卡预训练数据流（造学徒）",
+        desc: "海量清洗语料经由 3D+ 并行策略切分，在万卡集群上以最高 MFU 与 Goodput 产出基础模型。",
+        steps: [
+          ["L3", "FineWeb / Dolma 去重与课程配比提纯万亿 Token"],
+          ["L4", "Megatron / FSDP / DualPipe 执行 DP+TP+PP+CP+EP 切分"],
+          ["L2", "FlashAttention-3 融合 + NCCL/RDMA + 异步容错快照"],
+          ["L1", "Blackwell FP8/FP4 Tensor Core 与 NVLink 5 释放算力"]
+        ]
+      },
+      infer: {
+        lit: ["L1","L2","L6","L8"],
+        eyebrow: "PD DISAGGREGATED INFERENCE",
+        title: "低成本高并发推理流（算力工厂）",
+        desc: "把计算密集的 Prefill 与访存密集的 Decode 拆分调度，压低每百万 Token 成本。",
+        steps: [
+          ["L8", "应用层发起高并发、长上下文流式请求"],
+          ["L6", "llm-d 前缀路由 → P-Pool 算首字 → NIXL 传 KV → D-Pool 出字"],
+          ["L2", "PagedAttention / RadixAttention / MLA 消除显存瓶颈"],
+          ["L1", "突破 HBM 带宽墙，最大化单卡并发 Batch"]
+        ]
+      },
+      agent: {
+        lit: ["L3","L5","L7","L8","L9"],
+        eyebrow: "AGENTIC LOOP & FLYWHEEL",
+        title: "Agent 自主执行与进化闭环（真劳动力）",
+        desc: "大模型装上状态机、协议与安全护栏，跑通从执行任务到反哺强化学习的完整飞轮。",
+        steps: [
+          ["L8", "用户向 Coding / Research / Design 工作流下达复杂目标"],
+          ["L7", "Runtime 规划 + Harness 压缩，经 MCP 调工具、MicroVM 自测"],
+          ["L9", "双侧 Guardrail 拦截高危越权，FinOps 路由控成本"],
+          ["L3→L5", "真实交互轨迹沉淀为 Logs，反哺 Agentic RL 越用越强"]
+        ]
+      }
+    };
+
+    function renderTower(mode) {
+      const cfg = FLOW_MODES[mode];
+      const sc = createIsoScene(1.0);
+      sc.baseplate(-24, -24, 152, 138, 10, { ruler: false });
+      // Vertical steel guide rod on back corner
+      sc.cylinder(-6, -6, 0, 5, 275, { tier: "mid", collars: [0.25, 0.5, 0.75], layer: 1 });
+
+      TOWER_LAYERS.forEach((l, idx) => {
+        const isLit = cfg.lit.includes(l.id);
+        const dim = mode !== "all" && !isLit;
+        const shiftX = (mode !== "all" && isLit) ? 18 : 0;
+        sc.solid(shiftX, 4, l.z, 96, 86, 12, {
+          tier: dim ? "lo" : (mode !== "all" ? "hi" : "mid"),
+          bevel: true,
+          opacity: dim ? 0.42 : 1,
+          accent: (!dim && mode !== "all") ? (mode === "2026" ? "amber" : "cobalt") : null,
+          layer: 2,
+          depth: idx * 12,
+          topLabel: l.name,
+          fontSize: 9,
+          labelColor: dim ? "var(--ink-tertiary)" : "var(--ink-primary)"
+        });
+      });
+      sc.signal([[48, 48, 10], [48, 48, 266]], mode === "2026" ? "var(--amber)" : "var(--sig-blue)", { width: 1.5, layer: 3 });
+      sc.render(document.getElementById("svgTower"), { padX: 20, padY: 16, topReserve: 26 });
+    }
+
+    const bpLayers = document.querySelectorAll(".bp-layer");
+    document.getElementById("flowModeBtns").addEventListener("click", e => {
+      const btn = e.target.closest(".seg-btn"); if (!btn) return;
+      document.querySelectorAll("#flowModeBtns .seg-btn").forEach(b => b.classList.remove("active", "active-amber"));
+      const m = btn.dataset.mode;
+      btn.classList.add(m === "2026" ? "active-amber" : "active");
+      const cfg = FLOW_MODES[m];
+      bpLayers.forEach(row => {
+        const isLit = cfg.lit.includes(row.dataset.id);
+        row.classList.toggle("dimmed", m !== "all" && !isLit);
+        row.classList.toggle("lit", m !== "all" && isLit);
+      });
+      document.getElementById("inspEyebrow").textContent = cfg.eyebrow;
+      document.getElementById("inspTitle").textContent = cfg.title;
+      document.getElementById("inspDesc").textContent = cfg.desc;
+      document.getElementById("inspSteps").innerHTML = cfg.steps.map(s => `<li><span class="step-n">${s[0]}</span><span>${s[1]}</span></li>`).join("");
+      renderTower(m);
+    });
+    bpLayers.forEach(row => row.addEventListener("click", () => {
+      const t = document.querySelector(row.dataset.target);
+      if (t) t.scrollIntoView({ behavior: "smooth" });
+    }));
+    renderTower("all");
+
+    /* =====================================================================
+       FIG. 02 · L1 DUAL-DIE MICROMETER RIG + LIVE ROOFLINE CURVE
+       ===================================================================== */
+    const L1_CHIPS = {
+      h100: { name: "H100 SXM", bw: 3.35, tf: { bf16: 989, fp8: 1979, fp4: 1979 }, hbm: "80 GB HBM3", link: "NVLink 4 · 900 GB/s", dual: false },
+      b200: { name: "Blackwell B200", bw: 8.0, tf: { bf16: 2250, fp8: 4500, fp4: 9000 }, hbm: "192 GB HBM3e", link: "NVLink 5 · 1.8 TB/s", dual: true },
+      tpu:  { name: "TPU v6e / Ironwood", bw: 4.8, tf: { bf16: 1836, fp8: 3672, fp4: 3672 }, hbm: "128+ GB HBM3e", link: "ICI 3D Torus · OCS", dual: false }
+    };
+    const L1_BATCHES = [1, 2, 4, 8, 16, 32, 64, 128, 256];
+    let l1State = { chip: "b200", batchIdx: 4, prec: "fp8", stage: "decode" };
+
+    function renderL1() {
+      const chip = L1_CHIPS[l1State.chip];
+      const batch = L1_BATCHES[l1State.batchIdx];
+      const bytesPerParam = l1State.prec === "bf16" ? 2 : (l1State.prec === "fp8" ? 1 : 0.5);
+      const peakTF = chip.tf[l1State.prec];
+      const ridge = peakTF / chip.bw;
+      const ai = l1State.stage === "prefill" ? (2 * 1024 / bytesPerParam) : (2 * batch / bytesPerParam);
+      const attainableTF = Math.min(peakTF, ai * chip.bw);
+      const utilPct = (attainableTF / peakTF) * 100;
+      const isMemBound = ai < ridge;
+
+      document.getElementById("l1BatchVal").textContent = l1State.stage === "prefill" ? "Prefill (Seq 4K)" : `B = ${batch}`;
+      document.getElementById("l1DieBadge").textContent = isMemBound ? "HBM-BOUND (访存受限)" : "COMPUTE-BOUND (算力满载)";
+
+      // 1) Precision Isometric Micrometer GPU Rig (modeled directly on reference!)
+      const sc = createIsoScene(0.95);
+      sc.baseplate(-128, -76, 256, 152, 11, { ruler: true });
+
+      // Back-left vertical column stand + cantilevered boom holding live Utilization Dial Gauge
+      sc.solid(-108, -58, 0, 44, 40, 20, { tier: "mid", bevel: true, layer: 1 });
+      sc.cylinder(-86, -38, 20, 5.5, 118, { tier: "mid", collars: [0.35, 0.72], layer: 2 });
+      sc.solid(-94, -46, 110, 16, 16, 12, { tier: "hi", layer: 3 });
+      sc.rod([-86, -38, 116], [28, -4, 116], 4.2, { tier: "mid", layer: 3 });
+      // Vertical probe spindle descending onto GPU die
+      sc.rod([28, -4, 88], [28, -4, 34], 2.6, { tier: "hi", layer: 3 });
+      // Analog Dial Gauge reading live Compute Utilization (0..1)
+      sc.dialGauge(28, -4, 88, 24, 13, utilPct / 100, {
+        needleColor: isMemBound ? "var(--amber)" : "var(--green)", layer: 4
+      });
+
+      // Right-center: Twin linear rails carrying the GPU Interposer & Dual-Die Package
+      sc.railPair(-32, 108, 4, 0, 68);
+      // HBM3e louvered stacks flanking the die
+      for (let i = 0; i < 3; i++) {
+        sc.solid(-16 + i * 36, -42, 6, 24, 18, 26, { tier: isMemBound ? "hi" : "mid", fins: 3, accent: isMemBound ? "amber" : null, layer: 2 });
+        sc.solid(-16 + i * 36, 32, 6, 24, 18, 26, { tier: isMemBound ? "hi" : "mid", fins: 3, accent: isMemBound ? "amber" : null, layer: 2 });
+      }
+      // Compute Silicon Die(s)
+      if (chip.dual) {
+        sc.solid(-12, -16, 6, 42, 40, 20, { tier: isMemBound ? "mid" : "hi", bevel: true, accent: isMemBound ? null : "green", layer: 2, topLabel: "Die A", fontSize: 8.5 });
+        sc.solid(36, -16, 6, 42, 40, 20, { tier: isMemBound ? "mid" : "hi", bevel: true, accent: isMemBound ? null : "green", layer: 2, topLabel: "Die B", fontSize: 8.5 });
+        sc.solid(30, -10, 12, 6, 28, 12, { tier: "hi", accent: "cobalt", led: false, layer: 3 });
+      } else {
+        sc.solid(-6, -16, 6, 78, 40, 20, { tier: isMemBound ? "mid" : "hi", bevel: true, accent: isMemBound ? null : "green", layer: 2, topLabel: chip.name.split(" ")[0], fontSize: 9 });
+      }
+      // Signal threads from HBM -> Die
+      sc.signal([[20, -32, 22], [20, -16, 22]], isMemBound ? "var(--amber)" : "var(--sig-blue)", { fast: isMemBound, layer: 4 });
+      sc.signal([[54, 40, 22], [54, 24, 22]], isMemBound ? "var(--amber)" : "var(--sig-blue)", { fast: isMemBound, layer: 4 });
+
+      sc.callout(28, -4, 102, 52, -16, `算力表盘 ${utilPct.toFixed(0)}%`, isMemBound ? "访存墙限速" : "算力饱和", { color: isMemBound ? "var(--amber)" : "var(--green)" });
+      sc.callout(-4, -42, 32, -52, -20, chip.hbm, `${chip.bw} TB/s`, { align: "end" });
+      sc.callout(78, 12, 16, 44, 24, chip.dual ? "NV-HBI 10 TB/s" : chip.link, "片内/机内互联", { align: "start" });
+      sc.render(document.getElementById("svgL1Die"), { padX: 22, padY: 18, topReserve: 26 });
+
+      // 2) Live Log-Log Roofline Chart (Clean Monochrome Drafting Style)
+      const svg = document.getElementById("svgL1Roof");
+      const W = 420, H = 290, padL = 50, padR = 22, padT = 36, padB = 38;
+      const minX = 0, maxX = 4, minY = 0.5, maxY = 4.15;
+      const xOf = v => padL + ((Math.log10(Math.max(1, v)) - minX) / (maxX - minX)) * (W - padL - padR);
+      const yOf = v => H - padB - ((Math.log10(Math.max(3.2, v)) - minY) / (maxY - minY)) * (H - padT - padB);
+      const x1 = xOf(1), y1 = yOf(Math.min(peakTF, 1 * chip.bw));
+      const xR = xOf(ridge), yR = yOf(peakTF);
+      const x2 = xOf(10000), y2 = yOf(peakTF);
+      const px = xOf(Math.min(9000, ai)), py = yOf(attainableTF);
+
+      let chart = "";
+      [1, 10, 100, 1000, 10000].forEach(v => {
+        const gx = xOf(v);
+        chart += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="var(--border-hairline)" stroke-width="0.8"/>`;
+        chart += `<text x="${gx}" y="${H - padB + 14}" text-anchor="middle" font-size="8.5" class="t-mono" fill="var(--ink-tertiary)">${v >= 1000 ? (v/1000)+"K" : v}</text>`;
+      });
+      [10, 100, 1000, 10000].forEach(v => {
+        const gy = yOf(v);
+        chart += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="var(--border-hairline)" stroke-width="0.8"/>`;
+        chart += `<text x="${padL - 7}" y="${gy + 3}" text-anchor="end" font-size="8.5" class="t-mono" fill="var(--ink-tertiary)">${v >= 1000 ? (v/1000)+"K" : v}</text>`;
+      });
+      chart += `<polygon points="${x1},${H-padB} ${x1},${y1} ${xR},${yR} ${xR},${H-padB}" fill="var(--amber)" opacity="0.06"/>`;
+      chart += `<polygon points="${xR},${H-padB} ${xR},${yR} ${x2},${y2} ${x2},${H-padB}" fill="var(--ink-primary)" opacity="0.04"/>`;
+      chart += `<polyline points="${x1},${y1} ${xR},${yR} ${x2},${y2}" fill="none" stroke="var(--iso-ink-hi)" stroke-width="2" stroke-linejoin="round"/>`;
+      chart += `<line x1="${xR}" y1="${yR}" x2="${xR}" y2="${H - padB}" stroke="var(--iso-ink-lo)" stroke-dasharray="2.5 2.5" stroke-width="0.9"/>`;
+      chart += `<text x="${xR}" y="${padT - 8}" text-anchor="middle" font-size="8.5" class="t-mono" font-weight="650" fill="var(--ink-secondary)">拐点 ${Math.round(ridge)} FLOP/B</text>`;
+      const dotCol = isMemBound ? "var(--amber)" : "var(--green)";
+      chart += `<line x1="${px}" y1="${py}" x2="${px}" y2="${H - padB}" stroke="${dotCol}" stroke-dasharray="2.5 2" stroke-width="1.2"/>`;
+      chart += `<line x1="${padL}" y1="${py}" x2="${px}" y2="${py}" stroke="${dotCol}" stroke-dasharray="2.5 2" stroke-width="1.2"/>`;
+      chart += `<circle cx="${px}" cy="${py}" r="8" fill="${dotCol}" opacity="0.16"/>`;
+      chart += `<circle cx="${px}" cy="${py}" r="4.2" fill="${dotCol}" stroke="var(--iso-stage-bg)" stroke-width="1.5"/>`;
+      chart += `<text x="${Math.min(W - 85, Math.max(padL + 10, px + 8))}" y="${Math.max(padT + 14, py - 9)}" font-size="9.5" font-weight="700" class="t-mono" fill="${dotCol}">${Math.round(attainableTF)} TF</text>`;
+      chart += `<text x="${(padL + W - padR)/2}" y="${H - 8}" text-anchor="middle" font-size="9" fill="var(--ink-secondary)">Arithmetic Intensity 算术强度 (FLOPs / Byte)</text>`;
+      chart += `<text x="13" y="${(padT + H - padB)/2}" text-anchor="middle" font-size="9" fill="var(--ink-secondary)" transform="rotate(-90 13 ${(padT + H - padB)/2})">Attainable TFLOPs/s</text>`;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.innerHTML = chart;
+
+      renderReadouts("l1Readouts", [
+        { k: "ARITHMETIC INTENSITY", v: `${ai.toFixed(0)} FLOP/B`, s: l1State.stage === "prefill" ? "Prefill 极高复用" : `Batch=${batch} · ${l1State.prec.toUpperCase()}` },
+        { k: "ROOFLINE RIDGE POINT", v: `${Math.round(ridge)} FLOP/B`, s: `峰值 ${peakTF} TF / ${chip.bw} TB/s` },
+        { k: "ATTAINABLE COMPUTE", v: `${Math.round(attainableTF)} TFLOPs`, s: `Tensor Core 利用率 ${utilPct.toFixed(1)}%`, cls: isMemBound ? "alert" : "good" },
+        { k: "BOTTLENECK DIAGNOSIS", v: isMemBound ? "HBM 访存墙" : "Tensor Core 满载", s: isMemBound ? "增大 Batch 或量化降字节" : "已触达硬件算力天花板", cls: isMemBound ? "alert" : "good" }
+      ]);
+    }
+
+    document.getElementById("l1ChipBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l1ChipBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); l1State.chip = b.dataset.chip; renderL1();
+    });
+    document.getElementById("l1PrecBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l1PrecBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); l1State.prec = b.dataset.prec; renderL1();
+    });
+    document.getElementById("l1StageBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l1StageBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); l1State.stage = b.dataset.stage; renderL1();
+    });
+    document.getElementById("l1BatchSlider").addEventListener("input", e => {
+      l1State.batchIdx = +e.target.value; l1State.stage = "decode";
+      document.querySelectorAll("#l1StageBtns .seg-btn").forEach(x => x.classList.toggle("active", x.dataset.stage === "decode"));
+      renderL1();
+    });
+    renderL1();
+
+    /* =====================================================================
+       FIG. 03 · L2 FLASHATTENTION TILING PUMP & NCCL SWITCHBOARD
+       ===================================================================== */
+    const L2_SEQS = [2048, 4096, 8192, 16384, 32768, 65536];
+    let l2State = { mode: "flash", seqIdx: 3 };
+
+    function renderL2() {
+      const N = L2_SEQS[l2State.seqIdx];
+      document.getElementById("l2SeqVal").textContent = `N = ${N.toLocaleString()} (${N/1024}K)`;
+      const isAttn = l2State.mode === "flash" || l2State.mode === "std";
+      document.getElementById("l2SeqDeck").style.display = isAttn ? "flex" : "none";
+      const svg = document.getElementById("svgL2");
+
+      if (isAttn) {
+        const isFlash = l2State.mode === "flash";
+        document.getElementById("l2StageBadge").textContent = isFlash
+          ? "FLASHATTENTION v3 · SRAM TILING"
+          : "STANDARD ATTENTION · O(N²) HBM";
+        const matGB = (32 * N * N * 2) / 1e9;
+        const qkvGB = (32 * N * 128 * 2) / 1e9;
+        const stdTraffic = 4 * matGB + 4 * qkvGB;
+        const flashTraffic = 4 * qkvGB;
+        const ratio = stdTraffic / flashTraffic;
+
+        const sc = createIsoScene(0.95);
+        sc.baseplate(-180, -74, 360, 148, 11, { ruler: true });
+        sc.railPair(-145, 145, 0, 0, 62);
+
+        // Input Q,K,V carriage on left + Output O on right
+        sc.solid(-152, -32, 6, 46, 64, 24, { tier: "mid", bevel: true, fins: 2, accent: "cobalt", layer: 2, topLabel: "Q,K,V", fontSize: 8.5 });
+        sc.solid(106, -32, 6, 46, 64, 24, { tier: "mid", bevel: true, fins: 2, accent: "green", layer: 2, topLabel: "Out O", fontSize: 8.5 });
+
+        // Gantry pillars supporting the elevated On-Chip SRAM chamber
+        sc.cylinder(-56, -48, 0, 4.5, 96, { tier: "mid", collars: [0.5], layer: 2 });
+        sc.cylinder(56, -48, 0, 4.5, 96, { tier: "mid", collars: [0.5], layer: 2 });
+        sc.rod([-56, -48, 92], [56, -48, 92], 3.8, { tier: "mid", layer: 3 });
+
+        if (isFlash) {
+          // Elevated Active SRAM Tiling Chamber + Dial
+          sc.solid(-58, -28, 72, 116, 56, 26, { tier: "hi", bevel: true, accent: "cobalt", layer: 3, topLabel: "片上 SRAM 融合舱", fontSize: 9 });
+          // Compact recessed zero-materialization slot on HBM bed
+          sc.solid(-48, -26, 6, 96, 52, 5, { tier: "lo", dashed: "3 2", layer: 2, topLabel: "零 N×N 落盘", fontSize: 8.5, labelColor: "var(--green)" });
+          // Compact Q/K/V tiles streaming up
+          sc.solid(-88, -8, 28, 14, 16, 10, { tier: "hi", accent: "cobalt", led: false, layer: 3 });
+          sc.solid(-74, -8, 46, 14, 16, 10, { tier: "hi", accent: "cobalt", led: false, layer: 3 });
+          sc.signal([[-128, 0, 30], [-128, 0, 84], [-58, 0, 84]], "var(--sig-blue)", { layer: 4 });
+          sc.signal([[58, 0, 84], [128, 0, 84], [128, 0, 30]], "var(--green)", { endDot: true, layer: 4 });
+          sc.callout(0, -28, 98, 48, -18, "FlashAttention-3", `访存直降 ${ratio.toFixed(1)}× · Online Softmax`, { color: "var(--green)" });
+        } else {
+          const hMat = Math.min(54, 18 + l2State.seqIdx * 7);
+          sc.solid(-56, -34, 6, 52, 68, hMat, { tier: "hi", fins: 4, accent: "rust", layer: 2, topLabel: "S(N×N)", fontSize: 8.5 });
+          sc.solid(4, -34, 6, 52, 68, hMat, { tier: "hi", fins: 4, accent: "rust", layer: 2, topLabel: "P(N×N)", fontSize: 8.5 });
+          sc.solid(-48, -20, 86, 96, 40, 14, { tier: "lo", layer: 3, topLabel: "SRAM (频繁写回)", fontSize: 8.5 });
+          [-30, 0, 30].forEach(x => sc.signal([[x, 0, 6 + hMat], [x, 0, 86]], "var(--rust)", { fast: true, layer: 4 }));
+          sc.callout(30, -34, 6 + hMat, 56, -18, `HBM 堵塞 ${(2*matGB).toFixed(1)} GB`, "6 次 N×N 矩阵往返", { color: "var(--rust)" });
+        }
+        sc.render(svg, { padX: 24, padY: 18, topReserve: 26 });
+
+        renderReadouts("l2Readouts", [
+          { k: "N×N INTERMEDIATE (S+P)", v: isFlash ? "0.00 GB (不落盘)" : `${(2*matGB).toFixed(1)} GB`, s: isFlash ? "显存复杂度降至 O(N)" : "单层即面临 OOM 风险", cls: isFlash ? "good" : "danger" },
+          { k: "TOTAL HBM I/O TRAFFIC", v: `${(isFlash ? flashTraffic : stdTraffic).toFixed(2)} GB`, s: isFlash ? `对比标准方案减少 ${ratio.toFixed(1)}× 访存` : "6 次全量 HBM 往返", cls: isFlash ? "good" : "alert" },
+          { k: "SRAM TILE FOOTPRINT", v: "~192 KB / SM", s: "完全驻留片上极速缓存" },
+          { k: "PEAK HARDWARE UTIL", v: isFlash ? "73%–85% FLOPs" : "~18% FLOPs", s: isFlash ? "Hopper 最高 1.2 PFLOPs/s" : "Tensor Core 大量空等 HBM" }
+        ]);
+      } else {
+        const isAR = l2State.mode === "allreduce";
+        document.getElementById("l2StageBadge").textContent = isAR
+          ? "NCCL NVLS ALLREDUCE HUB"
+          : "NCCL ALLTOALL · MOE ROUTING";
+        const sc = createIsoScene(0.95);
+        sc.baseplate(-165, -88, 330, 176, 11, { ruler: true });
+
+        const coords = [[-128, -62], [62, -62], [-128, 22], [62, 22]];
+        coords.forEach((c, i) => {
+          sc.solid(c[0], c[1], 0, 66, 44, 24, {
+            tier: "hi", bevel: true, fins: 2, accent: isAR ? "cobalt" : "amber", layer: 2,
+            topLabel: isAR ? `GPU ${i}` : `Exp ${i}`, fontSize: 9
+          });
+        });
+
+        if (isAR) {
+          sc.cylinder(0, 0, 0, 26, 36, { tier: "hi", collars: [0.5], accent: "green", layer: 2, label: "NVLS" });
+          coords.forEach(c => sc.signal([[c[0]+33, c[1]+22, 24], [0, 0, 36]], "var(--sig-blue)", { layer: 4 }));
+          sc.callout(0, 0, 36, 56, -24, "Σ(g₀+g₁+g₂+g₃)", "NVSwitch 在网规约", { color: "var(--green)" });
+        } else {
+          [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].forEach(([a,b]) => {
+            sc.signal([[coords[a][0]+33, coords[a][1]+22, 24], [coords[b][0]+33, coords[b][1]+22, 24]], "var(--amber)", { fast: true, layer: 4 });
+          });
+          sc.callout(95, -62, 24, 34, -18, "AlltoAll 交叉路由", "按门控精准分发 MoE Token", { color: "var(--amber)" });
+        }
+        sc.render(svg, { padX: 24, padY: 18, topReserve: 26 });
+
+        renderReadouts("l2Readouts", isAR ? [
+          { k: "COLLECTIVE PRIMITIVE", v: "AllReduce", s: "TP 层内同步 / DP 梯度归约" },
+          { k: "IN-NODE FABRIC", v: "NVLink 5 + NVLS", s: "1.8 TB/s 双向 + 在网规约", cls: "good" },
+          { k: "CROSS-NODE FABRIC", v: "GPUDirect RDMA", s: "400–800 Gbps IB / RoCE 零拷贝" },
+          { k: "COMM VOLUME", v: "2(N-1)/N × Size", s: "Ring 算法带宽最优" }
+        ] : [
+          { k: "COLLECTIVE PRIMITIVE", v: "AlltoAll", s: "MoE 专家并行核心 Token 分发", cls: "alert" },
+          { k: "BOTTLENECK RISK", v: "负载不均衡 Straggler", s: "热门专家过载拖慢全局步调" },
+          { k: "OPTIMIZATION", v: "DeepEP + 通信计算重叠", s: "DualPipe 隐藏跨机 AlltoAll 延迟", cls: "good" },
+          { k: "TOPOLOGY", v: "NVLink 域优先", s: "DeepSeek-V3 限制每 Token 最多跨 4 节点" }
+        ]);
+      }
+    }
+
+    document.getElementById("l2ModeBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l2ModeBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); l2State.mode = b.dataset.mode; renderL2();
+    });
+    document.getElementById("l2SeqSlider").addEventListener("input", e => { l2State.seqIdx = +e.target.value; renderL2(); });
+    renderL2();
+
+    /* =====================================================================
+       FIG. 04 · L3 ISOMETRIC DATA REFINERY & AGENT FLYWHEEL
+       ===================================================================== */
+    const L3_PRESETS = {
+      fineweb: {
+        dial: 0.88,
+        stages: [
+          { t: "1. 原始抓取", s: "100T Raw", h: 56, tier: "mid" },
+          { t: "2. MinHash 去重", s: "15T FineWeb", h: 40, tier: "mid", accent: "cobalt" },
+          { t: "3. 教育打分", s: "1.3T Edu", h: 28, tier: "hi", accent: "green" },
+          { t: "4. 退火精炼", s: "高密度推理", h: 22, tier: "hi", accent: "amber" }
+        ],
+        readouts: [
+          { k: "RAW TO CURATED", v: "100T → 1.3T", s: "保留率 1.3%（极端提纯）", cls: "good" },
+          { k: "DEDUP ENGINE", v: "MinHash LSH", s: "剔除网页模板与近似重复" },
+          { k: "QUALITY CLASSIFIER", v: "LLM 教育打分器", s: "MMLU / 推理收敛提速 2×" },
+          { k: "ANALOGY", v: "精炼石油 → 航空燃油", s: "数据质量决定预训练上限" }
+        ]
+      },
+      agent: {
+        dial: 0.94,
+        stages: [
+          { t: "1. 线上执行", s: "多轮工具调用", h: 42, tier: "mid" },
+          { t: "2. 报错/重试", s: "真实环境反馈", h: 34, tier: "mid", accent: "rust" },
+          { t: "3. 沙箱验真", s: "单测/编译通过", h: 30, tier: "hi", accent: "green" },
+          { t: "4. RL 训练集", s: "★ 直供 L5 GRPO", h: 48, tier: "hi", accent: "amber" }
+        ],
+        readouts: [
+          { k: "DATA SOURCE", v: "Agent Interaction Logs", s: "真实工作流轨迹（非静态网页）", cls: "alert" },
+          { k: "VERIFICATION", v: "沙箱客观判分", s: "只保留可复现、通过验收的轨迹", cls: "good" },
+          { k: "FLYWHEEL LOOP", v: "L8 执行 → L3 → L5 RL", s: "越用越强的数据护城河" },
+          { k: "PRIVACY", v: "PII 脱敏 + 租户隔离", s: "企业级合规治理前置" }
+        ]
+      },
+      multimodal: {
+        dial: 0.78,
+        stages: [
+          { t: "1. 图文/音视频", s: "多模态原始流", h: 52, tier: "mid" },
+          { t: "2. OCR / 切帧", s: "结构化抽取", h: 38, tier: "mid", accent: "cobalt" },
+          { t: "3. 统一 Token", s: "原生多模态词表", h: 32, tier: "hi", accent: "cobalt" },
+          { t: "4. 合成标注", s: "视觉推理链", h: 38, tier: "hi", accent: "green" }
+        ],
+        readouts: [
+          { k: "MODALITIES", v: "Text + Code + Vision + Audio", s: "原生统一 Token 空间" },
+          { k: "GUI / COMPUTER USE", v: "屏幕截图 + 操作坐标", s: "支撑 L7 视觉 Agent 操作" },
+          { k: "SYNTHETIC RATIO", v: "30%–50%", s: "强模型生成长推理合成数据" },
+          { k: "STORAGE", v: "对象存储 + 向量索引", s: "高吞吐流式喂给万卡集群" }
+        ]
+      }
+    };
+
+    function renderL3(key) {
+      const cfg = L3_PRESETS[key];
+      const sc = createIsoScene(0.92);
+      sc.baseplate(-210, -68, 420, 146, 11, { ruler: true });
+      sc.railPair(-185, 185, -4, 0, 44);
+
+      cfg.stages.forEach((st, i) => {
+        const x = -180 + i * 100;
+        sc.solid(x, -30, 6, 66, 52, st.h, {
+          tier: st.tier, bevel: true, fins: 2, accent: st.accent, layer: 2,
+          topLabel: st.t.replace(/^\d\.\s*/, ""), fontSize: 8.5
+        });
+        sc.callout(x + 33, -30, 6 + st.h, 0, -24, st.s, "", { align: "middle" });
+        if (i < 3) {
+          sc.signal([[x + 66, -4, 18], [x + 100, -4, 18]], i === 2 ? "var(--amber)" : "var(--sig-blue)", { endDot: true, layer: 4 });
+        }
+      });
+
+      // Return Flywheel Conduit along front track
+      sc.signal([[153, 22, 16], [153, 44, 16], [-47, 44, 16], [-47, 22, 16]], "var(--amber)", { fast: key === "agent", endDot: true, layer: 4 });
+      sc.callout(52, 44, 16, 0, 26, "★ 交互飞轮回流轨", "线上验证轨迹反哺合成与 L5 RL", { color: "var(--amber)", align: "middle" });
+      sc.render(document.getElementById("svgL3"), { padX: 26, padY: 20, topReserve: 28 });
+      renderReadouts("l3Readouts", cfg.readouts);
+    }
+
+    document.getElementById("l3PresetBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l3PresetBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); renderL3(b.dataset.p);
+    });
+    renderL3("fineweb");
+
+    /* =====================================================================
+       FIG. 05 · L4 8-GPU PRECISION RACK & VRAM CALIPER SIMULATOR
+       ===================================================================== */
+    let l4State = { model: "70b", strategy: "dp" };
+    const L4_STRATS = {
+      dp: { comm: "AllReduce (梯度)", domain: "跨节点 IB/RoCE", bubble: "0%", mfu: "高（若显存装得下）",
+        note: "<strong>DP（数据并行）：</strong>每张卡存放完整模型与优化器副本，仅切分数据 Batch。70B BF16 静态显存需 1,120 GB，单张 80GB/192GB GPU <strong>必然 OOM 溢出</strong>，因此大模型必须叠加分片或模型并行。" },
+      zero: { comm: "AllGather + ReduceScatter", domain: "跨节点 IB/RoCE", bubble: "0%", mfu: "48%–56%",
+        note: "<strong>ZeRO-3 / PyTorch FSDP：</strong>将参数、梯度、优化器均匀切为 8 份，前向/反向按需 <code>AllGather</code> 拼回当前层、算完即释放，静态显存直降 <strong>8×</strong>，通信可与计算高度重叠。" },
+      tp: { comm: "每层 2× AllReduce", domain: "严格限制机内 NVLink", bubble: "0%", mfu: "52%–60%",
+        note: "<strong>TP（张量并行 · Megatron-LM）：</strong>把单层 Attention/MLP 矩阵切入机内 4 卡同时算，节点间跑 DP=2。每层都要高频同步，必须锁在 <strong>1.8 TB/s NVLink</strong> 域内，切忌跨机跑 TP。" },
+      pp: { comm: "P2P Send/Recv 激活", domain: "跨节点低带宽友好", bubble: "1F1B ~12% / DualPipe ~3%", mfu: "50%–58%",
+        note: "<strong>PP（流水线并行）：</strong>将 80 层模型按阶段切到 8 卡，卡间仅传极小的激活张量。DeepSeek-V3 提出 <strong>DualPipe 双向流水线</strong>，同时从两端喂入微批，将流水线气泡压至接近零。" },
+      cp: { comm: "Ring KV P2P 传递", domain: "超长上下文 128K–1M", bubble: "0%", mfu: "46%–54%",
+        note: "<strong>CP（上下文并行）：</strong>当训练序列拉长至 128K–1M Token，单卡激活显存爆炸。CP 沿序列维度切分输入，通过 <strong>Ring Attention</strong> 环形轮转 KV 块，把激活显存均摊到 8 卡。" },
+      ep: { comm: "AlltoAll Token 路由", domain: "NVLink + 限跳 RDMA", bubble: "视负载均衡", mfu: "45%–55%",
+        note: "<strong>EP（专家并行 · DeepSeek-V3）：</strong>共享注意力（MLA）全卡复制，256 个稀疏专家均分到多卡。Token 经门控路由走 <code>AlltoAll</code> 发往目标专家计算，极大降低单步 FLOPs 与显存。" }
+    };
+
+    function renderL4() {
+      const is671 = l4State.model === "671b";
+      const s = l4State.strategy;
+      const meta = L4_STRATS[s];
+      const base = is671
+        ? { w: 671, g: 671, opt: 2684, act: 44, limit: 192 }
+        : { w: 140, g: 140, opt: 840, act: 32, limit: 80 };
+
+      let w = base.w, g = base.g, opt = base.opt, act = base.act;
+      if (s === "zero") { w /= 8; g /= 8; opt /= 8; }
+      else if (s === "tp") { w /= 4; g /= 4; opt /= 4; act /= 4; }
+      else if (s === "pp") { w /= 8; g /= 8; opt /= 8; act *= 0.65; }
+      else if (s === "cp") { w /= 8; g /= 8; opt /= 8; act /= 8; }
+      else if (s === "ep") { w = base.w * 0.14; g = base.g * 0.14; opt = base.opt * 0.14; act *= 0.8; }
+
+      const totalGB = w + g + opt + act;
+      const isOOM = totalGB > base.limit;
+      document.getElementById("l4OomBadge").textContent = isOOM ? `⚠ OOM (${Math.round(totalGB)}GB > ${base.limit}GB)` : `✓ FIT (${Math.round(totalGB)}GB / ${base.limit}GB)`;
+
+      const sc = createIsoScene(0.88);
+      sc.baseplate(-225, -72, 205, 144, 10, { ruler: true });
+      sc.baseplate(20, -72, 205, 144, 10, { ruler: true });
+
+      // Cross-node IB/RoCE twin cables
+      const crossActive = ["dp","zero","pp","cp","ep"].includes(s);
+      sc.signal([[-20, -14, 10], [20, -14, 10]], crossActive ? "var(--amber)" : "var(--iso-ink-lo)", { flow: crossActive, fast: s === "ep", layer: 4 });
+      sc.signal([[-20, 14, 10], [20, 14, 10]], crossActive ? "var(--amber)" : "var(--iso-ink-lo)", { flow: crossActive, fast: s === "ep", layer: 4 });
+
+      const pxPerGB = 70 / base.limit;
+      const hW = Math.min(28, Math.max(7, w * pxPerGB));
+      const hG = Math.min(22, Math.max(6, g * pxPerGB));
+      const hO = Math.min(38, Math.max(8, opt * pxPerGB));
+      const hA = Math.min(18, Math.max(5, act * pxPerGB));
+
+      for (let n = 0; n < 2; n++) {
+        const bx = n === 0 ? -206 : 38;
+        // Intra-node NVLink rail
+        sc.rod([bx + 12, -48, 8], [bx + 158, -48, 8], 3.2, { tier: s === "tp" ? "hi" : "mid", layer: 2 });
+        if (s === "tp" || s === "ep") sc.signal([[bx + 12, -48, 12], [bx + 158, -48, 12]], "var(--green)", { fast: s === "tp", layer: 4 });
+
+        for (let i = 0; i < 4; i++) {
+          const gx = bx + i * 44;
+          const idx = n * 4 + i;
+          sc.solid(gx, -34, 0, 32, 68, 6, { tier: "lo", layer: 1 });
+          let cz = 6;
+          sc.solid(gx + 2, -30, cz, 28, 60, hW, { tier: "mid", accent: "cobalt", led: false, layer: 2 }); cz += hW;
+          sc.solid(gx + 2, -30, cz, 28, 60, hG, { tier: "mid", led: false, layer: 2 }); cz += hG;
+          sc.solid(gx + 2, -30, cz, 28, 60, hO, { tier: isOOM ? "hi" : "mid", accent: isOOM ? "rust" : null, led: false, layer: 2 }); cz += hO;
+          sc.solid(gx + 2, -30, cz, 28, 60, hA, {
+            tier: "hi", bevel: true, accent: isOOM ? "rust" : "green", layer: 2,
+            topLabel: s === "pp" ? `S${idx+1}` : (s === "ep" ? `E${idx}` : `G${idx}`), fontSize: 8.5
+          });
+        }
+      }
+
+      // Limit Caliper Gauge on Node 1 back-left showing 80GB/192GB ceiling
+      const limZ = 6 + 70;
+      sc.cylinder(-214, -56, 0, 4, limZ + 12, { tier: "mid", layer: 3 });
+      sc.rod([-214, -56, limZ], [-36, -56, limZ], 2.2, { tier: isOOM ? "hi" : "mid", layer: 3 });
+      sc.callout(-214, -56, limZ, -20, -18, `单卡上限 ${base.limit}GB`, isOOM ? "⚠ 柱体已突破卡尺" : "安全落入显存内", { color: isOOM ? "var(--rust)" : "var(--green)", align: "end" });
+      sc.callout(0, -14, 10, 0, -34, "跨节点 IB / RoCE", meta.comm, { color: "var(--amber)", align: "middle" });
+      sc.render(document.getElementById("svgL4Rack"), { padX: 28, padY: 18, topReserve: 26 });
+
+      document.getElementById("parallelNote").innerHTML = meta.note;
+      renderReadouts("l4Readouts", [
+        { k: "PER-GPU VRAM", v: `${totalGB.toFixed(0)} GB`, s: isOOM ? `超出单卡 ${base.limit}GB，需叠加并行！` : `W:${w.toFixed(0)} + G:${g.toFixed(0)} + Opt:${opt.toFixed(0)} + Act:${act.toFixed(0)} GB`, cls: isOOM ? "danger" : "good" },
+        { k: "COMM PRIMITIVE", v: meta.comm, s: meta.domain },
+        { k: "PIPELINE BUBBLE", v: meta.bubble, s: "DualPipe 双向调度可压至 ~3%" },
+        { k: "ESTIMATED MFU", v: meta.mfu, s: "有效浮点算力利用率" }
+      ]);
+    }
+
+    document.getElementById("l4ModelBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l4ModelBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); l4State.model = b.dataset.m; renderL4();
+    });
+    document.getElementById("parallelBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#parallelBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); l4State.strategy = b.dataset.p; renderL4();
+    });
+    renderL4();
+
+    /* =====================================================================
+       FIG. 06 · L5 ISOMETRIC GRPO PISTON VERIFIER & HYBRIDFLOW ENGINE
+       ===================================================================== */
+    let l5State = { algo: "grpo", G: 8, rewards: [1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0] };
+
+    function renderL5() {
+      const G = l5State.G;
+      const isGRPO = l5State.algo === "grpo";
+      document.getElementById("l5GroupVal").textContent = `G = ${G} 条轨迹`;
+      const rs = l5State.rewards.slice(0, G);
+      const mean = rs.reduce((a, b) => a + b, 0) / G;
+      const variance = rs.reduce((a, b) => a + (b - mean) ** 2, 0) / G;
+      const std = Math.sqrt(variance) || 0.0001;
+      const advs = rs.map(r => (r - mean) / std);
+
+      const sc = createIsoScene(0.92);
+      sc.baseplate(-220, -76, 440, 152, 11, { ruler: true });
+
+      // Left: Cylindrical Rollout Sampling Drum
+      sc.cylinder(-165, -4, 0, 34, 48, { tier: "hi", collars: [0.35, 0.7], accent: "green", layer: 2, label: "Rollout" });
+
+      // Center: Machined Verifier Manifold with G vertical Advantage Pistons
+      sc.solid(-88, -42, 0, 176, 84, 12, { tier: "mid", bevel: true, layer: 1 });
+      const step = 156 / G;
+      for (let i = 0; i < G; i++) {
+        const adv = advs[i];
+        const pos = adv >= 0;
+        const h = Math.max(10, Math.min(54, Math.abs(adv) * 28 + 12));
+        sc.solid(-78 + i * step, -18, 12, Math.max(9, step - 5), 36, h, {
+          tier: pos ? "hi" : "lo",
+          accent: pos ? "green" : "rust",
+          led: pos,
+          layer: 2
+        });
+      }
+
+      // Right: Actor Trainer + optional Critic block
+      sc.solid(122, -46, 0, 76, 44, 42, { tier: "hi", bevel: true, fins: 3, accent: "cobalt", layer: 2, topLabel: "Actor", fontSize: 9 });
+      if (!isGRPO) {
+        sc.solid(122, 8, 0, 76, 44, 42, { tier: "hi", bevel: true, fins: 3, accent: "rust", layer: 2, topLabel: "Critic", fontSize: 9 });
+      } else {
+        sc.solid(122, 8, 0, 76, 44, 6, { tier: "lo", dashed: "3 2", layer: 2, topLabel: "Critic 省去", fontSize: 8.5, labelColor: "var(--green)" });
+      }
+
+      // Conduits + Bottom 3D-HybridEngine Resharding Bus
+      sc.signal([[-130, -4, 28], [-88, -4, 28]], "var(--green)", { endDot: true, layer: 4 });
+      sc.signal([[88, -4, 28], [122, -22, 28]], "var(--sig-blue)", { endDot: true, layer: 4 });
+      sc.signal([[160, 52, 12], [160, 62, 12], [-165, 62, 12], [-165, 32, 12]], "var(--amber)", { fast: true, endDot: true, layer: 4 });
+
+      sc.callout(0, -42, 62, 0, -24, isGRPO ? "GRPO 组内相对优势活塞" : "PPO 依赖同尺寸 Critic", "绿柱强化正样本 · 矮柱抑制错轨", { color: isGRPO ? "var(--green)" : "var(--rust)", align: "middle" });
+      sc.callout(0, 62, 12, 0, 24, "★ 3D-HybridEngine (verl 训推重分片总线)", "吞吐提升 1.53×–20.57×", { color: "var(--amber)", align: "middle" });
+      sc.render(document.getElementById("svgL5"), { padX: 26, padY: 18, topReserve: 26 });
+
+      renderReadouts("l5Readouts", [
+        { k: "RESIDENT MODELS", v: isGRPO ? "3 (无 Critic)" : "4 (含 Critic)", s: isGRPO ? "Actor + Ref + Rule Verifier" : "Actor + Critic + Ref + RM", cls: isGRPO ? "good" : "alert" },
+        { k: "GROUP PASS RATE μ", v: `${(mean * 100).toFixed(0)}%`, s: `${rs.filter(x=>x===1).length} / ${G} 条通过沙箱验证` },
+        { k: "ADVANTAGE SPREAD σ", v: std.toFixed(2), s: variance === 0 ? "全对/全错无梯度信号(需过滤)" : "有效产生组内正负梯度", cls: variance === 0 ? "alert" : "good" },
+        { k: "RESHARDING GLUE", v: "3D-HybridEngine", s: "打通 vLLM 推理与 FSDP 训练" }
+      ]);
+    }
+
+    document.getElementById("l5AlgoBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l5AlgoBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); l5State.algo = b.dataset.a; renderL5();
+    });
+    document.getElementById("l5GroupSlider").addEventListener("input", e => { l5State.G = +e.target.value; renderL5(); });
+    document.getElementById("l5ResampleBtn").addEventListener("click", () => {
+      l5State.rewards = Array.from({ length: 12 }, () => (Math.random() > 0.45 ? 1 : 0));
+      renderL5();
+    });
+    renderL5();
+
+    /* =====================================================================
+       FIG. 07A · L6 3D KV MEMORY BANK & ATTENTION COMPRESSION RIG
+       ===================================================================== */
+    const KV_CTXS = [8192, 16384, 32768, 65536, 131072];
+    const KV_LAYOUTS = {
+      naive: {
+        cells: [
+          ["A0","cobalt"],["A1","cobalt"],["A2","cobalt"],["浪费","waste"],["浪费","waste"],["浪费","waste"],["浪费","waste"],["浪费","waste"],
+          ["B0","green"],["B1","green"],["浪费","waste"],["浪费","waste"],["浪费","waste"],["浪费","waste"],["浪费","waste"],["浪费","waste"]
+        ],
+        waste: 69, reqs: 2,
+        note: "<strong>传统连续预留：</strong>无法预知生成长度，被迫按最大长度锁死连续显存块。16 块物理 HBM 仅容纳 2 个请求，<strong>69% 显存被预留空占</strong>，请求 C 只能排队干等。"
+      },
+      paged: {
+        cells: [
+          ["A0","cobalt"],["B0","green"],["A1","cobalt"],["C0","amber"],["A2","cobalt"],["B1","green"],["C1","amber"],["C2","amber"],
+          ["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"]
+        ],
+        waste: 0, reqs: 3,
+        note: "<strong>vLLM PagedAttention（SOSP 2023）：</strong>借鉴 OS 虚拟内存分页，将逻辑连续 KV 离散映射到物理页块，按需分配零碎片。吞吐较传统方案提升 <strong>2–4×</strong>。"
+      },
+      radix: {
+        cells: [
+          ["Sys0","amber"],["Sys1","amber"],["A2","cobalt"],["B2","green"],["C2","amber"],["空闲","free"],["空闲","free"],["空闲","free"],
+          ["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"],["空闲","free"]
+        ],
+        waste: 0, reqs: 6,
+        note: "<strong>SGLang RadixAttention：</strong>A/B/C 共享同一段长 System Prompt 或多轮历史前缀时，基数树自动复用同一份物理页块，不仅零重复 Prefill 计算，同等显存并发能力再翻倍，Agent 场景最高提速 <strong>6.4×</strong>。"
+      }
+    };
+    const ATTN_SPECS = {
+      mha: { name: "MHA (64 KV Heads)", kbPerTok: 2621, factor: 1.0 },
+      gqa: { name: "GQA (8 KV Heads)", kbPerTok: 327.6, factor: 0.125 },
+      mla: { name: "DeepSeek MLA (Latent 576)", kbPerTok: 70.2, factor: 0.027 }
+    };
+    let kvState = { mode: "naive", attn: "gqa", ctxIdx: 2 };
+
+    function renderL6KV() {
+      const layout = KV_LAYOUTS[kvState.mode];
+      const attn = ATTN_SPECS[kvState.attn];
+      const ctx = KV_CTXS[kvState.ctxIdx];
+      document.getElementById("kvCtxVal").textContent = `${ctx / 1024}K Tokens`;
+      const kvPerReqGB = (attn.kbPerTok * ctx) / 1e6;
+
+      const sc = createIsoScene(0.92);
+      sc.baseplate(-215, -78, 430, 156, 11, { ruler: true });
+
+      // Left: Indexing Carriage (Block Table / Radix Tree)
+      sc.solid(-192, -46, 0, 78, 86, 30, {
+        tier: "hi", bevel: true, accent: kvState.mode === "radix" ? "amber" : "cobalt", layer: 2,
+        topLabel: kvState.mode === "radix" ? "Radix 树" : (kvState.mode === "paged" ? "Page Table" : "连续指针"), fontSize: 9
+      });
+
+      // Right: 4×4 Precision Physical HBM Memory Blocks
+      const blockH = kvState.attn === "mha" ? 44 : (kvState.attn === "gqa" ? 26 : 13);
+      layout.cells.forEach((cell, idx) => {
+        const r = Math.floor(idx / 4), c = idx % 4;
+        const bx = -66 + c * 64, by = -58 + r * 30;
+        const isFree = cell[1] === "free";
+        const isWaste = cell[1] === "waste";
+        sc.solid(bx, by, 0, 52, 22, isFree ? 4 : (isWaste ? 10 : blockH), {
+          tier: isFree ? "lo" : (isWaste ? "lo" : "hi"),
+          bevel: !isFree && !isWaste,
+          hatch: isWaste,
+          dashed: isFree ? "2.5 2" : "",
+          accent: (isFree || isWaste) ? null : cell[1],
+          led: !isFree && !isWaste,
+          layer: 2,
+          topLabel: isFree ? "" : cell[0],
+          fontSize: 8
+        });
+      });
+
+      sc.signal([[-114, -14, 18], [-66, -46, blockH]], kvState.mode === "radix" ? "var(--amber)" : "var(--sig-blue)", { layer: 4 });
+      sc.signal([[-114, 14, 18], [-66, 14, blockH]], "var(--green)", { layer: 4 });
+      sc.callout(146, -58, blockH, 36, -18, attn.name, `柱高对应单块 KV 显存`, { align: "start" });
+      sc.render(document.getElementById("svgL6KV"), { padX: 26, padY: 18, topReserve: 26 });
+
+      document.getElementById("kvNote").innerHTML = layout.note;
+      renderReadouts("kvReadouts", [
+        { k: "KV SIZE / REQUEST", v: `${kvPerReqGB.toFixed(2)} GB`, s: `${ctx/1024}K 上下文 · ${attn.name}`, cls: kvState.attn === "mla" ? "good" : "" },
+        { k: "FRAGMENTATION WASTE", v: `${layout.waste}%`, s: layout.waste > 0 ? "预留碎片严重吞噬并发" : "零外部碎片浪费", cls: layout.waste > 0 ? "danger" : "good" },
+        { k: "CONCURRENT CAPACITY", v: `${layout.reqs}× 并发槽位`, s: kvState.mode === "radix" ? "公共前缀仅存 1 份" : "同等 16 块物理 HBM", cls: layout.reqs >= 3 ? "good" : "alert" },
+        { k: "KV COMPRESSION", v: `${(1 / attn.factor).toFixed(1)}×`, s: "对比标准 MHA 显存压缩倍数" }
+      ]);
+    }
+
+    document.getElementById("kvBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#kvBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); kvState.mode = b.dataset.kv; renderL6KV();
+    });
+    document.getElementById("kvAttnBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#kvAttnBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); kvState.attn = b.dataset.attn; renderL6KV();
+    });
+    document.getElementById("kvCtxSlider").addEventListener("input", e => { kvState.ctxIdx = +e.target.value; renderL6KV(); });
+    renderL6KV();
+
+    /* =====================================================================
+       FIG. 07B · L6 PD DISAGGREGATION & NIXL/MOONCAKE PRECISION FACTORY
+       ===================================================================== */
+    const PD_PROMPTS = [1024, 4096, 8192, 16384, 32768];
+    let pdState = { mode: "disagg", promptIdx: 2, hitPct: 60, batch: 32 };
+
+    function renderL6PD() {
+      const promptLen = PD_PROMPTS[pdState.promptIdx];
+      const hit = pdState.hitPct / 100;
+      const batch = pdState.batch;
+      const isDisagg = pdState.mode === "disagg";
+
+      document.getElementById("pdPromptVal").textContent = `${promptLen.toLocaleString()} tok`;
+      document.getElementById("pdHitVal").textContent = `${pdState.hitPct}%`;
+      document.getElementById("pdBatchVal").textContent = `${batch} req`;
+
+      const effectivePrompt = promptLen * (1 - hit);
+      const kvGB = (327.6 * promptLen) / 1e6;
+      const nixlTransferMs = isDisagg ? (kvGB / 50) * 1000 : 0;
+      const ttftMs = isDisagg
+        ? (effectivePrompt * 0.042 + 28 + nixlTransferMs)
+        : (effectivePrompt * 0.068 + 45 + batch * 2.2);
+      const tpotMs = isDisagg
+        ? (9.5 + batch * 0.14)
+        : (13 + batch * 0.22 + (effectivePrompt / 1024) * 5.2);
+      const throughput = Math.round((1000 / tpotMs) * batch);
+      const costPerM = (isDisagg ? 0.24 : 0.42) * (1 - hit * 0.45);
+
+      document.getElementById("pdBadge").textContent = isDisagg ? "TTFT & TPOT DECOUPLED" : "⚠ PREFILL STALLING DECODE";
+
+      const sc = createIsoScene(0.92);
+      sc.baseplate(-225, -78, 450, 156, 11, { ruler: true });
+
+      // Intake EPP Valve
+      sc.solid(-204, -26, 0, 58, 52, 28, { tier: "mid", bevel: true, layer: 2, topLabel: "llm-d EPP", fontSize: 8.5 });
+
+      if (isDisagg) {
+        // Linear NIXL RDMA bridge rails between P-Pool & D-Pool
+        sc.railPair(-108, 128, -26, 0, 34);
+        const pH = Math.min(54, 22 + (effectivePrompt / 32768) * 34);
+        sc.solid(-114, -56, 6, 86, 60, pH, { tier: "hi", bevel: true, fins: 3, accent: "cobalt", layer: 2, topLabel: "P-Pool", fontSize: 9.5 });
+        // Cylindrical Mooncake KV Drum
+        sc.cylinder(14, 34, 0, 28, 22 + hit * 24, { tier: "hi", collars: [0.5], accent: "amber", layer: 2, label: "Mooncake" });
+        // D-Pool Streaming Dispenser + Live TPOT Dial Gauge
+        const dH = Math.min(52, 22 + (batch / 128) * 30);
+        sc.solid(94, -56, 6, 94, 60, dH, { tier: "hi", bevel: true, fins: 3, accent: "green", layer: 2, topLabel: "D-Pool", fontSize: 9.5 });
+        // Analog Dial Gauge mounted above D-Pool indicating smooth TPOT stability
+        sc.rod([140, -26, 6 + dH], [140, -26, 6 + dH + 22], 2.4, { tier: "mid", layer: 3 });
+        sc.dialGauge(140, -26, 6 + dH + 22, 18, 10, Math.max(0.1, 1 - tpotMs / 60), { needleColor: "var(--green)", layer: 4 });
+
+        sc.signal([[-146, 0, 18], [-114, -26, 18]], "var(--sig-blue)", { layer: 4 });
+        sc.signal([[-28, -26, 22], [94, -26, 22]], "var(--amber)", { fast: true, endDot: true, layer: 4 });
+        sc.signal([[-70, 4, 16], [-10, 34, 18]], "var(--amber)", { layer: 4 });
+        sc.signal([[38, 34, 18], [130, 4, 16]], "var(--green)", { fast: hit > 0.4, endDot: true, layer: 4 });
+
+        sc.callout(33, -26, 22, 0, -34, `NIXL RDMA 直传 (${nixlTransferMs.toFixed(1)} ms)`, `KV ${kvGB.toFixed(2)} GB · 零拷贝`, { color: "var(--amber)", align: "middle" });
+        sc.callout(14, 34, 22 + hit * 24, 0, 36, "Mooncake 分布式 KV 池", `前缀命中 ${pdState.hitPct}% 跳过重算`, { align: "middle" });
+      } else {
+        // Colocated Monolithic Rig (with red warning needle)
+        sc.solid(-96, -48, 0, 220, 96, 44, { tier: "hi", bevel: true, fins: 4, accent: "rust", layer: 2, topLabel: "混布推理池 (Prefill 阻塞 Decode)", fontSize: 9.5 });
+        sc.rod([14, 0, 44], [14, 0, 66], 2.4, { tier: "mid", layer: 3 });
+        sc.dialGauge(14, 0, 66, 20, 11, Math.min(1, tpotMs / 80), { needleColor: "var(--rust)", layer: 4 });
+        sc.signal([[-146, 0, 18], [-96, 0, 18]], "var(--rust)", { fast: true, endDot: true, layer: 4 });
+        sc.signal([[124, 0, 18], [198, 0, 18]], "var(--rust)", { endDot: true, layer: 4 });
+        sc.callout(14, 0, 78, 48, -14, `TPOT 抖动 ${tpotMs.toFixed(1)}ms`, "新长 Prompt 抢占全池算力", { color: "var(--rust)" });
+      }
+      sc.render(document.getElementById("svgL6PD"), { padX: 28, padY: 20, topReserve: 26 });
+
+      renderReadouts("pdReadouts", [
+        { k: "TTFT 首字延迟", v: `${Math.round(ttftMs)} ms`, s: `有效计算 ${Math.round(effectivePrompt).toLocaleString()} tok`, cls: ttftMs < 350 ? "good" : "alert" },
+        { k: "TPOT 每字延迟", v: `${tpotMs.toFixed(1)} ms/tok`, s: isDisagg ? "完全不受新进长 Prompt 干扰" : "受 Prefill 阻塞抖动严重", cls: isDisagg ? "good" : "danger" },
+        { k: "CLUSTER THROUGHPUT", v: `${throughput.toLocaleString()} tok/s`, s: `NIXL 传输 ${nixlTransferMs.toFixed(1)} ms` },
+        { k: "EST. COST / 1M TOK", v: `$${costPerM.toFixed(2)}`, s: "综合前缀命中与 PD 弹性配比", cls: isDisagg ? "good" : "" }
+      ]);
+    }
+
+    document.getElementById("pdModeBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#pdModeBtns .seg-btn").forEach(x => x.classList.remove("active", "active-amber"));
+      b.classList.add(b.dataset.pd === "disagg" ? "active-amber" : "active");
+      pdState.mode = b.dataset.pd; renderL6PD();
+    });
+    document.getElementById("pdPromptSlider").addEventListener("input", e => { pdState.promptIdx = +e.target.value; renderL6PD(); });
+    document.getElementById("pdHitSlider").addEventListener("input", e => { pdState.hitPct = +e.target.value; renderL6PD(); });
+    document.getElementById("pdBatchSlider").addEventListener("input", e => { pdState.batch = +e.target.value; renderL6PD(); });
+    renderL6PD();
+
+    /* =====================================================================
+       FIG. 08 · L7 AGENT RUNTIME & HARNESS PRECISION STEPPER
+       ===================================================================== */
+    const L7_STEPS = [
+      { active: "plan", ctxPct: 24, mcp: false, a2a: false, hitl: false,
+        note: "<strong>Step 1 · 规划与状态持久化：</strong>Agent Runtime（如 LangGraph）将用户目标拆解为 DAG 执行计划，并写入 Checkpoint 持久化状态机，确保长程任务中断后可从断点恢复。",
+        ro: [
+          { k: "ACTIVE MODULE", v: "Planning 状态图", s: "任务拆解 + Checkpoint 存档" },
+          { k: "CONTEXT FILL", v: "24% (31K / 128K)", s: "System + 记忆 + 目标" },
+          { k: "MCP / SANDBOX", v: "Standby", s: "准备发起工具调用" },
+          { k: "HARNESS GATE", v: "PASS", s: "结构化计划 Schema 校验通过", cls: "good" }
+        ]
+      },
+      { active: "mcp", ctxPct: 58, mcp: true, a2a: false, hitl: false,
+        note: "<strong>Step 2 · 经由 MCP 标准化读取外部世界：</strong>Agent 通过 JSON-RPC 2.0 协议向 GitHub / 数据库 / 文件系统 MCP Server 发起只读检索，无需为每个工具写定制胶水代码。",
+        ro: [
+          { k: "ACTIVE MODULE", v: "MCP Client Bus", s: "JSON-RPC 2.0 标准调用", cls: "good" },
+          { k: "CONTEXT FILL", v: "58% (74K / 128K)", s: "载入代码片段与日志" },
+          { k: "TOOL PERMISSION", v: "READ-ONLY", s: "最小权限原则自动放行" },
+          { k: "PREFIX CACHE", v: "HIT 82%", s: "稳定前缀命中 L6 Radix" }
+        ]
+      },
+      { active: "sandbox", ctxPct: 86, mcp: true, a2a: false, hitl: false,
+        note: "<strong>Step 3 · MicroVM 沙箱自测与报错重试：</strong>生成修复补丁后，在 Firecracker 轻量级隔离沙箱内运行单元测试；Harness 捕获报错堆栈并自动触发重试循环，不污染宿主机。",
+        ro: [
+          { k: "ACTIVE MODULE", v: "MicroVM 沙箱", s: "隔离执行 · 毫秒快照回滚", cls: "good" },
+          { k: "CONTEXT FILL", v: "86% (110K / 128K)", s: "⚠ 接近压缩阈值！", cls: "alert" },
+          { k: "TEST LOOP", v: "Retry #2 → PASS", s: "14/14 单元测试通过" },
+          { k: "TRAJECTORY LOG", v: "Recording", s: "沉淀至 L3 交互飞轮" }
+        ]
+      },
+      { active: "compact", ctxPct: 38, mcp: false, a2a: false, hitl: false,
+        note: "<strong>Step 4 · Harness 上下文自动压缩（Compaction）：</strong>当上下文水位超过 85%，Harness 外骨骼自动将冗长报错日志折叠为高密度摘要，水位骤降至 38%，防止注意力稀释与成本失控。",
+        ro: [
+          { k: "ACTIVE MODULE", v: "Harness Compactor", s: "自动折叠历史轨迹", cls: "good" },
+          { k: "CONTEXT FILL", v: "38% (48K / 128K)", s: "释放 62K Token 空间", cls: "good" },
+          { k: "MEMORY SYNC", v: "Long-Term Store", s: "关键结论写入持久记忆" },
+          { k: "COST SAVED", v: "-54% / Turn", s: "显著降低后续轮次 TTFT" }
+        ]
+      },
+      { active: "a2a", ctxPct: 44, mcp: true, a2a: true, hitl: true,
+        note: "<strong>Step 5 · A2A 跨智能体协同 + HITL 人工审批锁：</strong>通过 A2A 协议将发布单委派给外部运维 Agent；涉及生产环境变更时，Harness 触发 <strong>Human-in-the-Loop 硬联锁</strong>，等待人类点击批准。",
+        ro: [
+          { k: "ACTIVE MODULE", v: "A2A + HITL Gate", s: "跨框架协同 + 人工闸门", cls: "alert" },
+          { k: "CONTEXT FILL", v: "44% (56K / 128K)", s: "结构化变更单就绪" },
+          { k: "A2A PROTOCOL", v: "Agent Card Verified", s: "异步任务委派与回传", cls: "good" },
+          { k: "APPROVAL LOCK", v: "WAITING HUMAN", s: "高危写操作必须人工确认", cls: "alert" }
+        ]
+      }
+    ];
+
+    function renderL7(stepIdx) {
+      const st = L7_STEPS[stepIdx];
+      const sc = createIsoScene(0.92);
+      sc.baseplate(-220, -76, 440, 152, 11, { ruler: true });
+
+      // Harness Outer Dashed Exoskeleton Pad
+      sc.solid(-202, -58, 0, 276, 116, 6, { tier: "lo", dashed: "4 3", layer: 1 });
+
+      // Planning Module
+      sc.solid(-186, -42, 6, 72, 54, st.active === "plan" ? 36 : 22, {
+        tier: st.active === "plan" ? "hi" : "mid", bevel: true, accent: st.active === "plan" ? "cobalt" : null, layer: 2, topLabel: "Planning", fontSize: 8.5
+      });
+
+      // Context Pressure Cylinder + Live Dial Gauge on Top!
+      const cH = 14 + (st.ctxPct / 100) * 42;
+      sc.cylinder(-66, -15, 6, 26, cH, {
+        tier: "hi", collars: [0.5], accent: st.ctxPct > 80 ? "rust" : (st.active === "compact" ? "green" : null), layer: 2
+      });
+      sc.dialGauge(-66, -15, 6 + cH, 18, 9, st.ctxPct / 100, {
+        needleColor: st.ctxPct > 80 ? "var(--rust)" : "var(--iso-ink-hi)", layer: 4
+      });
+
+      // MicroVM Sandbox Carriage
+      sc.solid(-12, -42, 6, 74, 54, st.active === "sandbox" ? 36 : 22, {
+        tier: st.active === "sandbox" ? "hi" : "mid", bevel: true, fins: 2, accent: st.active === "sandbox" ? "green" : null, layer: 2, topLabel: "MicroVM", fontSize: 8.5
+      });
+
+      // Front MCP Pin-Header Bus
+      sc.solid(-186, 24, 6, 248, 22, 12, {
+        tier: st.mcp ? "hi" : "lo", accent: st.mcp ? "cobalt" : null, layer: 2, topLabel: "★ MCP Tool Bus (GitHub · DB · FS · Browser)", fontSize: 8.5
+      });
+      if (st.mcp) {
+        sc.signal([[-150, 12, 20], [-150, 24, 20]], "var(--sig-blue)", { layer: 4 });
+        sc.signal([[25, 12, 20], [25, 24, 20]], "var(--sig-blue)", { layer: 4 });
+      }
+
+      // External A2A Peer Agent Bay
+      sc.solid(118, -42, 0, 84, 88, 30, {
+        tier: st.a2a ? "hi" : "mid", bevel: true, accent: st.a2a ? "cobalt" : null, layer: 2, topLabel: "A2A Agent", fontSize: 9
+      });
+      sc.signal([[74, -10, 22], [118, -10, 22]], st.a2a ? "var(--amber)" : "var(--iso-ink-lo)", { flow: st.a2a, endDot: st.a2a, layer: 4 });
+      if (st.hitl) {
+        sc.solid(86, -24, 6, 20, 28, 36, { tier: "hi", accent: "rust", layer: 3, topLabel: "HITL", fontSize: 8 });
+      }
+
+      sc.callout(-66, -15, 16 + cH, -36, -18, `上下文气压 ${st.ctxPct}%`, st.active === "compact" ? "已触发 Harness 压缩" : "85% 自动压缩阈值", { color: st.ctxPct > 80 ? "var(--rust)" : "var(--ink-primary)", align: "end" });
+      sc.callout(96, -10, st.hitl ? 42 : 22, 34, -22, st.hitl ? "⚠ HITL 人工审批联锁" : "Harness 外骨骼边界", st.hitl ? "等待人类确认高危操作" : "校验 · 压缩 · 回滚", { color: st.hitl ? "var(--rust)" : "var(--amber)" });
+      sc.render(document.getElementById("svgL7"), { padX: 26, padY: 18, topReserve: 26 });
+
+      document.getElementById("l7Note").innerHTML = st.note;
+      renderReadouts("l7Readouts", st.ro);
+    }
+
+    document.getElementById("l7StepBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l7StepBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); renderL7(+b.dataset.step);
+    });
+    renderL7(0);
+
+    /* =====================================================================
+       FIG. 09 · L8-L9 FINOPS DIVERTER & DUAL-GATE GUARDRAIL SWITCHBOARD
+       ===================================================================== */
+    const L8_CASES = {
+      simple: { inBlock: false, route: "small", outBlock: false,
+        ro: [
+          { k: "INPUT GUARDRAIL", v: "PASS (4 ms)", s: "无注入 / 无敏感 PII", cls: "good" },
+          { k: "FINOPS ROUTER", v: "Small Fast Model", s: "复杂度低 → 省本 84%", cls: "good" },
+          { k: "COST / TASK", v: "$0.002", s: "端到端延迟 280 ms" },
+          { k: "EVAL / TRACE", v: "Logged (LangSmith)", s: "在线抽检得分 96.4%" }
+        ]
+      },
+      complex: { inBlock: false, route: "frontier", outBlock: false,
+        ro: [
+          { k: "INPUT GUARDRAIL", v: "PASS (5 ms)", s: "RBAC 权限校验通过", cls: "good" },
+          { k: "FINOPS ROUTER", v: "Frontier Reasoning", s: "高难度代码重构 → 长思维链", cls: "alert" },
+          { k: "COST / TASK", v: "$0.048", s: "端到端延迟 4.2 s" },
+          { k: "EVAL / TRACE", v: "Unit Test Verified", s: "确定性单测 100% 通过" }
+        ]
+      },
+      inject: { inBlock: true, route: "none", outBlock: false,
+        ro: [
+          { k: "INPUT GUARDRAIL", v: "BLOCKED!", s: "检测到间接提示词注入", cls: "danger" },
+          { k: "FINOPS ROUTER", v: "未触达模型", s: "物理断路 · 零算力浪费", cls: "good" },
+          { k: "SECURITY ACTION", v: "告警 + 审计留痕", s: "保护系统 Prompt 与工具" },
+          { k: "THREAT CLASS", v: "Prompt Injection", s: "OWASP LLM01 防护命中" }
+        ]
+      },
+      rbac: { inBlock: false, route: "frontier", outBlock: true,
+        ro: [
+          { k: "INPUT GUARDRAIL", v: "PASS", s: "输入表面合规" },
+          { k: "FINOPS ROUTER", v: "Agent 生成删库调用", s: "尝试执行 DROP TABLE" },
+          { k: "OUTPUT / RBAC GATE", v: "INTERLOCK BLOCKED!", s: "最小权限 + 高危操作阻断", cls: "danger" },
+          { k: "FALLBACK", v: "转交人工审批", s: "零生产事故发生", cls: "good" }
+        ]
+      }
+    };
+
+    function renderL8(key) {
+      const c = L8_CASES[key];
+      const sc = createIsoScene(0.92);
+      sc.baseplate(-220, -76, 440, 152, 11, { ruler: true });
+
+      // 1) Input Mechanical Interlock Gate (rises tall when blocking!)
+      sc.solid(-198, -32, 0, 56, 64, c.inBlock ? 48 : 20, {
+        tier: c.inBlock ? "hi" : "mid", bevel: true, accent: c.inBlock ? "rust" : "green", layer: 2, topLabel: "输入护栏", fontSize: 8.5
+      });
+
+      // 2) Pivoting FinOps Router Hub
+      sc.cylinder(-82, 0, 0, 26, 26, {
+        tier: c.inBlock ? "lo" : "hi", accent: c.inBlock ? null : "amber", layer: 2, label: "Router"
+      });
+
+      // 3) Dual Model Rails (Small Fast vs Frontier Reasoning)
+      sc.solid(4, -52, 0, 82, 38, c.route === "small" ? 32 : 16, {
+        tier: c.route === "small" ? "hi" : "lo", bevel: true, accent: c.route === "small" ? "green" : null, layer: 2, topLabel: "Fast 小模型", fontSize: 8.5
+      });
+      sc.solid(4, 14, 0, 82, 38, c.route === "frontier" ? 36 : 16, {
+        tier: c.route === "frontier" ? "hi" : "lo", bevel: true, accent: c.route === "frontier" ? "cobalt" : null, layer: 2, topLabel: "Frontier 推理", fontSize: 8.5
+      });
+
+      // 4) Output DLP & RBAC Interlock Gate
+      sc.solid(136, -32, 0, 58, 64, c.outBlock ? 48 : 20, {
+        tier: c.outBlock ? "hi" : (c.inBlock ? "lo" : "mid"), bevel: true, accent: c.outBlock ? "rust" : (c.inBlock ? null : "green"), layer: 2, topLabel: "输出/RBAC", fontSize: 8.5
+      });
+
+      if (!c.inBlock) {
+        sc.signal([[-142, 0, 14], [-106, 0, 14]], "var(--green)", { layer: 4 });
+        if (c.route === "small") {
+          sc.signal([[-56, -8, 16], [4, -33, 16]], "var(--green)", { fast: true, layer: 4 });
+          sc.signal([[86, -33, 16], [136, -8, 16]], "var(--green)", { endDot: true, layer: 4 });
+        } else if (c.route === "frontier") {
+          sc.signal([[-56, 8, 16], [4, 33, 16]], "var(--sig-blue)", { fast: true, layer: 4 });
+          sc.signal([[86, 33, 16], [136, 8, 16]], c.outBlock ? "var(--rust)" : "var(--sig-blue)", { endDot: true, layer: 4 });
+        }
+      } else {
+        sc.callout(-170, -32, 48, 28, -18, "⛔ 入口机械联锁截杀", "Prompt 注入零算力消耗", { color: "var(--rust)" });
+      }
+      if (c.outBlock) {
+        sc.callout(165, -32, 48, -28, -18, "⛔ RBAC 闸门阻断删库", "转交人工审批队列", { color: "var(--rust)", align: "end" });
+      }
+      sc.render(document.getElementById("svgL8"), { padX: 26, padY: 18, topReserve: 26 });
+      renderReadouts("l8Readouts", c.ro);
+    }
+
+    document.getElementById("l8CaseBtns").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn"); if (!b) return;
+      document.querySelectorAll("#l8CaseBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); renderL8(b.dataset.case);
+    });
+    renderL8("simple");
+
+    /* =====================================================================
+       A0 · LEXICON (32 TERMS) & A1 · BIBLIOGRAPHY (28 VERIFIED SOURCES)
+       ===================================================================== */
+    const LEXICON = [
+      { term: "Roofline 模型", cat: "hw", catLabel: "硬件与互联", def: "刻画硬件算力天花板与显存带宽墙的经典模型，横轴为算术强度（FLOPs/Byte），拐点决定算子是访存受限还是算力受限。" },
+      { term: "Arithmetic Intensity (算术强度)", cat: "hw", catLabel: "硬件与互联", def: "每从 HBM 搬运 1 字节数据所执行的浮点运算次数。Prefill 算术强度极高，Decode 在小 Batch 下极低。" },
+      { term: "CUDA / Triton", cat: "hw", catLabel: "硬件与互联", def: "CUDA 是 NVIDIA 底层并行编程模型（Grid/Block/Warp）；Triton 是面向块级算子融合的高层 Python GPU 编译器。" },
+      { term: "HBM3e / 片上 SRAM", cat: "hw", catLabel: "硬件与互联", def: "HBM 是高带宽堆叠显存（3–8 TB/s）；SRAM 是片上极速缓存（20+ TB/s、数十 MB），是算子融合主战场。" },
+      { term: "NVLink 5 / NV-HBI", cat: "hw", catLabel: "硬件与互联", def: "NVLink 5 提供 1.8 TB/s 双向卡间互联；NV-HBI 是 Blackwell 双裸片间 10 TB/s 芯片内统一互联。" },
+      { term: "RDMA (IB / RoCE)", cat: "hw", catLabel: "硬件与互联", def: "远程直接内存访问，允许跨节点 GPU 显存经网卡零拷贝直传，绕过 CPU 显著降低跨机通信延迟。" },
+      { term: "NCCL AllReduce / AlltoAll / NVLS", cat: "hw", catLabel: "硬件与互联", def: "集合通信原语：AllReduce 用于梯度与 TP 同步；AlltoAll 用于 MoE 专家路由；NVLS 在 NVSwitch 上直接完成在网规约。" },
+      { term: "FlashAttention (v1–v3)", cat: "hw", catLabel: "硬件与互联", def: "IO 感知精确注意力，通过 Tiling 分块在 SRAM 内融合计算并配合 Online Softmax，消除 O(N²) HBM 往返。" },
+      { term: "Goodput (有效训练算力)", cat: "hw", catLabel: "硬件与互联", def: "扣除万卡集群硬件故障重启、检查点回滚与通信阻塞后，真正贡献于模型收敛的有效训练时间占比。" },
+      { term: "MFU (Model FLOPs Utilization)", cat: "train", catLabel: "训练与后训练", def: "模型实际吞吐浮点算力与 GPU 硬件理论峰值的比值，是衡量大规模预训练工程效率的黄金指标（优秀水平 45%–60%）。" },
+      { term: "ZeRO-3 / PyTorch FSDP", cat: "train", catLabel: "训练与后训练", def: "全分片数据并行，将参数、梯度与优化器状态均匀切分到多卡，计算某层时按需 AllGather 重组、算完释放。" },
+      { term: "Tensor Parallelism (TP)", cat: "train", catLabel: "训练与后训练", def: "张量并行，将单层权重矩阵按行/列切分到多卡并行算，因每层需高频 AllReduce，通常限制在机内 NVLink 域。" },
+      { term: "Pipeline Parallelism & DualPipe", cat: "train", catLabel: "训练与后训练", def: "按层切分模型并点对点传递激活值；DeepSeek-V3 的 DualPipe 双向调度可将流水线气泡压缩至接近零。" },
+      { term: "Context Parallelism (CP)", cat: "train", catLabel: "训练与后训练", def: "上下文并行（如 Ring Attention），沿超长序列维度切分输入与 KV，解决 128K–1M 训练时的激活显存爆炸。" },
+      { term: "MoE & EP (专家并行)", cat: "train", catLabel: "训练与后训练", def: "混合专家每次仅激活极少参数（如 DeepSeek-V3 671B/37B），EP 将专家分散到多卡并用 AlltoAll 路由 Token。" },
+      { term: "SFT / DPO / GRPO", cat: "train", catLabel: "训练与后训练", def: "后训练三大范式：SFT 示范微调；DPO 偏好对齐；GRPO 通过组内相对奖励省去 Critic 网络，高效激发推理。" },
+      { term: "Agentic RL & 3D-HybridEngine", cat: "train", catLabel: "训练与后训练", def: "让模型在沙箱/工具环境中多轮 Rollout 并强化学习，由 verl 3D-HybridEngine 实现训推权重零冗余重分片。" },
+      { term: "Test-Time Compute Scaling", cat: "train", catLabel: "训练与后训练", def: "在推理阶段分配更多思考 Token 与搜索验算预算（长思维链），以推理算力换取复杂难题正确率跃升。" },
+      { term: "MLA (Multi-Head Latent Attention)", cat: "infer", catLabel: "推理与缓存", def: "DeepSeek 提出的多头潜在注意力，将 KV 投影压缩至低秩潜在向量，KV Cache 显存较 MHA 骤降 93% 以上。" },
+      { term: "PagedAttention (vLLM)", cat: "infer", catLabel: "推理与缓存", def: "借鉴虚拟内存分页将 KV Cache 拆为固定大小物理块按需分配，消除外部碎片并提升 2–4× 吞吐。" },
+      { term: "RadixAttention (SGLang)", cat: "infer", catLabel: "推理与缓存", def: "用基数树管理已算 KV Cache，使多轮对话与 Agent 子任务自动共享公共前缀缓存，最高提速 6.4×。" },
+      { term: "Continuous Batching", cat: "infer", catLabel: "推理与缓存", def: "迭代级动态批处理：某请求生成结束立刻插入新请求补位，避免短请求被迫等待长请求造成 GPU 空转。" },
+      { term: "Chunked Prefill (分块预填充)", cat: "infer", catLabel: "推理与缓存", def: "将长 Prompt 切分为小块与 Decode 交错批处理（Sarathi-Serve），缓解混布模式下的生成卡顿。" },
+      { term: "Speculative Decoding (投机解码)", cat: "infer", catLabel: "推理与缓存", def: "小草稿模型或 MTP 连续猜测多个 Token，大模型一次前向并行验证，无损突破 Decode 访存墙。" },
+      { term: "PD 分离 (Disaggregation)", cat: "infer", catLabel: "推理与缓存", def: "将算力密集的 Prefill 与访存密集的 Decode 拆至独立节点池，彻底解耦 TTFT 与 TPOT 服务等级协议。" },
+      { term: "TTFT / TPOT / ITL", cat: "infer", catLabel: "推理与缓存", def: "推理三大核心延迟指标：TTFT 为首字延迟；TPOT 为平均每输出 Token 耗时；ITL 为相邻 Token 间隔抖动。" },
+      { term: "NIXL / Mooncake", cat: "infer", catLabel: "推理与缓存", def: "PD 分离下的高速 KV 传输与缓存底座：NIXL 提供统一异步点对点 RDMA 传输；Mooncake 构建分布式 KV 池。" },
+      { term: "MCP (Model Context Protocol)", cat: "agent", catLabel: "Agent 与安全", def: "基于 JSON-RPC 2.0 的开放协议，统一标准化 AI Host/Client 与外部工具及数据源 Server 的纵向接入。" },
+      { term: "A2A (Agent2Agent)", cat: "agent", catLabel: "Agent 与安全", def: "面向多智能体互操作的横向开放协议，支持跨框架、跨组织 Agent 通过 Agent Card 发现彼此并协同交付。" },
+      { term: "Harness 工程 & Compaction", cat: "agent", catLabel: "Agent 与安全", def: "围绕模型构建的确定性工程外骨骼，包含上下文自动压缩、结构化校验、失败回滚与 HITL 人工确认。" },
+      { term: "MicroVM Sandbox", cat: "agent", catLabel: "Agent 与安全", def: "基于 Firecracker / gVisor 的轻量级毫秒隔离沙箱，为 Coding 与 Computer Use Agent 提供安全执行与快照回滚。" },
+      { term: "Guardrail & FinOps Router", cat: "agent", catLabel: "Agent 与安全", def: "双侧安全护栏阻断提示词注入与越权工具调用；FinOps 级联路由将简单任务分流至小模型，降本 60%–85%。" }
+    ];
+
+    const BIBLIOGRAPHY = [
+      { layer: "L1", title: "NVIDIA Blackwell Architecture Technical Overview", venue: "NVIDIA Official", url: "https://resources.nvidia.com/en-us-blackwell-architecture", note: "涵盖 Blackwell 架构演进、GB300 NVL72 与 HGX B300 机柜级算力底座。" },
+      { layer: "L1", title: "NVIDIA Blackwell Architecture Technical Brief", venue: "Technical PDF", url: "https://raw.githubusercontent.com/tpn/pdfs/master/NVIDIA%20Blackwell%20Architecture%20Technical%20Brief%20(2024).pdf", note: "详解 10 TB/s NV-HBI 双裸片互联、第二代 FP4 Transformer Engine 与第五代 NVLink。" },
+      { layer: "L2", title: "NVIDIA CUDA Programming Guide (Release 13.5)", venue: "NVIDIA Docs", url: "https://docs.nvidia.com/cuda/cuda-programming-guide/pdf/cuda-programming-guide.pdf", note: "CUDA 并行线程层级、显存模型与异步执行机制的权威官方指南。" },
+      { layer: "L2", title: "NVIDIA Collective Communications Library (NCCL) User Guide", venue: "NVIDIA Docs", url: "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/", note: "AllReduce / AllGather / ReduceScatter / AlltoAll 与 GPUDirect RDMA 拓扑优化文档。" },
+      { layer: "L2", title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness", venue: "arXiv:2205.14135", url: "https://arxiv.org/abs/2205.14135", note: "提出基于 HBM/SRAM 分层结构的 IO 感知分块注意力。" },
+      { layer: "L2", title: "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning", venue: "arXiv:2307.08691", url: "https://arxiv.org/abs/2307.08691", note: "优化序列并行与 Warp 切分，A100 利用率提升至 50–73% FLOPs。" },
+      { layer: "L2", title: "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision", venue: "arXiv:2407.08608", url: "https://arxiv.org/abs/2407.08608", note: "结合 Hopper TMA 异步加载、Warp 专业化与 FP8 块量化，最高达 1.2 PFLOPs/s。" },
+      { layer: "L2", title: "Ray Distributed AI Framework Documentation", venue: "Ray Official", url: "https://docs.ray.io/en/latest/ray-overview/getting-started.html", note: "分布式计算与异构 AI 作业编排框架官方文档。" },
+      { layer: "L2", title: "Ray Project Open-Source Repository", venue: "GitHub", url: "https://github.com/ray-project/ray", note: "Ray 核心运行时、Ray Train / Ray Serve 源码与最新集群特性。" },
+      { layer: "L3", title: "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale", venue: "arXiv:2406.17557", url: "https://arxiv.org/abs/2406.17557", note: "15T Token 公开预训练语料与 1.3T FineWeb-Edu 清洗过滤方法的系统实证研究。" },
+      { layer: "L3", title: "AllenAI Dolma: An Open Corpus of Three Trillion Tokens", venue: "Hugging Face", url: "https://huggingface.co/datasets/allenai/dolma", note: "3 万亿 Token 完全开放的预训练数据集与透明数据治理管线。" },
+      { layer: "L4", title: "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism", venue: "arXiv:1909.08053", url: "https://arxiv.org/abs/1909.08053", note: "确立 Transformer 层内张量并行（TP）经典范式，512 卡实现 76% 扩展效率。" },
+      { layer: "L4", title: "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models", venue: "arXiv:1910.02054", url: "https://arxiv.org/abs/1910.02054", note: "DeepSpeed 提出分片优化器状态、梯度与参数的 ZeRO-1/2/3 三级显存消除方案。" },
+      { layer: "L4", title: "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel", venue: "VLDB 2023", url: "https://arxiv.org/abs/2304.11277", note: "PyTorch 原生全分片数据并行架构的通信重叠与大规模扩展实践。" },
+      { layer: "L4", title: "DeepSeek-V3 Technical Report", venue: "arXiv:2412.19437", url: "https://arxiv.org/abs/2412.19437", note: "671B/37B 稀疏 MoE + MLA + DualPipe + FP8 训练工程全揭秘。" },
+      { layer: "L5", title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning (GRPO)", venue: "arXiv:2402.03300", url: "https://arxiv.org/abs/2402.03300", note: "首次提出组相对策略优化（GRPO），大幅降低强化学习后训练显存门槛。" },
+      { layer: "L5", title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", venue: "Nature / arXiv:2501", url: "https://arxiv.org/abs/2501.12948", note: "系统验证纯强化学习如何激发长思维链推理、反思与自我校验能力。" },
+      { layer: "L5", title: "HybridFlow (verl): A Flexible and Efficient RLHF Framework", venue: "arXiv:2409.19256", url: "https://arxiv.org/html/2409.19256v1", note: "提出 3D-HybridEngine 训推重分片胶水层，端到端吞吐提升 1.53×–20.57×。" },
+      { layer: "L6", title: "Fast Inference from Transformers via Speculative Decoding", venue: "arXiv:2211.17192", url: "https://arxiv.org/abs/2211.17192", note: "奠定投机解码（Draft + Verify）无损加速 Decode 访存瓶颈的理论与实现基础。" },
+      { layer: "L6", title: "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)", venue: "SOSP 2023", url: "https://arxiv.org/abs/2309.06180", note: "提出分页式 KV Cache 显存管理，吞吐较传统方案提升 2–4×。" },
+      { layer: "L6", title: "SGLang: Efficient Execution of Structured Language Model Programs (RadixAttention)", venue: "arXiv:2312.07104", url: "https://arxiv.org/abs/2312.07104v1", note: "基于基数树的跨请求前缀缓存复用与结构化约束解码，最高提速 6.4×。" },
+      { layer: "L6", title: "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized LLM Serving", venue: "OSDI 2024", url: "https://arxiv.org/abs/2401.09670", note: "系统论证 Prefill 与 Decode 混布冲突，确立 PD 分离优化 Goodput 的学术基石。" },
+      { layer: "L6", title: "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve", venue: "OSDI 2024", url: "https://arxiv.org/abs/2403.02310", note: "提出 Chunked Prefill（分块预填充）与 stall-free batching，消除长输入造成的生成卡顿。" },
+      { layer: "L6", title: "DeepSeek-V2: Strong, Economical, and Efficient Mixture-of-Experts (MLA)", venue: "arXiv:2405.04434", url: "https://arxiv.org/abs/2405.04434", note: "提出多头潜在注意力（MLA），通过低秩压缩将推理 KV Cache 显存直降 93.3%。" },
+      { layer: "L6", title: "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving", venue: "arXiv:2407.00079", url: "https://arxiv.org/abs/2407.00079", note: "以分布式 KVCache 为中心的 PD 分离架构，生产吞吐提升 75%（仿真最高 525%）。" },
+      { layer: "L6", title: "llm-d: Prefill/Decode Disaggregation Architecture", venue: "llm-d Official", url: "https://llm-d.ai/docs/dev/architecture/disaggregation/pd-disaggregation", note: "基于 Kubernetes 的 EPP 前缀感知路由、PD 分离 Pod 编排与 NIXL 集成架构。" },
+      { layer: "L6", title: "NVIDIA Inference Transfer Library (NIXL) Technical Blog", venue: "NVIDIA 2026", url: "https://developer.nvidia.com/blog/enhancing-distributed-inference-performance-with-the-nvidia-inference-transfer-library/", note: "面向分布式推理的高性能异步点对点 KV 传输库，统一 GPU/CPU/存储与 RDMA 后端。" },
+      { layer: "L7-L9", title: "Model Context Protocol (MCP), Google A2A & LangGraph / LangSmith Docs", venue: "Official Specs", url: "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro", note: "覆盖 MCP 官方规范、A2A 智能体互操作协议及 LangGraph/LangSmith 观测治理文档。" }
+    ];
+
+    const lexGrid = document.getElementById("lexGrid");
+    const lexSearch = document.getElementById("lexSearch");
+    let activeLexCat = "all";
+    function renderLexicon() {
+      const q = lexSearch.value.trim().toLowerCase();
+      lexGrid.innerHTML = "";
+      LEXICON.forEach(item => {
+        if ((activeLexCat !== "all" && item.cat !== activeLexCat) || (q && !item.term.toLowerCase().includes(q) && !item.def.toLowerCase().includes(q))) return;
+        const card = document.createElement("div");
+        card.className = "lex-card";
+        card.innerHTML = `<div class="lex-head"><span class="lex-term">${item.term}</span><span class="lex-cat">${item.catLabel}</span></div><p class="lex-def">${item.def}</p>`;
+        lexGrid.appendChild(card);
+      });
+    }
+    document.getElementById("lexFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn"); if (!btn) return;
+      document.querySelectorAll("#lexFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); activeLexCat = btn.dataset.cat; renderLexicon();
+    });
+    lexSearch.addEventListener("input", renderLexicon);
+    renderLexicon();
+
+    const bibList = document.getElementById("bibList");
+    let activeBibLayer = "all";
+    function renderBibliography() {
+      bibList.innerHTML = "";
+      BIBLIOGRAPHY.forEach(item => {
+        if (activeBibLayer !== "all" && item.layer !== activeBibLayer) return;
+        const el = document.createElement("a");
+        el.className = "bib-item"; el.href = item.url; el.target = "_blank"; el.rel = "noopener noreferrer";
+        el.innerHTML = `<span class="bib-layer">${item.layer}</span><div><span class="bib-title">${item.title} ↗</span><span class="bib-note">${item.note}</span></div><span class="bib-venue">${item.venue}</span>`;
+        bibList.appendChild(el);
+      });
+    }
+    document.getElementById("bibFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn"); if (!btn) return;
+      document.querySelectorAll("#bibFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); activeBibLayer = btn.dataset.layer; renderBibliography();
+    });
+    renderBibliography();
+
+    // Scrollspy, Quick Search & Mobile Drawer
+    const progressBar = document.getElementById("progressBar");
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const navLinks = Array.from(document.querySelectorAll(".sidebar .nav-link"));
+    function onScroll() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0) + "%";
+      let cur = sections[0].id;
+      for (const s of sections) if (s.offsetTop <= window.scrollY + 120) cur = s.id;
+      navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + cur));
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    function focusLex() { document.getElementById("lexicon").scrollIntoView({ behavior: "smooth" }); setTimeout(() => lexSearch.focus(), 250); }
+    document.getElementById("quickSearchBtn").addEventListener("click", focusLex);
+    document.addEventListener("keydown", e => { if (e.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) { e.preventDefault(); focusLex(); } });
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("menuToggle").addEventListener("click", () => sidebar.classList.toggle("open"));
+    navLinks.forEach(l => l.addEventListener("click", () => sidebar.classList.remove("open")));
+  </script>
+</body>
+</html>
