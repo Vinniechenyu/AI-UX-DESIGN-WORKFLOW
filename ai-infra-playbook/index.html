@@ -984,6 +984,10 @@ dialog[open]{animation:dialogIn .22s var(--ease-out)}
 .board{grid-template-columns:minmax(0,1fr) clamp(310px,28%,400px);gap:clamp(18px,2.4vw,44px);align-items:stretch;border-bottom:1px solid var(--line);padding-bottom:8px}
 #stage{height:var(--stage)}
 @media(min-width:881px){
+ #blueprint{min-height:calc(100svh - var(--nav));display:flex;flex-direction:column}
+ #blueprint .board{flex:1}
+ #stage{height:auto;min-height:var(--stage)}
+ .flat #stage{height:auto;min-height:var(--stage)}
  #inspector{min-height:var(--stage);display:flex;flex-direction:column;justify-content:center}
 }
 .drawing{inset:18px 0 8px 20%}
