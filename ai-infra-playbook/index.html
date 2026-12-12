@@ -68,7 +68,7 @@
 :root{
  --bg:#fdfdfc;--paper:var(--bg);--field:#f6f7f8;--field2:#f0f1f3;--line:#e3e4e6;--border:#d7d8dc;
  --ink:#18191d;--body:#44464f;--mute:#6e717c;--blue:#6d4aff;--action:#6d4aff;--tint:#f1edff;--light:#f8f6ff;
- --accent:#957bff;--aqua:#454950;--violet:#a8aab1;--orange:#b0704b;--warn:#b04b1c;--track:#e6e7e9;
+ --accent:#8b6cf6;--aqua:#4b505d;--violet:#a4a9b6;--orange:#dc4c64;--warn:#c83e56;--track:#e8eaee;
  --grid:#e3e3e5;--soft:none;--mono:"SFMono-Regular",Menlo,Consolas,monospace;--serif:"Times New Roman",Times,serif;
  --curve:5px;--pad:clamp(26px,6.15vw,135px);--nav:66px;--duration:.26s;--stage:clamp(456px,calc(100svh - 304px),720px);
  color-scheme:light
@@ -136,18 +136,22 @@ kbd{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-
 #stageTools .ib:hover{color:var(--blue);background:var(--field2);border-radius:4px}
 #hint{position:absolute;left:0;bottom:0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 #schematic,.mark small,.mark .topics,#timeline,.flat .drawing,.flat #leader{display:none}
-.flat #stage{display:grid;grid-template-columns:31% 1fr;padding:68px 0 25px;column-gap:4%}
-.flat #schematic{display:block}
-.flat #schematic svg{width:100%;max-height:calc(var(--stage) * .79);overflow:visible}
-.flat .mark{position:relative;gap:14px;height:max(calc((var(--stage) - 93px) / 9),54px);font-size:14px;border-bottom:1px solid var(--line);padding:0 12px;color:var(--ink);font-weight:560}
+.flat #stage{display:flex;flex-direction:column;justify-content:center;height:var(--stage);padding:64px 0 14px}
+.flat #schematic{display:none!important}
+.flat #markers{width:100%;display:grid;row-gap:6px}
+.flat .mark{position:relative;gap:14px;height:calc((var(--stage) - 132px) / 9);min-height:42px;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 16px;color:var(--ink);font-weight:560;transition:background-color .16s ease,border-color .16s ease,transform .16s var(--ease-out)}
 .flat .mark:first-child{border-top:1px solid var(--line)}
 .flat .mark small,.flat .mark .topics{display:block;font:11.5px/1.3 var(--mono);letter-spacing:-.015em;color:var(--mute)}
 .flat .mark .topics{margin-left:auto;text-align:right}
-.flat .topics span{display:block;font:12.5px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-.flat .mark:hover,.flat .mark.hover{background:var(--field2)}
-.flat .mark[aria-pressed=true]{background:var(--light);box-shadow:inset 3px 0 var(--blue);color:var(--blue)}
-.flat .mark[aria-pressed=true] *{color:var(--blue)}
-.flat #timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:26px 0;border-bottom:1px solid var(--line)}
+.flat .topics span{display:block;font:12.5px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.flat .mark:hover,.flat .mark.hover{background:var(--field);border-color:var(--border);transform:translateX(2px)}
+.flat .mark[aria-pressed=true]{background:var(--field2);border-color:var(--ink);box-shadow:inset 3px 0 var(--ink);color:var(--ink);transform:translateX(3px)}
+.flat .mark[aria-pressed=true] *{color:var(--ink)}
+.flat .mark[aria-pressed=true] small,.flat .mark[aria-pressed=true] .topics{color:var(--body)}
+.mark-role{display:none}
+.flat .mark-role{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--field);border:1px solid var(--line);font:550 11px var(--mono);color:var(--mute);white-space:nowrap}
+.flat .mark[aria-pressed=true] .mark-role{background:var(--paper);border-color:var(--border);color:var(--ink)}
+.flat #timeline{display:none}
 #timeline>*{text-align:left;color:var(--body);font-size:14px}
 #timeline>*:hover,#timeline [aria-pressed=true]{color:var(--blue)}
 #timeline b{display:block;font:normal 25px var(--serif)}
@@ -216,13 +220,31 @@ kbd{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-
 #stack .deck.fade:not(.warm){opacity:.56}
 
 #schematic .mini-plane,#schematic .mini-stand{--anatomy-paper:var(--bg);--anatomy-top:var(--paper);--anatomy-shade-0:var(--track);--anatomy-shade-2:var(--field2);--anatomy-shade-1:var(--track);--anatomy-shade-3:var(--field2);--anatomy-mid:var(--mute);--anatomy-faint:var(--border)}
-#schematic .seam{stroke:var(--mute);opacity:.3}
-#schematic .on .mini-plane,#schematic .warm .mini-plane{--anatomy-top:#dfd6ff;--anatomy-mid:#6d4aff;--anatomy-shade-0:#5b38eb;--anatomy-shade-1:#5b38eb;--anatomy-shade-2:#8f75ff;--anatomy-shade-3:#8f75ff;--anatomy-faint:#ffffffdb}
+#schematic .seam{stroke:var(--mute);opacity:.26}
+#schematic .warm .mini-plane{--anatomy-top:var(--paper);--anatomy-mid:var(--ink);--anatomy-shade-0:var(--border);--anatomy-shade-1:var(--border);--anatomy-shade-2:var(--track);--anatomy-shade-3:var(--track)}
+#schematic .on .mini-plane{--anatomy-top:var(--paper);--anatomy-mid:var(--ink);--anatomy-shade-0:#c9ced8;--anatomy-shade-1:#c9ced8;--anatomy-shade-2:#dde1e8;--anatomy-shade-3:#dde1e8;--anatomy-faint:#ffffffe6}
+[data-theme=dark] #schematic .on .mini-plane{--anatomy-top:#1b1f2a;--anatomy-mid:#8f96aa;--anatomy-shade-0:#11141c;--anatomy-shade-1:#11141c;--anatomy-shade-2:#252a38;--anatomy-shade-3:#252a38;--anatomy-faint:#ffffff22}
 #schematic .fade{opacity:.5}
 #schematic .pin{fill:var(--mute)}
-#schematic .on .pin,#schematic .on text{fill:white}
-#schematic .on{transform:translateX(-10px)}
-#schematic g[data-index]{transition:transform .28s var(--anatomy-ease)}
+#schematic .on .pin,#schematic .on text{fill:var(--ink);font-weight:600}
+#schematic .mini-motif{fill:none;stroke:var(--ink);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .24s ease,stroke .2s ease}
+#schematic .mini-motif .m-fill{fill:var(--ink);stroke:none;opacity:.14}
+#schematic .mini-motif .m-hi{stroke:var(--blue);fill:none}
+#schematic .mini-motif .m-dot{fill:var(--blue);stroke:none}
+#schematic [data-index="9"] .mini-motif,#schematic .on .mini-motif{opacity:1}
+#schematic [data-index="9"]:not(.on) .mini-motif{opacity:.55}
+#schematic [data-index="9"]:not(.on) .mini-motif .m-hi{stroke:var(--mute)}
+#schematic [data-index="9"]:not(.on) .mini-motif .m-dot{fill:var(--mute)}
+#schematic [data-index="1"] .mini-plane{--anatomy-top:#2e313a;--anatomy-shade-0:#181a20;--anatomy-shade-1:#181a20;--anatomy-shade-2:#3a3e49;--anatomy-shade-3:#3a3e49;--anatomy-mid:#181a20;--anatomy-faint:#ffffff26}
+#schematic [data-index="1"] .pin,#schematic [data-index="1"] text{fill:#d5d9e2}
+#schematic [data-index="1"] .mini-motif{stroke:#e5e8f0}
+#schematic [data-index="1"] .mini-motif .m-fill{fill:#ffffff;opacity:.18}
+#schematic .on{transform:translate(-18px,10px)}
+#schematic .above{transform:translateY(-42px)}
+#schematic g[data-index]{transition:transform .34s var(--anatomy-ease)}
+.mark-ico{display:none;color:var(--mute);flex:none}
+.flat .mark-ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:var(--field2);border:1px solid var(--line)}
+.flat .mark[aria-pressed=true] .mark-ico{background:var(--paper);border-color:var(--border);color:var(--blue)}
 
 
 #stack,.miniDeck{
@@ -234,10 +256,10 @@ kbd{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-
  --fog:#212225bf;--material:#dedfe2;--wire:#8e9095;--lit:#d8d9db;--side:#535459;
 }
 #stack .deck.on{
- --rim:#7c5cff;--air:url(#focus);--enamel:#f9f7ff;--print:#5e46b8;--dot:#6d4aff;--cool:#cfc2ff;
- --fog:#fbfaffcf;--material:#3c238f;--wire:#8d75e6;--lit:#6d4aff;--side:#a994ff;
+ --rim:#848a98;--air:url(#focus);--enamel:#ffffff;--print:#7e8492;--dot:#3e424e;--cool:#e4e7ee;
+ --fog:#ffffffe6;--material:#555a68;--wire:#9da3b0;--lit:#6d4aff;--side:#d5d9e2;
 }
-[data-theme=dark] #stack .deck.on{--air:#2a416c;--enamel:#25395b;--print:#a1b6ee;--cool:#546fa6;--fog:#20385c;--lit:#9cbcff;--rim:#91aef8;--side:#496491;--material:#bfd8ff;--dot:#98b7fa}
+[data-theme=dark] #stack .deck.on{--air:#141720;--enamel:#1c202b;--print:#9ea5b5;--cool:#262b38;--fog:#11141ce6;--lit:#a78bfa;--rim:#555d72;--side:#202532;--material:#d5dae6;--dot:#d5dae6}
 #stack .deck.on.warn{--lit:#ce6323}
 [data-theme=dark] #stack .deck.on.warn{--lit:#ffb36e}
 .surface{
@@ -248,7 +270,7 @@ kbd{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-
 .surface>.iso-top,.surface>.iso-shade{stroke:none!important}
 .iso-line.lip{stroke:#ffffffc4;stroke-width:.69}
 .surface>.iso-edge{stroke-width:.85}
-#stack .deck.on .surface>.iso-edge{stroke-width:1.05}
+#stack .deck.on .surface>.iso-edge{stroke-width:.9}
 /* Keep the silhouette legible, revealing the traces on focus. */
 #stack .artwork{opacity:.43;transition:opacity .22s ease-out}
 [data-theme=dark] #stack .artwork{opacity:.35}
@@ -266,7 +288,7 @@ kbd{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-
 }
 .memory{--anatomy-top:#929398}
 .die{--anatomy-top:#414145}
-.on .die{--anatomy-top:#6d4aff}.on .memory{--anatomy-top:#9177ff}.on .substrate{--anatomy-mid:#5d3ce6}.on .die .fill-load{fill:#fff}
+.on .die{--anatomy-top:#262934}.on .memory{--anatomy-top:#7c818f}.on .substrate{--anatomy-mid:#f0f2f6}.on .die .fill-load{fill:var(--blue)}
 .etch,.iso-line.seam,.mesh,.divide,.tick,.cross,.arrow{fill:none;stroke:var(--material);stroke-width:.85}
 .traces .etch,.iso-line.seam,.die .etch{stroke:#c3c6cd;stroke-width:.58}
 .traces .pin,.substrate .pin{fill:#e2e3e6;opacity:.69}
@@ -296,7 +318,7 @@ kbd{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-
 .app .control{fill:var(--dot)}
 .app .window{fill:var(--enamel)}
 .app .pane{fill:var(--fog)}
-#stack .on .app .pane{fill:var(--side)}
+#stack .on .app .pane{fill:var(--cool)}
 .app .divide{stroke:var(--wire);stroke-width:.8}
 .strand,.branch-line,.hit{fill:none;stroke:var(--wire);stroke-width:1;stroke-linecap:round}
 .hit{stroke:transparent;stroke-width:35px}.eye,.iris,.trace-dot{vector-effect:non-scaling-stroke}
@@ -387,7 +409,7 @@ button.bar[aria-pressed=true] span:first-child{font-weight:620}
 .dist i{display:block;width:65%;height:var(--h);border-radius:4px 4px 0 0;margin:5px auto;background:var(--c)}
 .rewards{grid-template-columns:repeat(var(--count),1fr);gap:1px;text-align:center}
 .adv,.traces{position:relative}.adv{display:block;height:175px;border-bottom:1px solid var(--line);margin-bottom:7px;background:linear-gradient(transparent 49.7%,var(--mute) 49.7% 50.3%,transparent 50.3%)}
-.adv i{position:absolute;left:19%;width:62%;bottom:50%;background:var(--aqua);border-radius:3px 3px 0 0}.adv .negative{bottom:auto;top:50%;background:var(--orange);border-radius:0 0 3px 3px}
+.adv i{position:absolute;left:19%;width:62%;bottom:50%;background:var(--ink);border-radius:3px 3px 0 0}.adv .negative{bottom:auto;top:50%;background:var(--violet);border-radius:0 0 3px 3px}
 .mapping{display:grid;gap:6px}.mapping>div{grid-template-columns:60px auto;font-size:13px;align-items:center}.mapping .strip{height:17px;mask:repeating-linear-gradient(to right,#000 0 calc(3.125% - 1px),transparent calc(3.125% - 1px) 3.125%)}
 .pdrow{margin:16px 0}.pdrow .strip{margin-top:7px;height:18px}.pdrow .caption{margin-top:5px}.plot .decision{margin-top:15px;border-left:2px solid var(--blue);padding:0 0 0 12px;background:none;font-size:13px}.plot .actions{margin-top:14px}
 .gates{padding-left:0}.gates li{gap:10px;padding-block:9px}.gates li .ico{color:var(--aqua)}.gates li:nth-child(3) .ico{color:var(--orange)}
@@ -434,7 +456,7 @@ dialog::backdrop{background:#111e3659;backdrop-filter:blur(3px)}
 .rail{position:sticky;top:calc(var(--nav) + 32px);border-right:1px solid var(--line);max-height:calc(100svh - var(--nav) - 53px);overflow:auto}
 .rail h3,#contents h3{font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--mute);margin:24px 0 8px}
 .nav{height:38px;font-size:14px;gap:14px;color:var(--body)}
-.nav.here{color:var(--blue);font-weight:600}
+.nav.here{color:var(--ink);font-weight:600}
 .nc{color:var(--mute);font-size:12px}
 .here .nc{color:inherit}
 .chapter+.chapter,.library{margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}
@@ -758,6 +780,7 @@ dialog::backdrop{background:#111e3659;backdrop-filter:blur(3px)}
 [data-theme=dark]{
  --bg:#050608;--paper:#0b0c10;--field:#0f1116;--field2:#161922;--line:#1d202a;--border:#2b303d;
  --ink:#f3f4f6;--body:#b8bcc6;--mute:#7c8290;--blue:#a78bfa;--tint:#1e1638;--light:#161129;--accent:#8b6cf6;
+ --aqua:#9aa1b2;--violet:#565d70;--orange:#f47286;--warn:#f47286;
  --track:#1c202a;--grid:#1b1f29;
  --anatomy-page:#050608;--anatomy-card:#0b0c10;--anatomy-paper:#0b0c10;--anatomy-face:#12141b;--anatomy-top:#13161e;
  --anatomy-shade-0:#07080b;--anatomy-shade-1:#0a0b0f;--anatomy-shade-2:#0d0f15;--anatomy-shade-3:#11141c;
@@ -769,7 +792,7 @@ dialog::backdrop{background:#111e3659;backdrop-filter:blur(3px)}
  --fog:#0c0e14d9;--material:#d0d5e2;--wire:#4a5060;--lit:#d4dae6;--side:#202430;
 }
 [data-theme=dark] #stack .deck.on{
- --air:#1d1538;--enamel:#1f173b;--print:#b8a3ff;--cool:#3d2d73;--fog:#16102bd9;--lit:#a78bfa;--rim:#9373fa;--side:#31235e;--material:#dfd5ff;--dot:#a78bfa;
+ --air:#141720;--enamel:#1c202b;--print:#9ea5b5;--cool:#262b38;--fog:#11141ce6;--lit:#a78bfa;--rim:#555d72;--side:#202532;--material:#d5dae6;--dot:#d5dae6;
 }
 [data-theme=dark] #stack .wire{stroke:#2a2f3d;opacity:.52}
 [data-theme=dark] #stack .shadow{fill:#000;opacity:.68}
@@ -882,7 +905,7 @@ body{
 #stack .artwork{opacity:.58}
 [data-theme=dark] #stack .artwork{opacity:.48}
 #stack .deck.warm .artwork{opacity:.94}
-#stack .deck.on .surface>.iso-edge{stroke-width:1.18}
+#stack .deck.on .surface>.iso-edge{stroke-width:.9}
 #stack .deck.on .iso-line.lip{stroke:#ffffff;stroke-width:.9;opacity:.95}
 #stack .shadow{opacity:.27;filter:blur(16px)}
 #stack .wire{stroke:#9ca3af;opacity:.42}
@@ -922,11 +945,11 @@ button.bar:hover{transform:translateX(2px)}
 summary .ico{transition:transform .24s var(--ease-out)}
 summary{transition:color .18s ease}
 
-/* Rail Active Pill Indicator */
+/* Rail Active Pill Indicator (Neutral Monochrome) */
 .rail .nav{position:relative;padding-left:10px;border-radius:6px;transition:color .18s ease,background-color .18s ease,transform .18s var(--ease-out)}
-.rail .nav:hover{background:color-mix(in srgb,var(--field) 85%,transparent);transform:translateX(2px)}
-.rail .nav.here{background:color-mix(in srgb,var(--tint) 55%,transparent)}
-.rail .nav.here::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2.5px;border-radius:99px;background:var(--blue)}
+.rail .nav:hover{background:color-mix(in srgb,var(--field) 85%,transparent);color:var(--ink);transform:translateX(2px)}
+.rail .nav.here{background:var(--field2);color:var(--ink)}
+.rail .nav.here::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2.5px;border-radius:99px;background:var(--ink)}
 
 /* Library Cards & Dialog Polish */
 .term,.paper{padding:18px 12px;border-radius:8px;transition:background-color .2s ease,border-color .2s ease}
@@ -953,29 +976,197 @@ dialog[open]{animation:dialogIn .22s var(--ease-out)}
 #backTop.show{opacity:1;pointer-events:auto;transform:none}
 #backTop:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
 
-/* Hero Isometric Stage Amplification (Compact Masthead + Full First-Screen Fit + No Dashed Outline) */
-:root{--stage:clamp(440px,calc(100svh - 264px),700px)}
+/* Hero Isometric Stage Amplification (Compact Masthead + No Bottom Modes + Balanced Inspector) */
+:root{--stage:clamp(500px,calc(100svh - 196px),740px)}
 .mast{padding:clamp(16px,2vh,24px) 0 clamp(16px,2vh,22px);align-items:center}
 .mast h1{font-size:clamp(36px,3.6vw,58px);letter-spacing:-.045em}
 .mast p{font-size:clamp(12.5px,.92vw,14.5px);line-height:1.68}
-.board{grid-template-columns:minmax(0,1fr) clamp(264px,22.5%,336px);gap:clamp(16px,2.2vw,42px)}
+.board{grid-template-columns:minmax(0,1fr) clamp(310px,28%,400px);gap:clamp(18px,2.4vw,44px);align-items:stretch;border-bottom:1px solid var(--line);padding-bottom:8px}
+#stage{height:var(--stage)}
+@media(min-width:881px){
+ #inspector{min-height:var(--stage);display:flex;flex-direction:column;justify-content:center}
+}
 .drawing{inset:18px 0 8px 20%}
 #stack:focus,#stack:focus-visible{outline:none}
-#modes button{min-height:clamp(64px,7.2svh,80px)}
 @media(min-width:1530px){
- :root{--stage:clamp(470px,calc(100svh - 270px),720px)}
+ :root{--stage:clamp(530px,calc(100svh - 204px),760px)}
  .mast h1{font-size:clamp(46px,3.4vw,62px)}
  .drawing{inset:20px 0 8px 19%}
 }
 @media(max-width:1220px){
- :root{--stage:clamp(490px,calc(100svh - 235px),720px)}
+ :root{--stage:clamp(490px,calc(100svh - 188px),700px)}
+ .board{grid-template-columns:minmax(0,1fr) clamp(280px,31%,340px);gap:20px}
  .drawing{inset:24px 0 8px 22%}
 }
 @media(max-width:880px){
+ .board{border-bottom:0;padding-bottom:0}
  .drawing{inset:32px 0 8px 18%}
+ #inspector{display:block;padding:20px 0 24px}
 }
 @media(max-width:540px){
  .drawing{inset:42px -4% 4px 19%}
+}
+
+/* Beginner-Friendly Hero Inspector Card */
+#inspector{padding-block:14px 18px}
+#inspector.insp-anim .intro,#inspector.insp-anim .insp-body{animation:inspIn .32s var(--ease-out)}
+.insp-analogy{
+ display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+ padding:5px 10px;border-radius:6px;background:var(--field2);border:1px solid var(--line);color:var(--ink);
+ font-size:12.5px;font-weight:540;line-height:1.4;
+}
+.insp-analogy .ico{color:var(--blue)}
+.insp-body{margin:16px 0 18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:14px}
+.insp-label{font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+.insp-concepts{display:grid;gap:8px}
+.insp-concept{
+ padding:8px 11px;border-radius:7px;background:var(--field);border:1px solid var(--line);
+ font-size:12.5px;line-height:1.58;color:var(--body);
+}
+.insp-concept strong{color:var(--ink);font-weight:620;margin-right:4px}
+.insp-rel{display:grid;gap:8px}
+.insp-rel-row{
+ display:grid;gap:5px;font-size:12.5px;line-height:1.55;color:var(--body);
+}
+.insp-rel-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.rel-dir{font:600 11px var(--mono);color:var(--mute);margin-right:2px}
+.rel-tag{
+ flex:none;display:inline-flex;align-items:center;gap:4px;
+ padding:2px 7px;border-radius:5px;background:var(--field2);border:1px solid var(--line);
+ font:560 11px var(--mono);color:var(--ink);white-space:nowrap;
+ transition:border-color .16s ease,color .16s ease,background-color .16s ease;
+}
+button.rel-tag:hover{border-color:var(--blue);color:var(--blue);background:var(--tint)}
+.insp-entry{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;font-weight:560;
+}
+.insp-entry a{display:inline-flex;align-items:center;gap:6px}
+.insp-entry .sec-link{color:var(--mute);font-size:13px;font-weight:500}
+.insp-entry .sec-link:hover{color:var(--blue)}
+
+/* Global 9-Layer Relationship Overview (Before L1) */
+.overview-sec{margin-bottom:56px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.overview-sec h2{font-size:clamp(24px,2.1vw,34px);font-weight:590;letter-spacing:-.03em;margin:8px 0 10px}
+.overview-sec .lead{font-size:15px;color:var(--body);line-height:1.82;max-width:78ch}
+.trackGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.trackCard{
+ background:var(--field);border:1px solid var(--line);border-radius:10px;padding:16px 18px;
+ display:flex;flex-direction:column;gap:10px;
+ transition:border-color .2s ease,transform .22s var(--ease-out),box-shadow .22s var(--ease-out);
+}
+.trackCard:hover{border-color:var(--border);transform:translateY(-2px);box-shadow:var(--soft)}
+.trackCard .tc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.trackCard .tc-kicker{font:600 11px var(--mono);letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.trackCard h3{font-size:16px;font-weight:620;color:var(--ink);margin:0}
+.trackCard p{font-size:13.5px;line-height:1.72;color:var(--body);margin:0}
+.flowPills{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:auto;padding-top:6px}
+.flowPills a{
+ display:inline-flex;align-items:center;padding:3px 8px;border-radius:5px;
+ background:var(--paper);border:1px solid var(--line);font:550 11.5px var(--mono);color:var(--ink);
+ transition:border-color .16s ease,color .16s ease,background-color .16s ease;
+}
+.flowPills a:hover{border-color:var(--blue);color:var(--blue);background:var(--tint)}
+.flowPills .arr{color:var(--mute);font-size:11px}
+@media(max-width:960px){.trackGrid{grid-template-columns:1fr;gap:11px}}
+
+/* Visual Concept Diagrams (Overview + L1-L9 Schematics) */
+.diagramBox{
+ margin:18px 0 24px;border-radius:10px;background:var(--field);border:1px solid var(--line);
+ overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.diagramBox:hover{border-color:var(--border);box-shadow:var(--soft)}
+.diagramHead{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:10px 16px;border-bottom:1px solid var(--line);
+ background:color-mix(in srgb,var(--paper) 65%,var(--field));
+ font-size:12.5px;font-weight:580;color:var(--ink);
+}
+.diagramHead .dh-tag{font:600 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.diagramHead .dh-hint{font-size:11.5px;color:var(--mute);font-weight:450}
+.diagramCanvas{padding:16px 14px 14px;overflow-x:auto}
+.diagramCanvas svg{display:block;width:100%;min-width:560px;height:auto;font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.diagramCanvas .d-box{fill:var(--paper);stroke:var(--border);stroke-width:1.15}
+.diagramCanvas .d-box-hi{fill:var(--paper);stroke:var(--ink);stroke-width:1.45}
+.diagramCanvas .d-box-soft{fill:var(--field2);stroke:var(--line);stroke-width:1}
+.diagramCanvas .d-box-warn{fill:var(--paper);stroke:var(--ink);stroke-width:1.25;stroke-dasharray:4 3}
+.diagramCanvas .d-title{fill:var(--ink);font-size:12.5px;font-weight:620}
+.diagramCanvas .d-sub{fill:var(--body);font-size:11px;font-weight:450}
+.diagramCanvas .d-mute{fill:var(--mute);font-size:10.5px}
+.diagramCanvas .d-mono{fill:var(--mute);font-family:var(--mono);font-size:10.5px;font-weight:600}
+.diagramCanvas .d-pill{fill:var(--field2);stroke:var(--border);stroke-width:1}
+.diagramCanvas .d-line{fill:none;stroke:var(--border);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.diagramCanvas .d-line-hi{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.diagramCanvas .d-line-dash{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:5 4;stroke-linecap:round;animation:dashFlow 1.8s linear infinite}
+.diagramCanvas .d-line-flow{fill:none;stroke:var(--ink);stroke-width:1.45;stroke-dasharray:4 5;stroke-linecap:round;opacity:.7;animation:dashFlow 1.6s linear infinite}
+.diagramCanvas .d-line-warn{fill:none;stroke:var(--mute);stroke-width:1.3;stroke-dasharray:4 3;stroke-linecap:round}
+.diagramCanvas .d-bar-bg{fill:var(--track)}
+.diagramCanvas .d-bar-hi{fill:var(--blue)}
+.diagramCanvas .d-bar-ink{fill:var(--ink)}
+.diagramCanvas .d-bar-2{fill:var(--aqua)}
+.diagramCanvas .d-bar-3{fill:var(--ink)}
+.diagramCanvas .d-bar-4{fill:var(--violet)}
+.diagramCanvas .d-grid-line{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 3}
+.diagramCanvas .d-ico{fill:none;stroke:var(--ink);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.diagramCanvas .d-ico-hi{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes dashFlow{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+
+/* Chapter Foundational Concept Cards & Layer Relationship Strip */
+.analogyBanner{
+ display:flex;align-items:flex-start;gap:12px;padding:14px 18px;margin:0 0 22px;
+ border-radius:9px;background:var(--field);border:1px solid var(--line);
+}
+.analogyBanner .ab-badge{
+ flex:none;padding:3px 8px;border-radius:5px;background:var(--field2);border:1px solid var(--border);color:var(--ink);
+ font:600 11.5px var(--mono);letter-spacing:.03em;margin-top:2px;
+}
+.analogyBanner p{font-size:14.5px;line-height:1.78;color:var(--body);margin:0}
+.analogyBanner strong{color:var(--ink);font-weight:620}
+.secSubTitle{
+ display:flex;align-items:center;gap:8px;font-size:15px;font-weight:620;color:var(--ink);
+ margin:24px 0 12px;letter-spacing:-.01em;
+}
+.secSubTitle .tag-mono{font:600 11px var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.conceptGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:24px}
+.conceptCard{
+ background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:15px 17px;
+ transition:border-color .2s ease,box-shadow .2s ease,transform .2s var(--ease-out);
+}
+.conceptCard:hover{border-color:var(--border);box-shadow:var(--soft);transform:translateY(-1px)}
+.conceptCard h4{font-size:15px;font-weight:620;color:var(--ink);margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.conceptCard .c-num{font:600 11px var(--mono);color:var(--mute);background:var(--field2);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+.conceptCard p{font-size:13.8px;line-height:1.78;color:var(--body);margin:0}
+.conceptCard strong{color:var(--ink);font-weight:600}
+.relStrip{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+ padding:16px 18px;margin:0 0 28px;border-radius:10px;
+ background:var(--field);border:1px solid var(--line);
+}
+.relCol{display:flex;flex-direction:column;gap:6px}
+.relCol+.relCol{padding-left:14px;border-left:1px solid var(--line)}
+.relCol .rc-kicker{font:600 11px var(--mono);letter-spacing:.05em;color:var(--mute);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.relCol.rc-mid .rc-kicker{color:var(--ink)}
+.relCol p{font-size:13.5px;line-height:1.7;color:var(--body);margin:0}
+.relCol strong{color:var(--ink);font-weight:600}
+.relLinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.relLinks a{
+ display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:5px;
+ background:var(--paper);border:1px solid var(--border);font:550 11.5px var(--mono);color:var(--ink);
+ transition:border-color .16s ease,color .16s ease,background-color .16s ease;
+}
+.relLinks a:hover{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+.deepDiveHead{
+ display:flex;align-items:center;gap:10px;margin:28px 0 14px;padding-top:22px;border-top:1px solid var(--line);
+}
+.deepDiveHead .dd-pill{
+ padding:3px 9px;border-radius:999px;background:var(--field2);border:1px solid var(--border);
+ font:600 11.5px var(--mono);color:var(--ink);letter-spacing:.03em;
+}
+.deepDiveHead h3{font-size:clamp(17px,1.25vw,21px);font-weight:600;color:var(--ink);margin:0}
+@media(max-width:780px){
+ .conceptGrid{grid-template-columns:1fr;gap:10px}
+ .relStrip{grid-template-columns:1fr;gap:14px}
+ .relCol+.relCol{padding-left:0;padding-top:12px;border-left:0;border-top:1px solid var(--line)}
 }
 
 /* Production Field Cards (Rule of Thumb / Pitfall / 2026 Shift) */
@@ -987,9 +1178,9 @@ dialog[open]{animation:dialogIn .22s var(--ease-out)}
 .fieldCard:hover{border-color:var(--border);transform:translateY(-2px);box-shadow:var(--soft)}
 .fieldCard .fc-tag{
  display:inline-flex;align-items:center;gap:5px;font:600 11px var(--mono);
- letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;
+ letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:6px;
 }
-.fieldCard.pitfall .fc-tag{color:var(--warn)}
+.fieldCard.pitfall .fc-tag{color:var(--mute)}
 .fieldCard.frontier .fc-tag{color:var(--ink)}
 .fieldCard p{margin:0;font-size:13px;line-height:1.68;color:var(--body)}
 .fieldCard strong{color:var(--ink);font-weight:620}
@@ -1003,12 +1194,12 @@ dialog[open]{animation:dialogIn .22s var(--ease-out)}
   <section id="blueprint" aria-labelledby="mainTitle">
     <div class="mast">
       <h1 id="mainTitle">AI <em>Infra</em><span>/</span>Playbook</h1>
-      <p>从芯片到智能体，拆解 AI 系统的九层逻辑架构。<br>沿着训练与推理链路，观察算力、显存与延迟的变化。</p>
+      <p>从芯片到智能体，零基础看懂 AI 基础设施的九层架构。<br>理清每一层是什么、彼此如何协作，再动手验证关键瓶颈。</p>
     </div>
     <div class="board">
       <div id="stage">
         <div class="tools"><div id="views" role="group" aria-label="图谱视图"></div><div id="stageTools"></div></div>
-        <div id="schematic"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 266 396" role="img" aria-label="九层技术栈索引"><g class="iso-solid mini-stand"><path class="iso-fill" d="M15.3 308.4L15.8 307.8L131.5 241L132.4 240.7L133.6 240.7L134.5 241L250.2 307.8L250.7 308.4L250.7 317.2L250.7 317.8L250.2 318.4L134.5 385.1L133.6 385.4L132.4 385.4L131.5 385.1L15.8 318.4L15.3 317.8L15.3 317.2Z"/><path class="iso-shade" data-shade="0" d="M250.7 317.8L250.2 318.4L250.2 309.6L250.7 309ZM250.2 318.4L134.5 385.1L134.5 376.3L250.2 309.6Z"/><path class="iso-shade" data-shade="1" d="M134.5 385.1L133.6 385.4L133.6 376.7L134.5 376.3Z"/><path class="iso-shade" data-shade="2" d="M133.6 385.4L132.4 385.4L132.4 376.7L133.6 376.7ZM132.4 385.4L131.5 385.1L131.5 376.3L132.4 376.7Z"/><path class="iso-shade" data-shade="3" d="M131.5 385.1L15.8 318.4L15.8 309.6L131.5 376.3ZM15.8 318.4L15.3 317.8L15.3 309L15.8 309.6Z"/><path class="iso-top" d="M250.2 307.8L250.7 308.4L250.7 309L250.2 309.6L134.5 376.3L133.6 376.7L132.4 376.7L131.5 376.3L15.8 309.6L15.3 309L15.3 308.4L15.8 307.8L131.5 241L132.4 240.7L133.6 240.7L134.5 241Z"/><path class="iso-line iso-crease" data-tone="faint" d="M250.7 309L250.2 309.6L134.5 376.3L133.6 376.7L132.4 376.7L131.5 376.3L15.8 309.6L15.3 309"/><path class="iso-line iso-bevel" data-tone="faint" d="M250.7 309L249.7 309.4L134.2 376.1L133.4 376.4L132.6 376.4L131.8 376.1L16.3 309.4L15.3 309"/><path class="iso-line seam" data-tone="lo" d="M245.6 308.7L133 373.7L20.4 308.7L133 243.7Z"/><path class="iso-line iso-edge" data-tone="hi" d="M15.3 309L15.3 308.4L15.8 307.8L131.5 241L132.4 240.7L133.6 240.7L134.5 241L250.2 307.8L250.7 308.4L250.7 309M250.7 317.8L250.2 318.4L134.5 385.1L133.6 385.4L132.4 385.4L131.5 385.1L15.8 318.4L15.3 317.8M250.7 309L250.7 317.8M15.3 309L15.3 317.8"/></g><g transform="matrix(0.761 0.439 -0.761 0.439 133 256.86)"><circle class="etch" cx="-9" cy="-9" r="1.65"/><circle class="pin" cx="-9" cy="-9" r="0.66"/><circle class="etch" cx="127" cy="-9" r="1.65"/><circle class="pin" cx="127" cy="-9" r="0.66"/><circle class="etch" cx="-9" cy="127" r="1.65"/><circle class="pin" cx="-9" cy="127" r="0.66"/><circle class="etch" cx="127" cy="127" r="1.65"/><circle class="pin" cx="127" cy="127" r="0.66"/></g><g data-index="1"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 290L44.6 289.5L131.6 239.2L132.5 238.9L133.5 238.9L134.4 239.2L221.4 289.5L221.9 290L221.9 298.7L221.9 299.3L221.4 299.8L134.4 350.1L133.5 350.4L132.5 350.4L131.6 350.1L44.6 299.8L44.1 299.3L44.1 298.7Z"/><path class="iso-shade" data-shade="0" d="M221.9 299.3L221.4 299.8L221.4 291L221.9 290.5ZM221.4 299.8L134.4 350.1L134.4 341.3L221.4 291ZM134.4 350.1L133.5 350.4L133.5 341.6L134.4 341.3Z"/><path class="iso-shade" data-shade="2" d="M133.5 350.4L132.5 350.4L132.5 341.6L133.5 341.6Z"/><path class="iso-shade" data-shade="3" d="M132.5 350.4L131.6 350.1L131.6 341.3L132.5 341.6ZM131.6 350.1L44.6 299.8L44.6 291L131.6 341.3ZM44.6 299.8L44.1 299.3L44.1 290.5L44.6 291Z"/><path class="iso-top" d="M221.4 289.5L221.9 290L221.9 290.5L221.4 291L134.4 341.3L133.5 341.6L132.5 341.6L131.6 341.3L44.6 291L44.1 290.5L44.1 290L44.6 289.5L131.6 239.2L132.5 238.9L133.5 238.9L134.4 239.2Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 290.5L221.4 291L134.4 341.3L133.5 341.6L132.5 341.6L131.6 341.3L44.6 291L44.1 290.5"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 290.5L221 290.8L134 341L133.4 341.3L132.6 341.3L132 341L45 290.8L44.1 290.5"/><path class="iso-line seam" data-tone="lo" d="M216.7 290.2L133 338.6L49.3 290.2L133 241.9Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 290.5L44.1 290L44.6 289.5L131.6 239.2L132.5 238.9L133.5 238.9L134.4 239.2L221.4 289.5L221.9 290L221.9 290.5M221.9 299.3L221.4 299.8L134.4 350.1L133.5 350.4L132.5 350.4L131.6 350.1L44.6 299.8L44.1 299.3M221.9 290.5L221.9 299.3M44.1 290.5L44.1 299.3"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 290.243)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 307.462)" font-size="7" text-anchor="start">L1</text></g><g data-index="2"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 261.8L44.6 261.3L131.6 211.1L132.5 210.8L133.5 210.8L134.4 211.1L221.4 261.3L221.9 261.8L221.9 270.6L221.9 271.2L221.4 271.7L134.4 322L133.5 322.2L132.5 322.2L131.6 322L44.6 271.7L44.1 271.2L44.1 270.6Z"/><path class="iso-shade" data-shade="0" d="M221.9 271.2L221.4 271.7L221.4 262.9L221.9 262.4ZM221.4 271.7L134.4 322L134.4 313.2L221.4 262.9ZM134.4 322L133.5 322.2L133.5 313.5L134.4 313.2Z"/><path class="iso-shade" data-shade="2" d="M133.5 322.2L132.5 322.2L132.5 313.5L133.5 313.5Z"/><path class="iso-shade" data-shade="3" d="M132.5 322.2L131.6 322L131.6 313.2L132.5 313.5ZM131.6 322L44.6 271.7L44.6 262.9L131.6 313.2ZM44.6 271.7L44.1 271.2L44.1 262.4L44.6 262.9Z"/><path class="iso-top" d="M221.4 261.3L221.9 261.8L221.9 262.4L221.4 262.9L134.4 313.2L133.5 313.5L132.5 313.5L131.6 313.2L44.6 262.9L44.1 262.4L44.1 261.8L44.6 261.3L131.6 211.1L132.5 210.8L133.5 210.8L134.4 211.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 262.4L221.4 262.9L134.4 313.2L133.5 313.5L132.5 313.5L131.6 313.2L44.6 262.9L44.1 262.4"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 262.4L221 262.7L134 312.9L133.4 313.2L132.6 313.2L132 312.9L45 262.7L44.1 262.4"/><path class="iso-line seam" data-tone="lo" d="M216.7 262.1L133 310.4L49.3 262.1L133 213.8Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 262.4L44.1 261.8L44.6 261.3L131.6 211.1L132.5 210.8L133.5 210.8L134.4 211.1L221.4 261.3L221.9 261.8L221.9 262.4M221.9 271.2L221.4 271.7L134.4 322L133.5 322.2L132.5 322.2L131.6 322L44.6 271.7L44.1 271.2M221.9 262.4L221.9 271.2M44.1 262.4L44.1 271.2"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 262.131)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 279.35)" font-size="7" text-anchor="start">L2</text></g><g data-index="3"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 233.7L44.6 233.2L131.6 183L132.5 182.7L133.5 182.7L134.4 183L221.4 233.2L221.9 233.7L221.9 242.5L221.9 243.1L221.4 243.6L134.4 293.8L133.5 294.1L132.5 294.1L131.6 293.8L44.6 243.6L44.1 243.1L44.1 242.5Z"/><path class="iso-shade" data-shade="0" d="M221.9 243.1L221.4 243.6L221.4 234.8L221.9 234.3ZM221.4 243.6L134.4 293.8L134.4 285.1L221.4 234.8ZM134.4 293.8L133.5 294.1L133.5 285.3L134.4 285.1Z"/><path class="iso-shade" data-shade="2" d="M133.5 294.1L132.5 294.1L132.5 285.3L133.5 285.3Z"/><path class="iso-shade" data-shade="3" d="M132.5 294.1L131.6 293.8L131.6 285.1L132.5 285.3ZM131.6 293.8L44.6 243.6L44.6 234.8L131.6 285.1ZM44.6 243.6L44.1 243.1L44.1 234.3L44.6 234.8Z"/><path class="iso-top" d="M221.4 233.2L221.9 233.7L221.9 234.3L221.4 234.8L134.4 285.1L133.5 285.3L132.5 285.3L131.6 285.1L44.6 234.8L44.1 234.3L44.1 233.7L44.6 233.2L131.6 183L132.5 182.7L133.5 182.7L134.4 183Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 234.3L221.4 234.8L134.4 285.1L133.5 285.3L132.5 285.3L131.6 285.1L44.6 234.8L44.1 234.3"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 234.3L221 234.6L134 284.8L133.4 285L132.6 285L132 284.8L45 234.6L44.1 234.3"/><path class="iso-line seam" data-tone="lo" d="M216.7 234L133 282.3L49.3 234L133 185.7Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 234.3L44.1 233.7L44.6 233.2L131.6 183L132.5 182.7L133.5 182.7L134.4 183L221.4 233.2L221.9 233.7L221.9 234.3M221.9 243.1L221.4 243.6L134.4 293.8L133.5 294.1L132.5 294.1L131.6 293.8L44.6 243.6L44.1 243.1M221.9 234.3L221.9 243.1M44.1 234.3L44.1 243.1"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 234.019)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 251.237)" font-size="7" text-anchor="start">L3</text></g><g data-index="4"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 205.6L44.6 205.1L131.6 154.9L132.5 154.6L133.5 154.6L134.4 154.9L221.4 205.1L221.9 205.6L221.9 214.4L221.9 215L221.4 215.5L134.4 265.7L133.5 266L132.5 266L131.6 265.7L44.6 215.5L44.1 215L44.1 214.4Z"/><path class="iso-shade" data-shade="0" d="M221.9 215L221.4 215.5L221.4 206.7L221.9 206.2ZM221.4 215.5L134.4 265.7L134.4 256.9L221.4 206.7ZM134.4 265.7L133.5 266L133.5 257.2L134.4 256.9Z"/><path class="iso-shade" data-shade="2" d="M133.5 266L132.5 266L132.5 257.2L133.5 257.2Z"/><path class="iso-shade" data-shade="3" d="M132.5 266L131.6 265.7L131.6 256.9L132.5 257.2ZM131.6 265.7L44.6 215.5L44.6 206.7L131.6 256.9ZM44.6 215.5L44.1 215L44.1 206.2L44.6 206.7Z"/><path class="iso-top" d="M221.4 205.1L221.9 205.6L221.9 206.2L221.4 206.7L134.4 256.9L133.5 257.2L132.5 257.2L131.6 256.9L44.6 206.7L44.1 206.2L44.1 205.6L44.6 205.1L131.6 154.9L132.5 154.6L133.5 154.6L134.4 154.9Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 206.2L221.4 206.7L134.4 256.9L133.5 257.2L132.5 257.2L131.6 256.9L44.6 206.7L44.1 206.2"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 206.2L221 206.5L134 256.7L133.4 256.9L132.6 256.9L132 256.7L45 206.5L44.1 206.2"/><path class="iso-line seam" data-tone="lo" d="M216.7 205.9L133 254.2L49.3 205.9L133 157.6Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 206.2L44.1 205.6L44.6 205.1L131.6 154.9L132.5 154.6L133.5 154.6L134.4 154.9L221.4 205.1L221.9 205.6L221.9 206.2M221.9 215L221.4 215.5L134.4 265.7L133.5 266L132.5 266L131.6 265.7L44.6 215.5L44.1 215M221.9 206.2L221.9 215M44.1 206.2L44.1 215"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 205.907)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 223.125)" font-size="7" text-anchor="start">L4</text></g><g data-index="5"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 177.5L44.6 177L131.6 126.8L132.5 126.5L133.5 126.5L134.4 126.8L221.4 177L221.9 177.5L221.9 186.3L221.9 186.9L221.4 187.4L134.4 237.6L133.5 237.9L132.5 237.9L131.6 237.6L44.6 187.4L44.1 186.9L44.1 186.3Z"/><path class="iso-shade" data-shade="0" d="M221.9 186.9L221.4 187.4L221.4 178.6L221.9 178.1ZM221.4 187.4L134.4 237.6L134.4 228.8L221.4 178.6ZM134.4 237.6L133.5 237.9L133.5 229.1L134.4 228.8Z"/><path class="iso-shade" data-shade="2" d="M133.5 237.9L132.5 237.9L132.5 229.1L133.5 229.1Z"/><path class="iso-shade" data-shade="3" d="M132.5 237.9L131.6 237.6L131.6 228.8L132.5 229.1ZM131.6 237.6L44.6 187.4L44.6 178.6L131.6 228.8ZM44.6 187.4L44.1 186.9L44.1 178.1L44.6 178.6Z"/><path class="iso-top" d="M221.4 177L221.9 177.5L221.9 178.1L221.4 178.6L134.4 228.8L133.5 229.1L132.5 229.1L131.6 228.8L44.6 178.6L44.1 178.1L44.1 177.5L44.6 177L131.6 126.8L132.5 126.5L133.5 126.5L134.4 126.8Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 178.1L221.4 178.6L134.4 228.8L133.5 229.1L132.5 229.1L131.6 228.8L44.6 178.6L44.1 178.1"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 178.1L221 178.4L134 228.6L133.4 228.8L132.6 228.8L132 228.6L45 178.4L44.1 178.1"/><path class="iso-line seam" data-tone="lo" d="M216.7 177.8L133 226.1L49.3 177.8L133 129.5Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 178.1L44.1 177.5L44.6 177L131.6 126.8L132.5 126.5L133.5 126.5L134.4 126.8L221.4 177L221.9 177.5L221.9 178.1M221.9 186.9L221.4 187.4L134.4 237.6L133.5 237.9L132.5 237.9L131.6 237.6L44.6 187.4L44.1 186.9M221.9 178.1L221.9 186.9M44.1 178.1L44.1 186.9"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 177.794)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 195.013)" font-size="7" text-anchor="start">L5</text></g><g data-index="6"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 149.4L44.6 148.9L131.6 98.6L132.5 98.4L133.5 98.4L134.4 98.6L221.4 148.9L221.9 149.4L221.9 158.2L221.9 158.8L221.4 159.3L134.4 209.5L133.5 209.8L132.5 209.8L131.6 209.5L44.6 159.3L44.1 158.8L44.1 158.2Z"/><path class="iso-shade" data-shade="0" d="M221.9 158.8L221.4 159.3L221.4 150.5L221.9 150ZM221.4 159.3L134.4 209.5L134.4 200.7L221.4 150.5ZM134.4 209.5L133.5 209.8L133.5 201L134.4 200.7Z"/><path class="iso-shade" data-shade="2" d="M133.5 209.8L132.5 209.8L132.5 201L133.5 201Z"/><path class="iso-shade" data-shade="3" d="M132.5 209.8L131.6 209.5L131.6 200.7L132.5 201ZM131.6 209.5L44.6 159.3L44.6 150.5L131.6 200.7ZM44.6 159.3L44.1 158.8L44.1 150L44.6 150.5Z"/><path class="iso-top" d="M221.4 148.9L221.9 149.4L221.9 150L221.4 150.5L134.4 200.7L133.5 201L132.5 201L131.6 200.7L44.6 150.5L44.1 150L44.1 149.4L44.6 148.9L131.6 98.6L132.5 98.4L133.5 98.4L134.4 98.6Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 150L221.4 150.5L134.4 200.7L133.5 201L132.5 201L131.6 200.7L44.6 150.5L44.1 150"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 150L221 150.3L134 200.5L133.4 200.7L132.6 200.7L132 200.5L45 150.3L44.1 150"/><path class="iso-line seam" data-tone="lo" d="M216.7 149.7L133 198L49.3 149.7L133 101.4Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 150L44.1 149.4L44.6 148.9L131.6 98.6L132.5 98.4L133.5 98.4L134.4 98.6L221.4 148.9L221.9 149.4L221.9 150M221.9 158.8L221.4 159.3L134.4 209.5L133.5 209.8L132.5 209.8L131.6 209.5L44.6 159.3L44.1 158.8M221.9 150L221.9 158.8M44.1 150L44.1 158.8"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 149.682)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 166.901)" font-size="7" text-anchor="start">L6</text></g><g data-index="7"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 121.3L44.6 120.8L131.6 70.5L132.5 70.2L133.5 70.2L134.4 70.5L221.4 120.8L221.9 121.3L221.9 130.1L221.9 130.6L221.4 131.1L134.4 181.4L133.5 181.7L132.5 181.7L131.6 181.4L44.6 131.1L44.1 130.6L44.1 130.1Z"/><path class="iso-shade" data-shade="0" d="M221.9 130.6L221.4 131.1L221.4 122.4L221.9 121.9ZM221.4 131.1L134.4 181.4L134.4 172.6L221.4 122.4ZM134.4 181.4L133.5 181.7L133.5 172.9L134.4 172.6Z"/><path class="iso-shade" data-shade="2" d="M133.5 181.7L132.5 181.7L132.5 172.9L133.5 172.9Z"/><path class="iso-shade" data-shade="3" d="M132.5 181.7L131.6 181.4L131.6 172.6L132.5 172.9ZM131.6 181.4L44.6 131.1L44.6 122.4L131.6 172.6ZM44.6 131.1L44.1 130.6L44.1 121.9L44.6 122.4Z"/><path class="iso-top" d="M221.4 120.8L221.9 121.3L221.9 121.9L221.4 122.4L134.4 172.6L133.5 172.9L132.5 172.9L131.6 172.6L44.6 122.4L44.1 121.9L44.1 121.3L44.6 120.8L131.6 70.5L132.5 70.2L133.5 70.2L134.4 70.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 121.9L221.4 122.4L134.4 172.6L133.5 172.9L132.5 172.9L131.6 172.6L44.6 122.4L44.1 121.9"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 121.9L221 122.2L134 172.4L133.4 172.6L132.6 172.6L132 172.4L45 122.2L44.1 121.9"/><path class="iso-line seam" data-tone="lo" d="M216.7 121.6L133 169.9L49.3 121.6L133 73.3Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 121.9L44.1 121.3L44.6 120.8L131.6 70.5L132.5 70.2L133.5 70.2L134.4 70.5L221.4 120.8L221.9 121.3L221.9 121.9M221.9 130.6L221.4 131.1L134.4 181.4L133.5 181.7L132.5 181.7L131.6 181.4L44.6 131.1L44.1 130.6M221.9 121.9L221.9 130.6M44.1 121.9L44.1 130.6"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 121.57)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 138.789)" font-size="7" text-anchor="start">L7</text></g><g data-index="8"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 93.2L44.6 92.7L131.6 42.4L132.5 42.1L133.5 42.1L134.4 42.4L221.4 92.7L221.9 93.2L221.9 102L221.9 102.5L221.4 103L134.4 153.3L133.5 153.6L132.5 153.6L131.6 153.3L44.6 103L44.1 102.5L44.1 102Z"/><path class="iso-shade" data-shade="0" d="M221.9 102.5L221.4 103L221.4 94.2L221.9 93.7ZM221.4 103L134.4 153.3L134.4 144.5L221.4 94.2ZM134.4 153.3L133.5 153.6L133.5 144.8L134.4 144.5Z"/><path class="iso-shade" data-shade="2" d="M133.5 153.6L132.5 153.6L132.5 144.8L133.5 144.8Z"/><path class="iso-shade" data-shade="3" d="M132.5 153.6L131.6 153.3L131.6 144.5L132.5 144.8ZM131.6 153.3L44.6 103L44.6 94.2L131.6 144.5ZM44.6 103L44.1 102.5L44.1 93.7L44.6 94.2Z"/><path class="iso-top" d="M221.4 92.7L221.9 93.2L221.9 93.7L221.4 94.2L134.4 144.5L133.5 144.8L132.5 144.8L131.6 144.5L44.6 94.2L44.1 93.7L44.1 93.2L44.6 92.7L131.6 42.4L132.5 42.1L133.5 42.1L134.4 42.4Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 93.7L221.4 94.2L134.4 144.5L133.5 144.8L132.5 144.8L131.6 144.5L44.6 94.2L44.1 93.7"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 93.7L221 94.1L134 144.3L133.4 144.5L132.6 144.5L132 144.3L45 94.1L44.1 93.7"/><path class="iso-line seam" data-tone="lo" d="M216.7 93.5L133 141.8L49.3 93.5L133 45.1Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 93.7L44.1 93.2L44.6 92.7L131.6 42.4L132.5 42.1L133.5 42.1L134.4 42.4L221.4 92.7L221.9 93.2L221.9 93.7M221.9 102.5L221.4 103L134.4 153.3L133.5 153.6L132.5 153.6L131.6 153.3L44.6 103L44.1 102.5M221.9 93.7L221.9 102.5M44.1 93.7L44.1 102.5"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 93.458)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 110.677)" font-size="7" text-anchor="start">L8</text></g><g data-index="9"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 65.1L44.6 64.6L131.6 14.3L132.5 14L133.5 14L134.4 14.3L221.4 64.6L221.9 65.1L221.9 73.8L221.9 74.4L221.4 74.9L134.4 125.2L133.5 125.5L132.5 125.5L131.6 125.2L44.6 74.9L44.1 74.4L44.1 73.8Z"/><path class="iso-shade" data-shade="0" d="M221.9 74.4L221.4 74.9L221.4 66.1L221.9 65.6ZM221.4 74.9L134.4 125.2L134.4 116.4L221.4 66.1ZM134.4 125.2L133.5 125.5L133.5 116.7L134.4 116.4Z"/><path class="iso-shade" data-shade="2" d="M133.5 125.5L132.5 125.5L132.5 116.7L133.5 116.7Z"/><path class="iso-shade" data-shade="3" d="M132.5 125.5L131.6 125.2L131.6 116.4L132.5 116.7ZM131.6 125.2L44.6 74.9L44.6 66.1L131.6 116.4ZM44.6 74.9L44.1 74.4L44.1 65.6L44.6 66.1Z"/><path class="iso-top" d="M221.4 64.6L221.9 65.1L221.9 65.6L221.4 66.1L134.4 116.4L133.5 116.7L132.5 116.7L131.6 116.4L44.6 66.1L44.1 65.6L44.1 65.1L44.6 64.6L131.6 14.3L132.5 14L133.5 14L134.4 14.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 65.6L221.4 66.1L134.4 116.4L133.5 116.7L132.5 116.7L131.6 116.4L44.6 66.1L44.1 65.6"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 65.6L221 65.9L134 116.1L133.4 116.4L132.6 116.4L132 116.1L45 65.9L44.1 65.6"/><path class="iso-line seam" data-tone="lo" d="M216.7 65.3L133 113.7L49.3 65.3L133 17Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 65.6L44.1 65.1L44.6 64.6L131.6 14.3L132.5 14L133.5 14L134.4 14.3L221.4 64.6L221.9 65.1L221.9 65.6M221.9 74.4L221.4 74.9L134.4 125.2L133.5 125.5L132.5 125.5L131.6 125.2L44.6 74.9L44.1 74.4M221.9 65.6L221.9 74.4M44.1 65.6L44.1 74.4"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 65.346)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 82.564)" font-size="7" text-anchor="start">L9</text></g></svg></div>
+        <div id="schematic"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="-24 -48 308 462" role="img" aria-label="九层技术栈索引"><g class="iso-solid mini-stand"><path class="iso-fill" d="M15.3 308.4L15.8 307.8L131.5 241L132.4 240.7L133.6 240.7L134.5 241L250.2 307.8L250.7 308.4L250.7 317.2L250.7 317.8L250.2 318.4L134.5 385.1L133.6 385.4L132.4 385.4L131.5 385.1L15.8 318.4L15.3 317.8L15.3 317.2Z"/><path class="iso-shade" data-shade="0" d="M250.7 317.8L250.2 318.4L250.2 309.6L250.7 309ZM250.2 318.4L134.5 385.1L134.5 376.3L250.2 309.6Z"/><path class="iso-shade" data-shade="1" d="M134.5 385.1L133.6 385.4L133.6 376.7L134.5 376.3Z"/><path class="iso-shade" data-shade="2" d="M133.6 385.4L132.4 385.4L132.4 376.7L133.6 376.7ZM132.4 385.4L131.5 385.1L131.5 376.3L132.4 376.7Z"/><path class="iso-shade" data-shade="3" d="M131.5 385.1L15.8 318.4L15.8 309.6L131.5 376.3ZM15.8 318.4L15.3 317.8L15.3 309L15.8 309.6Z"/><path class="iso-top" d="M250.2 307.8L250.7 308.4L250.7 309L250.2 309.6L134.5 376.3L133.6 376.7L132.4 376.7L131.5 376.3L15.8 309.6L15.3 309L15.3 308.4L15.8 307.8L131.5 241L132.4 240.7L133.6 240.7L134.5 241Z"/><path class="iso-line iso-crease" data-tone="faint" d="M250.7 309L250.2 309.6L134.5 376.3L133.6 376.7L132.4 376.7L131.5 376.3L15.8 309.6L15.3 309"/><path class="iso-line iso-bevel" data-tone="faint" d="M250.7 309L249.7 309.4L134.2 376.1L133.4 376.4L132.6 376.4L131.8 376.1L16.3 309.4L15.3 309"/><path class="iso-line seam" data-tone="lo" d="M245.6 308.7L133 373.7L20.4 308.7L133 243.7Z"/><path class="iso-line iso-edge" data-tone="hi" d="M15.3 309L15.3 308.4L15.8 307.8L131.5 241L132.4 240.7L133.6 240.7L134.5 241L250.2 307.8L250.7 308.4L250.7 309M250.7 317.8L250.2 318.4L134.5 385.1L133.6 385.4L132.4 385.4L131.5 385.1L15.8 318.4L15.3 317.8M250.7 309L250.7 317.8M15.3 309L15.3 317.8"/></g><g transform="matrix(0.761 0.439 -0.761 0.439 133 256.86)"><circle class="etch" cx="-9" cy="-9" r="1.65"/><circle class="pin" cx="-9" cy="-9" r="0.66"/><circle class="etch" cx="127" cy="-9" r="1.65"/><circle class="pin" cx="127" cy="-9" r="0.66"/><circle class="etch" cx="-9" cy="127" r="1.65"/><circle class="pin" cx="-9" cy="127" r="0.66"/><circle class="etch" cx="127" cy="127" r="1.65"/><circle class="pin" cx="127" cy="127" r="0.66"/></g><g data-index="1"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 290L44.6 289.5L131.6 239.2L132.5 238.9L133.5 238.9L134.4 239.2L221.4 289.5L221.9 290L221.9 298.7L221.9 299.3L221.4 299.8L134.4 350.1L133.5 350.4L132.5 350.4L131.6 350.1L44.6 299.8L44.1 299.3L44.1 298.7Z"/><path class="iso-shade" data-shade="0" d="M221.9 299.3L221.4 299.8L221.4 291L221.9 290.5ZM221.4 299.8L134.4 350.1L134.4 341.3L221.4 291ZM134.4 350.1L133.5 350.4L133.5 341.6L134.4 341.3Z"/><path class="iso-shade" data-shade="2" d="M133.5 350.4L132.5 350.4L132.5 341.6L133.5 341.6Z"/><path class="iso-shade" data-shade="3" d="M132.5 350.4L131.6 350.1L131.6 341.3L132.5 341.6ZM131.6 350.1L44.6 299.8L44.6 291L131.6 341.3ZM44.6 299.8L44.1 299.3L44.1 290.5L44.6 291Z"/><path class="iso-top" d="M221.4 289.5L221.9 290L221.9 290.5L221.4 291L134.4 341.3L133.5 341.6L132.5 341.6L131.6 341.3L44.6 291L44.1 290.5L44.1 290L44.6 289.5L131.6 239.2L132.5 238.9L133.5 238.9L134.4 239.2Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 290.5L221.4 291L134.4 341.3L133.5 341.6L132.5 341.6L131.6 341.3L44.6 291L44.1 290.5"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 290.5L221 290.8L134 341L133.4 341.3L132.6 341.3L132 341L45 290.8L44.1 290.5"/><path class="iso-line seam" data-tone="lo" d="M216.7 290.2L133 338.6L49.3 290.2L133 241.9Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 290.5L44.1 290L44.6 289.5L131.6 239.2L132.5 238.9L133.5 238.9L134.4 239.2L221.4 289.5L221.9 290L221.9 290.5M221.9 299.3L221.4 299.8L134.4 350.1L133.5 350.4L132.5 350.4L131.6 350.1L44.6 299.8L44.1 299.3M221.9 290.5L221.9 299.3M44.1 290.5L44.1 299.3"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 290.243)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 307.462)" font-size="7" text-anchor="start">L1</text></g><g data-index="2"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 261.8L44.6 261.3L131.6 211.1L132.5 210.8L133.5 210.8L134.4 211.1L221.4 261.3L221.9 261.8L221.9 270.6L221.9 271.2L221.4 271.7L134.4 322L133.5 322.2L132.5 322.2L131.6 322L44.6 271.7L44.1 271.2L44.1 270.6Z"/><path class="iso-shade" data-shade="0" d="M221.9 271.2L221.4 271.7L221.4 262.9L221.9 262.4ZM221.4 271.7L134.4 322L134.4 313.2L221.4 262.9ZM134.4 322L133.5 322.2L133.5 313.5L134.4 313.2Z"/><path class="iso-shade" data-shade="2" d="M133.5 322.2L132.5 322.2L132.5 313.5L133.5 313.5Z"/><path class="iso-shade" data-shade="3" d="M132.5 322.2L131.6 322L131.6 313.2L132.5 313.5ZM131.6 322L44.6 271.7L44.6 262.9L131.6 313.2ZM44.6 271.7L44.1 271.2L44.1 262.4L44.6 262.9Z"/><path class="iso-top" d="M221.4 261.3L221.9 261.8L221.9 262.4L221.4 262.9L134.4 313.2L133.5 313.5L132.5 313.5L131.6 313.2L44.6 262.9L44.1 262.4L44.1 261.8L44.6 261.3L131.6 211.1L132.5 210.8L133.5 210.8L134.4 211.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 262.4L221.4 262.9L134.4 313.2L133.5 313.5L132.5 313.5L131.6 313.2L44.6 262.9L44.1 262.4"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 262.4L221 262.7L134 312.9L133.4 313.2L132.6 313.2L132 312.9L45 262.7L44.1 262.4"/><path class="iso-line seam" data-tone="lo" d="M216.7 262.1L133 310.4L49.3 262.1L133 213.8Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 262.4L44.1 261.8L44.6 261.3L131.6 211.1L132.5 210.8L133.5 210.8L134.4 211.1L221.4 261.3L221.9 261.8L221.9 262.4M221.9 271.2L221.4 271.7L134.4 322L133.5 322.2L132.5 322.2L131.6 322L44.6 271.7L44.1 271.2M221.9 262.4L221.9 271.2M44.1 262.4L44.1 271.2"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 262.131)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 279.35)" font-size="7" text-anchor="start">L2</text></g><g data-index="3"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 233.7L44.6 233.2L131.6 183L132.5 182.7L133.5 182.7L134.4 183L221.4 233.2L221.9 233.7L221.9 242.5L221.9 243.1L221.4 243.6L134.4 293.8L133.5 294.1L132.5 294.1L131.6 293.8L44.6 243.6L44.1 243.1L44.1 242.5Z"/><path class="iso-shade" data-shade="0" d="M221.9 243.1L221.4 243.6L221.4 234.8L221.9 234.3ZM221.4 243.6L134.4 293.8L134.4 285.1L221.4 234.8ZM134.4 293.8L133.5 294.1L133.5 285.3L134.4 285.1Z"/><path class="iso-shade" data-shade="2" d="M133.5 294.1L132.5 294.1L132.5 285.3L133.5 285.3Z"/><path class="iso-shade" data-shade="3" d="M132.5 294.1L131.6 293.8L131.6 285.1L132.5 285.3ZM131.6 293.8L44.6 243.6L44.6 234.8L131.6 285.1ZM44.6 243.6L44.1 243.1L44.1 234.3L44.6 234.8Z"/><path class="iso-top" d="M221.4 233.2L221.9 233.7L221.9 234.3L221.4 234.8L134.4 285.1L133.5 285.3L132.5 285.3L131.6 285.1L44.6 234.8L44.1 234.3L44.1 233.7L44.6 233.2L131.6 183L132.5 182.7L133.5 182.7L134.4 183Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 234.3L221.4 234.8L134.4 285.1L133.5 285.3L132.5 285.3L131.6 285.1L44.6 234.8L44.1 234.3"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 234.3L221 234.6L134 284.8L133.4 285L132.6 285L132 284.8L45 234.6L44.1 234.3"/><path class="iso-line seam" data-tone="lo" d="M216.7 234L133 282.3L49.3 234L133 185.7Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 234.3L44.1 233.7L44.6 233.2L131.6 183L132.5 182.7L133.5 182.7L134.4 183L221.4 233.2L221.9 233.7L221.9 234.3M221.9 243.1L221.4 243.6L134.4 293.8L133.5 294.1L132.5 294.1L131.6 293.8L44.6 243.6L44.1 243.1M221.9 234.3L221.9 243.1M44.1 234.3L44.1 243.1"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 234.019)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 251.237)" font-size="7" text-anchor="start">L3</text></g><g data-index="4"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 205.6L44.6 205.1L131.6 154.9L132.5 154.6L133.5 154.6L134.4 154.9L221.4 205.1L221.9 205.6L221.9 214.4L221.9 215L221.4 215.5L134.4 265.7L133.5 266L132.5 266L131.6 265.7L44.6 215.5L44.1 215L44.1 214.4Z"/><path class="iso-shade" data-shade="0" d="M221.9 215L221.4 215.5L221.4 206.7L221.9 206.2ZM221.4 215.5L134.4 265.7L134.4 256.9L221.4 206.7ZM134.4 265.7L133.5 266L133.5 257.2L134.4 256.9Z"/><path class="iso-shade" data-shade="2" d="M133.5 266L132.5 266L132.5 257.2L133.5 257.2Z"/><path class="iso-shade" data-shade="3" d="M132.5 266L131.6 265.7L131.6 256.9L132.5 257.2ZM131.6 265.7L44.6 215.5L44.6 206.7L131.6 256.9ZM44.6 215.5L44.1 215L44.1 206.2L44.6 206.7Z"/><path class="iso-top" d="M221.4 205.1L221.9 205.6L221.9 206.2L221.4 206.7L134.4 256.9L133.5 257.2L132.5 257.2L131.6 256.9L44.6 206.7L44.1 206.2L44.1 205.6L44.6 205.1L131.6 154.9L132.5 154.6L133.5 154.6L134.4 154.9Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 206.2L221.4 206.7L134.4 256.9L133.5 257.2L132.5 257.2L131.6 256.9L44.6 206.7L44.1 206.2"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 206.2L221 206.5L134 256.7L133.4 256.9L132.6 256.9L132 256.7L45 206.5L44.1 206.2"/><path class="iso-line seam" data-tone="lo" d="M216.7 205.9L133 254.2L49.3 205.9L133 157.6Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 206.2L44.1 205.6L44.6 205.1L131.6 154.9L132.5 154.6L133.5 154.6L134.4 154.9L221.4 205.1L221.9 205.6L221.9 206.2M221.9 215L221.4 215.5L134.4 265.7L133.5 266L132.5 266L131.6 265.7L44.6 215.5L44.1 215M221.9 206.2L221.9 215M44.1 206.2L44.1 215"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 205.907)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 223.125)" font-size="7" text-anchor="start">L4</text></g><g data-index="5"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 177.5L44.6 177L131.6 126.8L132.5 126.5L133.5 126.5L134.4 126.8L221.4 177L221.9 177.5L221.9 186.3L221.9 186.9L221.4 187.4L134.4 237.6L133.5 237.9L132.5 237.9L131.6 237.6L44.6 187.4L44.1 186.9L44.1 186.3Z"/><path class="iso-shade" data-shade="0" d="M221.9 186.9L221.4 187.4L221.4 178.6L221.9 178.1ZM221.4 187.4L134.4 237.6L134.4 228.8L221.4 178.6ZM134.4 237.6L133.5 237.9L133.5 229.1L134.4 228.8Z"/><path class="iso-shade" data-shade="2" d="M133.5 237.9L132.5 237.9L132.5 229.1L133.5 229.1Z"/><path class="iso-shade" data-shade="3" d="M132.5 237.9L131.6 237.6L131.6 228.8L132.5 229.1ZM131.6 237.6L44.6 187.4L44.6 178.6L131.6 228.8ZM44.6 187.4L44.1 186.9L44.1 178.1L44.6 178.6Z"/><path class="iso-top" d="M221.4 177L221.9 177.5L221.9 178.1L221.4 178.6L134.4 228.8L133.5 229.1L132.5 229.1L131.6 228.8L44.6 178.6L44.1 178.1L44.1 177.5L44.6 177L131.6 126.8L132.5 126.5L133.5 126.5L134.4 126.8Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 178.1L221.4 178.6L134.4 228.8L133.5 229.1L132.5 229.1L131.6 228.8L44.6 178.6L44.1 178.1"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 178.1L221 178.4L134 228.6L133.4 228.8L132.6 228.8L132 228.6L45 178.4L44.1 178.1"/><path class="iso-line seam" data-tone="lo" d="M216.7 177.8L133 226.1L49.3 177.8L133 129.5Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 178.1L44.1 177.5L44.6 177L131.6 126.8L132.5 126.5L133.5 126.5L134.4 126.8L221.4 177L221.9 177.5L221.9 178.1M221.9 186.9L221.4 187.4L134.4 237.6L133.5 237.9L132.5 237.9L131.6 237.6L44.6 187.4L44.1 186.9M221.9 178.1L221.9 186.9M44.1 178.1L44.1 186.9"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 177.794)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 195.013)" font-size="7" text-anchor="start">L5</text></g><g data-index="6"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 149.4L44.6 148.9L131.6 98.6L132.5 98.4L133.5 98.4L134.4 98.6L221.4 148.9L221.9 149.4L221.9 158.2L221.9 158.8L221.4 159.3L134.4 209.5L133.5 209.8L132.5 209.8L131.6 209.5L44.6 159.3L44.1 158.8L44.1 158.2Z"/><path class="iso-shade" data-shade="0" d="M221.9 158.8L221.4 159.3L221.4 150.5L221.9 150ZM221.4 159.3L134.4 209.5L134.4 200.7L221.4 150.5ZM134.4 209.5L133.5 209.8L133.5 201L134.4 200.7Z"/><path class="iso-shade" data-shade="2" d="M133.5 209.8L132.5 209.8L132.5 201L133.5 201Z"/><path class="iso-shade" data-shade="3" d="M132.5 209.8L131.6 209.5L131.6 200.7L132.5 201ZM131.6 209.5L44.6 159.3L44.6 150.5L131.6 200.7ZM44.6 159.3L44.1 158.8L44.1 150L44.6 150.5Z"/><path class="iso-top" d="M221.4 148.9L221.9 149.4L221.9 150L221.4 150.5L134.4 200.7L133.5 201L132.5 201L131.6 200.7L44.6 150.5L44.1 150L44.1 149.4L44.6 148.9L131.6 98.6L132.5 98.4L133.5 98.4L134.4 98.6Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 150L221.4 150.5L134.4 200.7L133.5 201L132.5 201L131.6 200.7L44.6 150.5L44.1 150"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 150L221 150.3L134 200.5L133.4 200.7L132.6 200.7L132 200.5L45 150.3L44.1 150"/><path class="iso-line seam" data-tone="lo" d="M216.7 149.7L133 198L49.3 149.7L133 101.4Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 150L44.1 149.4L44.6 148.9L131.6 98.6L132.5 98.4L133.5 98.4L134.4 98.6L221.4 148.9L221.9 149.4L221.9 150M221.9 158.8L221.4 159.3L134.4 209.5L133.5 209.8L132.5 209.8L131.6 209.5L44.6 159.3L44.1 158.8M221.9 150L221.9 158.8M44.1 150L44.1 158.8"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 149.682)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 166.901)" font-size="7" text-anchor="start">L6</text></g><g data-index="7"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 121.3L44.6 120.8L131.6 70.5L132.5 70.2L133.5 70.2L134.4 70.5L221.4 120.8L221.9 121.3L221.9 130.1L221.9 130.6L221.4 131.1L134.4 181.4L133.5 181.7L132.5 181.7L131.6 181.4L44.6 131.1L44.1 130.6L44.1 130.1Z"/><path class="iso-shade" data-shade="0" d="M221.9 130.6L221.4 131.1L221.4 122.4L221.9 121.9ZM221.4 131.1L134.4 181.4L134.4 172.6L221.4 122.4ZM134.4 181.4L133.5 181.7L133.5 172.9L134.4 172.6Z"/><path class="iso-shade" data-shade="2" d="M133.5 181.7L132.5 181.7L132.5 172.9L133.5 172.9Z"/><path class="iso-shade" data-shade="3" d="M132.5 181.7L131.6 181.4L131.6 172.6L132.5 172.9ZM131.6 181.4L44.6 131.1L44.6 122.4L131.6 172.6ZM44.6 131.1L44.1 130.6L44.1 121.9L44.6 122.4Z"/><path class="iso-top" d="M221.4 120.8L221.9 121.3L221.9 121.9L221.4 122.4L134.4 172.6L133.5 172.9L132.5 172.9L131.6 172.6L44.6 122.4L44.1 121.9L44.1 121.3L44.6 120.8L131.6 70.5L132.5 70.2L133.5 70.2L134.4 70.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 121.9L221.4 122.4L134.4 172.6L133.5 172.9L132.5 172.9L131.6 172.6L44.6 122.4L44.1 121.9"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 121.9L221 122.2L134 172.4L133.4 172.6L132.6 172.6L132 172.4L45 122.2L44.1 121.9"/><path class="iso-line seam" data-tone="lo" d="M216.7 121.6L133 169.9L49.3 121.6L133 73.3Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 121.9L44.1 121.3L44.6 120.8L131.6 70.5L132.5 70.2L133.5 70.2L134.4 70.5L221.4 120.8L221.9 121.3L221.9 121.9M221.9 130.6L221.4 131.1L134.4 181.4L133.5 181.7L132.5 181.7L131.6 181.4L44.6 131.1L44.1 130.6M221.9 121.9L221.9 130.6M44.1 121.9L44.1 130.6"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 121.57)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 138.789)" font-size="7" text-anchor="start">L7</text></g><g data-index="8"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 93.2L44.6 92.7L131.6 42.4L132.5 42.1L133.5 42.1L134.4 42.4L221.4 92.7L221.9 93.2L221.9 102L221.9 102.5L221.4 103L134.4 153.3L133.5 153.6L132.5 153.6L131.6 153.3L44.6 103L44.1 102.5L44.1 102Z"/><path class="iso-shade" data-shade="0" d="M221.9 102.5L221.4 103L221.4 94.2L221.9 93.7ZM221.4 103L134.4 153.3L134.4 144.5L221.4 94.2ZM134.4 153.3L133.5 153.6L133.5 144.8L134.4 144.5Z"/><path class="iso-shade" data-shade="2" d="M133.5 153.6L132.5 153.6L132.5 144.8L133.5 144.8Z"/><path class="iso-shade" data-shade="3" d="M132.5 153.6L131.6 153.3L131.6 144.5L132.5 144.8ZM131.6 153.3L44.6 103L44.6 94.2L131.6 144.5ZM44.6 103L44.1 102.5L44.1 93.7L44.6 94.2Z"/><path class="iso-top" d="M221.4 92.7L221.9 93.2L221.9 93.7L221.4 94.2L134.4 144.5L133.5 144.8L132.5 144.8L131.6 144.5L44.6 94.2L44.1 93.7L44.1 93.2L44.6 92.7L131.6 42.4L132.5 42.1L133.5 42.1L134.4 42.4Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 93.7L221.4 94.2L134.4 144.5L133.5 144.8L132.5 144.8L131.6 144.5L44.6 94.2L44.1 93.7"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 93.7L221 94.1L134 144.3L133.4 144.5L132.6 144.5L132 144.3L45 94.1L44.1 93.7"/><path class="iso-line seam" data-tone="lo" d="M216.7 93.5L133 141.8L49.3 93.5L133 45.1Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 93.7L44.1 93.2L44.6 92.7L131.6 42.4L132.5 42.1L133.5 42.1L134.4 42.4L221.4 92.7L221.9 93.2L221.9 93.7M221.9 102.5L221.4 103L134.4 153.3L133.5 153.6L132.5 153.6L131.6 153.3L44.6 103L44.1 102.5M221.9 93.7L221.9 102.5M44.1 93.7L44.1 102.5"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 93.458)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 110.677)" font-size="7" text-anchor="start">L8</text></g><g data-index="9"><g class="iso-solid mini-plane"><path class="iso-fill" d="M44.1 65.1L44.6 64.6L131.6 14.3L132.5 14L133.5 14L134.4 14.3L221.4 64.6L221.9 65.1L221.9 73.8L221.9 74.4L221.4 74.9L134.4 125.2L133.5 125.5L132.5 125.5L131.6 125.2L44.6 74.9L44.1 74.4L44.1 73.8Z"/><path class="iso-shade" data-shade="0" d="M221.9 74.4L221.4 74.9L221.4 66.1L221.9 65.6ZM221.4 74.9L134.4 125.2L134.4 116.4L221.4 66.1ZM134.4 125.2L133.5 125.5L133.5 116.7L134.4 116.4Z"/><path class="iso-shade" data-shade="2" d="M133.5 125.5L132.5 125.5L132.5 116.7L133.5 116.7Z"/><path class="iso-shade" data-shade="3" d="M132.5 125.5L131.6 125.2L131.6 116.4L132.5 116.7ZM131.6 125.2L44.6 74.9L44.6 66.1L131.6 116.4ZM44.6 74.9L44.1 74.4L44.1 65.6L44.6 66.1Z"/><path class="iso-top" d="M221.4 64.6L221.9 65.1L221.9 65.6L221.4 66.1L134.4 116.4L133.5 116.7L132.5 116.7L131.6 116.4L44.6 66.1L44.1 65.6L44.1 65.1L44.6 64.6L131.6 14.3L132.5 14L133.5 14L134.4 14.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M221.9 65.6L221.4 66.1L134.4 116.4L133.5 116.7L132.5 116.7L131.6 116.4L44.6 66.1L44.1 65.6"/><path class="iso-line iso-bevel" data-tone="faint" d="M221.9 65.6L221 65.9L134 116.1L133.4 116.4L132.6 116.4L132 116.1L45 65.9L44.1 65.6"/><path class="iso-line seam" data-tone="lo" d="M216.7 65.3L133 113.7L49.3 65.3L133 17Z"/><path class="iso-line iso-edge" data-tone="hi" d="M44.1 65.6L44.1 65.1L44.6 64.6L131.6 14.3L132.5 14L133.5 14L134.4 14.3L221.4 64.6L221.9 65.1L221.9 65.6M221.9 74.4L221.4 74.9L134.4 125.2L133.5 125.5L132.5 125.5L131.6 125.2L44.6 74.9L44.1 74.4M221.9 65.6L221.9 74.4M44.1 65.6L44.1 74.4"/></g><g transform="matrix(0.761 0.439 0 0.879 43.225 65.346)"><circle class="pin" cx="11" cy="5" r="1.35"/><circle class="pin" cx="16" cy="5" r="1.35"/><circle class="pin" cx="21" cy="5" r="1.35"/></g><text class="iso-face-text" data-tone="mid" transform="matrix(0.761 -0.439 0 0.879 196.908 82.564)" font-size="7" text-anchor="start">L9</text></g></svg></div>
         <div id="markers" role="group" aria-label="选择技术层"></div>
         <div class="drawing iso-plate">
           <svg id="stack" tabindex="0" aria-describedby="hint" xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 640 650" role="img" aria-label="AI 基础设施的逻辑分层与跨层观测"><defs>
@@ -1016,7 +1207,7 @@ dialog[open]{animation:dialogIn .22s var(--ease-out)}
   <stop stop-color="#ffffff" stop-opacity=".97"/><stop offset=".55" stop-color="#f4f6fa" stop-opacity=".86"/><stop offset="1" stop-color="#e5e9f0" stop-opacity=".72"/>
  </linearGradient>
  <linearGradient id="focus" x1=".1" y1=".95" x2=".95" y2=".05">
-  <stop stop-color="#f6f3ff" stop-opacity=".98"/><stop offset=".52" stop-color="#e5dcff" stop-opacity=".95"/><stop offset="1" stop-color="#d2c4ff" stop-opacity=".9"/>
+  <stop stop-color="#ffffff" stop-opacity=".99"/><stop offset=".58" stop-color="#f8f9fb" stop-opacity=".95"/><stop offset="1" stop-color="#eef0f5" stop-opacity=".9"/>
  </linearGradient>
  <linearGradient id="night" x1=".08" y1=".82" x2=".95" y2=".15"><stop stop-color="#1d2029" stop-opacity=".95"/><stop offset=".6" stop-color="#13151c" stop-opacity=".88"/><stop offset="1" stop-color="#0b0d12" stop-opacity=".78"/></linearGradient>
  <linearGradient id="silicon" x1=".05" y1=".1" x2=".85" y2=".9"><stop stop-color="#4e525d"/><stop offset=".5" stop-color="#2e313a"/><stop offset="1" stop-color="#1a1c22"/></linearGradient>
@@ -1029,20 +1220,19 @@ dialog[open]{animation:dialogIn .22s var(--ease-out)}
         <svg id="leader" aria-hidden="true"><path/><circle r="3.2"/></svg>
         <span id="hint">点击或水平拖动选层。聚焦图谱后用上下键切换层级。</span>
       </div>
-      <aside id="inspector" aria-label="当前层实验"></aside>
+      <aside id="inspector" aria-label="当前层说明"></aside>
     </div>
-    <div id="transport"></div>
-    <div id="modes" role="group" aria-label="运行链路"></div>
     <nav id="timeline" aria-label="历年专题">
       <a href="#l4"><b>2023</b>模型规模与训练算力</a>
       <a href="#l6"><b>2024</b>量化与推理成本</a>
       <a href="#l5"><b>2025</b>推理能力与 GRPO</a>
-      <button data-mode="focus"><b>2026</b>PD 分离与 Agent 运行时</button>
+      <a href="#l7"><b>2026</b>PD 分离与 Agent 运行时</a>
     </nav>
   </section>
   <div id="book">
     <aside class="rail" id="rail" aria-label="本书目录"></aside>
     <div class="pages">
+      <section id="overview" class="overview-sec"></section>
       <div id="chapters"></div>
       <section id="lexicon" class="library"></section>
       <section id="bibliography" class="library"></section>
@@ -1303,7 +1493,7 @@ const baseState={
 };
 const S=JSON.parse(JSON.stringify(baseState));
 const book={};
-let selected=6,mode='all',pointer=0,playing=null;
+let selected=1,mode='all',pointer=0,playing=null;
 
 // The parallel reference view keeps the original topic index.
 const topics=[null,
@@ -1337,6 +1527,208 @@ papers.push(
  [[5],'Direct Preference Optimization · Rafailov 等，2023','https://arxiv.org/abs/2305.18290','从成对偏好学习策略，理解偏好优化与对同一任务采样评分的区别。']
 );
 
+
+// Comprehensive beginner-friendly layer guides: definition, everyday analogy, foundational concepts, and inter-layer relationships (L1–L9).
+const layerGuide=[null,
+{
+ headline:'计算芯片：AI 系统的物理算力与显存底座',
+ summary:'所有大模型的训练和回答，最终都是芯片上亿万次“乘法和加法”。这一层决定了整个 AI 系统的物理速度上限、单卡能装多大的模型，以及每一度电换来多少智能。',
+ analogy:'AI 世界的“超级厨房与灶台”',
+ analogyDetail:'<strong>算力（FLOPS）</strong>像厨师切菜炒菜的手速，<strong>显存容量（VRAM）</strong>像案板有多大能摆多少食材，<strong>显存带宽（HBM）</strong>则是从冰箱往灶台端菜的传送带速度——灶台再快，端菜慢了厨师也得干等。',
+ heroConcepts:[
+  ['为什么用 GPU 不用 CPU？','CPU 像少数全能博士，擅长复杂串行逻辑；GPU 像成千上万名并行流水线工人，天生适合大模型海量的矩阵乘法。'],
+  ['算力 × 显存 × 带宽','选卡不能只看算力峰值：装不下模型（容量不够）跑不起来，数据搬得慢（带宽不够）算力也会大量空转。'],
+  ['数值精度（BF16 / FP8 / FP4）','用更少的比特表示数字，既能让显存装下更大的模型，也能把搬运和计算速度直接翻倍。']
+ ],
+ concepts:[
+  ['为什么 AI 离不开 GPU？','传统 CPU 核心少、单核强，擅长处理分支复杂的日常程序；而大模型的核心运算是<strong>大规模矩阵乘法</strong>，每个数字的计算高度重复且互不依赖。GPU（如 NVIDIA H100/B200）内置成千上万个计算核心与专用的 <strong>Tensor Core（张量核心）</strong>，能在一个时钟周期内并行算完一整块矩阵，效率比 CPU 高出数十上百倍。'],
+  ['算力、显存容量与显存带宽','评估一张 AI 芯片有三个硬指标：<strong>算力（TFLOP/s）</strong>决定每秒最多能算多少次；<strong>显存容量（GB）</strong>决定能放下多大参数量的模型和历史对话；<strong>显存带宽（TB/s，如 HBM3e）</strong>决定每秒能把多少权重从显存搬进计算核心。很多时候模型回复慢，不是算力不够，而是带宽卡住了脖子。'],
+  ['什么是数值精度（BF16 / FP8 / FP4）？','模型的权重本质上是一堆小数。传统科学计算用 32 位浮点数（FP32），AI 发现用 <strong>BF16（16 位）</strong>甚至 <strong>FP8（8 位）、FP4（4 位）</strong>表示权重几乎不损失智商，却能让显存占用减半再减半、搬运速度成倍提升，这就是“低精度计算与量化”的底层原理。'],
+  ['主流芯片生态：GPU / TPU / ASIC','目前三大阵营并存：<strong>NVIDIA GPU</strong> 凭借成熟生态占据绝对主流；<strong>Google TPU</strong> 是专为张量计算打造的定制芯片，擅长大规模集群互联；此外还有面向极致低延迟推理的 <strong>SRAM ASIC（如 Groq）</strong> 与各家云厂商自研芯片，按成本与延迟分化出不同梯队。']
+ ],
+ rel:{
+  up:{layers:[],label:'物理底座 · 最底层',text:'直接建立在半导体制造工艺、供电散热与机房基础设施之上，是整个九层技术栈的<strong>能量与算力源头</strong>。'},
+  mid:'把电力转化为高吞吐的张量运算能力与高带宽显存空间，决定了上层一切软件算法不可逾越的物理天花板。',
+  down:{layers:[2,4,6],label:'支撑上层 · L2 / L4 / L6',text:'向上为 <strong>L2 算子与集群</strong>提供硬件指令与片上缓存；其显存与带宽边界直接制约 <strong>L4 预训练</strong>的并行切分与 <strong>L6 推理服务</strong>的并发吞吐。'}
+ }
+},
+{
+ headline:'算子与集群：把成千上万张芯片拧成一台超级计算机',
+ summary:'单张芯片再强也装不下万亿参数模型。这一层一方面写“极致压榨单卡性能”的底层算子，另一方面靠高速网络把成千上万张卡连成一张网，协同计算且不怕单卡宕机。',
+ analogy:'把几千个厨房连成“统一调度的中央工厂”',
+ analogyDetail:'<strong>算子（Kernel）</strong>是每道菜最省时间的操作手法，<strong>高速互联（NVLink / RDMA）</strong>是厨房之间的传送轨道，<strong>集群调度与容错</strong>确保某台灶具坏了整条产线依然不停工。',
+ heroConcepts:[
+  ['算子（Kernel）与融合','把模型里的数学公式翻译成 GPU 能懂的机器指令；通过“算子融合”减少反复读写显存，把速度提上去。'],
+  ['机内 NVLink vs 跨机 RDMA','同一台服务器里的 8 张卡用超高速 NVLink 直连；跨服务器则靠 InfiniBand / RoCE 高速网卡绕过 CPU 直接互传显存。'],
+  ['集合通信与集群容错','多张卡分工算完后要靠 AllReduce / AlltoAll 汇总结果；万卡集群天天有故障，靠异步快照保住有效产出（Goodput）。']
+ ],
+ concepts:[
+  ['什么是算子（Kernel）与 CUDA / Triton？','AI 模型由加减乘除、矩阵乘、注意力（Attention）等基础运算拼成，每一个具体执行单元就叫<strong>算子</strong>。<strong>CUDA</strong> 是直接指挥 NVIDIA GPU 的底层编程语言，性能极致但难写；<strong>Triton / TileLang</strong> 则让工程师用更简洁的“分块”方式写出媲美手写 CUDA 的高速算子。'],
+  ['算子融合与 FlashAttention 的本质','GPU 芯片内部有一块极小但极快的 <strong>SRAM（片上缓存）</strong>，比外部 HBM 显存快 20 倍以上。传统做法每算一步就把中间结果写回 HBM 再读出来，白白浪费时间。<strong>算子融合</strong>（典型代表 <strong>FlashAttention</strong>）把数据切小块留在片上一次性算完，既省下巨量显存又大幅提速。'],
+  ['多卡互联：机内 NVLink 与跨机 RDMA','单机通常装 8 张 GPU，彼此通过 <strong>NVLink / NVSwitch</strong> 互联，带宽高达数百至 1.8 TB/s；当任务扩展到几百台服务器时，则通过 <strong>RDMA（InfiniBand 或 RoCE）</strong> 网卡让不同机器的 GPU 显存直接对话，尽量减少跨机通信拖慢计算。'],
+  ['集合通信（NCCL）与集群容错（Goodput）','多卡协作需要标准的通信原语：<strong>AllReduce</strong> 让所有卡把各自算出的梯度汇总求平均，<strong>AlltoAll</strong> 则像邮局一样把不同数据精准发给不同目标卡（MoE 专家必备）。同时万卡规模下硬件故障是常态，靠 <strong>Ray / Slurm / Kubernetes</strong> 调度与<strong>异步快照</strong>把故障恢复压到分钟级，守住有效算力 <strong>Goodput</strong>。']
+ ],
+ rel:{
+  up:{layers:[1],label:'依赖下层 · L1 计算芯片',text:'直接面向 <strong>L1 芯片</strong>的物理架构（Tensor Core、SRAM 容量、HBM 带宽、NVLink 拓扑）进行深度定制与性能压榨。'},
+  mid:'把分散的裸芯片抽象成高性能、可弹性扩缩的“统一算力集群”，在单卡极致算子与多卡低延迟通信之间寻找最优平衡。',
+  down:{layers:[4,6],label:'赋能上层 · L4 预训练 & L6 推理',text:'为 <strong>L4 预训练</strong>提供多卡分布式通信底座（NCCL）和容错保障，为 <strong>L6 推理服务</strong>提供 FlashAttention 等极速推理算子。'}
+ }
+},
+{
+ headline:'数据工程：决定模型上限的“燃料精炼厂”',
+ summary:'大模型不是凭空变聪明的，它吃进什么数据，就会长成什么样子。数据工程负责从海量杂乱的互联网文本、代码和真实交互中，去重、清洗、筛选与配比出高纯度“黄金燃料”。',
+ analogy:'给米其林主厨准备的“洗菜、挑拣与配料车间”',
+ analogyDetail:'垃圾进、垃圾出（Garbage In, Garbage Out）。把发霉重复的菜叶剔掉、按营养比例搭配好食材，远比盲目加大火力（加卡硬训）更能决定最终菜品的水准。',
+ heroConcepts:[
+  ['分词器（Tokenizer）与 Token','模型不直接认汉字或英文单词，而是先把文本切成叫 Token 的编号碎片，这也是大模型计费和长度计算的最小单位。'],
+  ['去重与质量过滤','互联网充斥着广告、乱码和抄袭复制，靠哈希去重与质量打分过滤，往往 100 份原始语料里只留下最精华的 1%–10%。'],
+  ['防污染与交互轨迹回流','必须严防“考题泄露进训练集”（数据污染）；如今真实 Agent 修复代码、操作工具的成功轨迹，正成为最稀缺的新燃料。']
+ ],
+ concepts:[
+  ['什么是 Token 与分词器（Tokenizer）？','计算机只认数字。<strong>Tokenizer（分词器）</strong>就像一本词典，把自然语言、代码切分成一个个高频词根或字符块，称为 <strong>Token</strong>（中文一般 1–2 个字约 1 Token，英文约 0.75 个词为 1 Token），再映射成整数编号喂给模型。分词效率越高，模型读同样文章消耗的算力越少。'],
+  ['去重与质量清洗：为什么留存率不到 10%？','原始网页数据里充满重复转发、SEO 垃圾页和低质文本。如果模型反复背诵重复内容，不仅浪费算力还会变得死记硬背。数据流水线会先用 <strong>精确哈希 + MinHash / LSH</strong> 剔除近重复文档，再用质量分类器打分（如 FineWeb-Edu 专挑有教学价值的知识内容），宁缺毋滥。'],
+  ['数据配比与“退火”（Annealing）','训练模型就像安排课表：通用网页、百科、代码、数学、多模态图文各占多少比例，直接决定模型偏科与否。现代训练普遍采用<strong>课程学习与末期退火</strong>——在训练最后 10% 阶段，突然大幅提高高质量代码、逻辑推理和合成题目的比例，能让模型智商实现跃升。'],
+  ['数据污染与 2026 交互轨迹飞轮','如果测试集考题不小心混进了训练语料（<strong>数据污染</strong>），模型只是“背过答案”，分数虚高却一上线就露馅。因此必须先隔离评测集再清洗。同时静态网页已近枯竭，把 <strong>L9 线上验证通过的真实 Agent 操作轨迹</strong>脱敏复验后回流，正在成为持续进化的核心壁垒。']
+ ],
+ rel:{
+  up:{layers:[9],label:'数据来源 · 外部语料 & L9 线上回流',text:'一边接入公开网页、代码库、多模态与合成数据，另一边承接 <strong>L9 观测评估</strong>筛选出的脱敏、可复验的真实交互轨迹。'},
+  mid:'通过去重、质量打分、安全脱敏、污染隔离与课程配比，把杂乱原始数据精炼成高信息密度、可追溯的训练集。',
+  down:{layers:[4,5],label:'赋能上层 · L4 预训练 & L5 后训练',text:'向 <strong>L4 预训练</strong>输送万亿级高纯度基础语料，向 <strong>L5 后训练</strong>输送高质量示范指令、偏好对与可验证的推理任务题库。'}
+ }
+},
+{
+ headline:'预训练：让模型通读人类知识，习得世界规律',
+ summary:'预训练是把“白纸一张的神经网络”变成“博学基础模型”的核心锻造阶段。它让模型在数万张卡上连续数月做一件事——“预测下一个字”，从而把语言、代码与常识压缩进权重里。',
+ analogy:'通读整座人类图书馆的“十年寒窗”',
+ analogyDetail:'预训练不做具体岗位培训，而是通过海量阅读建立世界模型与底层常识。这一步最烧钱、最吃显存，需要把一个庞大模型拆开塞进成百上千张卡里同步学习。',
+ heroConcepts:[
+  ['核心原理：预测下一个 Token','给模型看半句话让它猜下一个词，猜错了就通过反向传播微调参数——做上万亿次后，它就学会了语法、逻辑与编程。'],
+  ['训练为何比推理吃显存得多？','推理只需存权重；训练还要额外存梯度和优化器状态，静态显存直接暴涨到约 16 字节/参数（70B 模型超 1,100 GB）。'],
+  ['分布式并行全家桶（3D+ 并行）','单卡装不下就拆：按样本拆（DP/ZeRO）、按矩阵拆（TP）、按层拆（PP）、按长度拆（CP）、按专家拆（EP）。']
+ ],
+ concepts:[
+  ['预训练到底在学什么？','目前主流大语言模型（Transformer 架构）的预训练目标出奇简单：<strong>Next-Token Prediction（预测下一个 Token）</strong>。模型读取一段文本的前文，输出下一个词的概率分布，对比真实答案算出误差（Loss），再通过<strong>反向传播</strong>微调数百亿个权重参数。量变引发质变，模型由此涌现出翻译、总结、写代码的能力。'],
+  ['为什么训练比推理吃显存得多？','推理时只需把模型权重（BF16 约 2 字节/参数）放进显存；但训练时每次更新参数，必须同时保存<strong>权重 + 梯度 + 优化器状态（FP32 主权重与 Adam 动量/方差）</strong>，合计约 <strong>16 字节/参数</strong>，再叠加上下文激活值。一个 70B 模型光静态状态就要 1,120 GB，单张 80GB/180GB 显卡根本装不下。'],
+  ['把大模型拆进万卡：并行策略全家桶','为了装下并加速训练，工程师发明了多种切分维度：<strong>DP（数据并行）</strong>每卡读不同数据；<strong>ZeRO / FSDP</strong> 把参数状态分片平摊到各卡；<strong>TP（张量并行）</strong>把单层矩阵切开（需机内 NVLink）；<strong>PP（流水线并行）</strong>把不同层分给不同机器；<strong>CP（上下文并行）</strong>切分超长文章；<strong>EP（专家并行）</strong>则专为 <strong>MoE（混合专家）</strong>模型分摊不同专家。'],
+  ['怎么看训练健不健康：Loss 与 MFU','工程团队每天紧盯两个指标：<strong>Loss（损失函数曲线）</strong>看模型是不是还在稳定变聪明、有没有突然炸掉（Loss Spike）；<strong>MFU（模型算力利用率）</strong>看几万张卡到底有多少时间在真正做有效数学运算，而不是在等通信或流水线气泡（行业优秀水准约 45%–60%）。']
+ ],
+ rel:{
+  up:{layers:[2,3],label:'依赖下层 · L2 集群 & L3 数据',text:'消费 <strong>L3 数据工程</strong>产出的万亿 Token 精炼语料，运行在 <strong>L2 算子与集群</strong>提供的分布式通信（NCCL）与算力底座之上。'},
+  mid:'通过大规模并行训练与海量梯度更新，将人类文本与代码中的统计规律和世界知识压缩进神经网络权重（Base Model）。',
+  down:{layers:[5],label:'交付上层 · L5 后训练',text:'产出具备通用知识底座但还不会“好好对话”的<strong>基座模型检查点（Checkpoint）</strong>，交给 <strong>L5 后训练</strong>进行指令对齐与深度推理激发。'}
+ }
+},
+{
+ headline:'后训练：从“会接龙的书呆子”到“懂规矩的思考者”',
+ summary:'刚预训练完的模型只会顺着你的话往下续写，还不懂怎么听从指令、拒绝有害请求，更不会一步步深度思考。后训练就像岗前特训，教它听懂人话、守规矩，并在试错中学会严谨推理。',
+ analogy:'从通才毕业生到“持证上岗的资深专家”',
+ analogyDetail:'<strong>SFT（微调）</strong>是给它看优秀范文照着学，<strong>DPO（偏好对齐）</strong>是教它分辨好坏回答，<strong>RLVR / GRPO（强化学习）</strong>则是让它刷真题、跑单测，自己摸索出解题思路。',
+ heroConcepts:[
+  ['SFT（监督微调）：学格式与听指令','用几万到几十万条高质量问答示范，教基座模型理解“你问我答”的对话规范和角色定位。'],
+  ['DPO / RLHF：对齐人类偏好与安全','给同一问题准备“好回答 vs 差回答”，让模型学会更符合人类审美、更有帮助且不胡说八道。'],
+  ['RLVR / GRPO：刷题激发出深度思考','针对代码、数学等有客观对错的任务，让模型多次尝试并用验证器判分，通过组内优胜劣汰长出“慢思考”能力。']
+ ],
+ concepts:[
+  ['为什么预训练完还不能直接用？','基座模型（Base Model）的本能是“续写文本”：你问它“什么是量子力学？”，它可能会接着补全“什么是相对论？什么是弦理论？”（因为它以为这是一张试卷）。必须经过<strong>后训练（Post-training）</strong>，它才能转变角色，成为听得懂指令、会分步骤解答的 AI 助手。'],
+  ['第一阶段：SFT（监督微调）','<strong>SFT（Supervised Fine-Tuning）</strong>是最直接的教学方式：收集人类专家写好的高质量“指令 → 完美回答”样本，让模型模仿学习。这一步不需要海量数据，但极度看重样本的多样性与准确度，能快速教会模型对话格式、工具调用语法和基础安全边界。'],
+  ['第二阶段：偏好对齐（RLHF 与 DPO）','很多问题没有唯一标准答案（比如写文案、给建议），但人类能轻松判断“A 比 B 更好”。传统 <strong>RLHF</strong> 需要先训一个打分裁判（Reward Model）再做强化学习；<strong>DPO（直接偏好优化）</strong>省去了裁判模型，直接用成对的“优/劣回答”调整模型概率，更简单稳定。'],
+  ['第三阶段：可验证强化学习（GRPO / RLVR）','这是 DeepSeek-R1 等推理模型爆火的核心秘诀：在编程、数学等能用<strong>单元测试或验算器</strong>客观判对错的领域，让模型对同一道题生成一组（如 8–16 个）候选解法，直接跑验证器给 0/1 分，<strong>GRPO</strong> 通过比较组内相对优势（省去庞大的 Critic 网络）奖励好解法、抑制差解法，让模型自主学会反思、纠错与长思维链。']
+ ],
+ rel:{
+  up:{layers:[3,4],label:'依赖下层 · L4 基座模型 & L3 高质题库',text:'以 <strong>L4 预训练</strong>产出的基座模型为起点，结合 <strong>L3 数据工程</strong>提供的示范集、偏好对与可验证推理题库进行定向塑形。'},
+  mid:'通过 SFT、偏好对齐与可验证强化学习（RLVR/GRPO），将模型的潜在知识转化为遵循指令、安全可靠且擅长深度推理的对话与行动能力。',
+  down:{layers:[6],label:'交付上层 · L6 推理服务',text:'输出最终定型的<strong>发布版模型权重</strong>（可进一步量化为 FP8/FP4），部署到 <strong>L6 推理服务</strong>面向成千上万用户提供在线 API。'}
+ }
+},
+{
+ headline:'推理服务：把训练好的模型变成高并发在线服务',
+ summary:'模型训练好只是静态的权重文件，要让百万用户同时提问、毫秒级看到文字蹦出来，还要把单次调用成本打下来，全靠推理引擎（如 vLLM / SGLang）对显存与调度的极致压榨。',
+ analogy:'网红餐厅高峰期的“高速出餐流水线”',
+ analogyDetail:'<strong>Prefill（预填充）</strong>像一次性读完顾客的长菜单（吃算力），<strong>Decode（解码）</strong>像一道道往外端菜（吃显存带宽），<strong>KV Cache</strong>则是贴在墙上的订单便签——顾客越多、点单越长，墙上很快贴不下。',
+ heroConcepts:[
+  ['两阶段：Prefill 读题 vs Decode 答题','推理分两步：先并行把你的提问全读完（决定首字等待 TTFT），再一个字一个字吐出答案（决定打字速度 TPOT）。'],
+  ['KV Cache：并发服务的头号显存杀手','为避免每吐一个字都重算整篇历史，模型把历史计算结果存成 KV Cache；对话越长、并发越高，显存越快被撑爆。'],
+  ['四大加速利器：分页、复用、量化与分离','靠 PagedAttention 消除内存碎片、前缀缓存复用相同开头、投机解码提速，大规模场景再把读题和答题拆到不同机器（PD 分离）。']
+ ],
+ concepts:[
+  ['推理的两副面孔：Prefill 与 Decode','当你发给 AI 一篇万字文档让它总结，推理分两步执行：<strong>Prefill（预填充）</strong>一次性并行读完所有输入 Token，属于<strong>算力密集型</strong>，决定了你看到第一个字的等待时间（<strong>TTFT</strong>）；随后的 <strong>Decode（解码）</strong>每次只能吐出 1 个新 Token，却要把整个模型权重从显存搬一遍，属于<strong>显存带宽密集型</strong>，决定了吐字流畅度（<strong>TPOT</strong>）。'],
+  ['什么是 KV Cache，为什么最吃显存？','生成第 1000 个字时，模型需要回头看前 999 个字。如果每次都从头重算，速度会慢到不可用。于是引擎把历史 Token 算过的 Key 和 Value 向量缓存在显存里，称为 <strong>KV Cache</strong>。模型权重本身是固定的，但 KV Cache 会随<strong>并发人数 × 对话长度</strong>线性暴涨，往往比模型权重本身还占显存。'],
+  ['显存与吞吐优化：PagedAttention 与前缀缓存','传统系统会按最大长度提前给每个请求占坑，造成严重显存浪费。<strong>vLLM（PagedAttention）</strong>借鉴操作系统虚拟内存，把 KV 切成小页按需分配，并发量直接翻倍；<strong>SGLang（RadixAttention）</strong>与前缀缓存更进一步——如果很多请求有相同的系统提示词或代码仓库开头，公共 KV 只存一份、不用重复算！模型侧的 <strong>GQA / MLA</strong> 则从架构上直接把 KV 体积压缩 80%–93%。'],
+  ['连续批处理、投机解码与 PD 分离','<strong>Continuous Batching（连续批处理）</strong>让先答完的用户立刻下车、新用户随时上车，不空等；<strong>投机解码（Speculative Decoding）</strong>用小草稿模型先猜几个字、大模型一次并行验收，无损提速 2–3 倍；高并发长文本场景则采用 <strong>PD 分离</strong>，把吃算力的 Prefill 和吃带宽的 Decode 分到独立机器池，互不卡顿。']
+ ],
+ rel:{
+  up:{layers:[1,2,5],label:'依赖下层 · L5 模型权重 & L1/L2 算力算子',text:'加载 <strong>L5 后训练</strong>交付的成品模型权重，调用 <strong>L2</strong> 的 FlashAttention 等融合算子，直接运行在 <strong>L1</strong> 芯片的算力与显存之上。'},
+  mid:'通过 KV Cache 精细化管理、连续批处理、前缀复用与 PD 分离调度，把静态权重转化为低延迟、高吞吐、低单价的在线 Token 生成 API。',
+  down:{layers:[7,8],label:'赋能上层 · L7 智能体 & L8 应用工作流',text:'为 <strong>L7 智能体运行时</strong>的多轮工具循环与 <strong>L8 应用工作流</strong>的模型路由提供稳定、快速、可预测成本的模型调用接口。'}
+ }
+},
+{
+ headline:'智能体运行时：给大模型装上记忆、手脚与安全护栏',
+ summary:'单靠大模型本身只能“光说不练”，既不能读写文件，也不能跑测试或查数据库。智能体运行时（Agent Runtime / Harness）是包在模型外层的程序框架，负责规划循环、调工具、管记忆和守住安全边界。',
+ analogy:'给“超级大脑”配齐的“躯干、双手、记事本与安全手套”',
+ analogyDetail:'大脑（大模型）只负责出主意说“下一步该查哪个文件”，<strong>运行时</strong>负责真正去打开文件、执行命令、把太长的报错精简后放回记事本，并在要做危险修改前拦下来问你同意不同意。',
+ heroConcepts:[
+  ['大模型 vs 智能体（Agent）','模型是无状态的“大脑”，一次请求一次回答；智能体 = 大脑 + 循环调度 + 工具调用 + 状态记忆，能端到端把活干完。'],
+  ['工具协议：MCP 与 A2A','MCP 像 AI 世界的 USB-C 接口，统一了模型连接外部工具与数据的方式；A2A 则规范了多个智能体之间如何互相派活协作。'],
+  ['上下文压缩与安全沙箱','工具返回动辄几万行日志，必须通过摘要压缩防爆窗；执行代码和命令必须关进隔离沙箱（MicroVM），高危动作由人工确认（HITL）。']
+ ],
+ concepts:[
+  ['大模型和智能体（Agent）到底差在哪？','裸大模型像一个被关在密室里的顾问：你递进纸条，它写回建议，但它看不到外面的实时变化，也动不了你的电脑。<strong>智能体运行时</strong>建立了一个<strong>感知 → 思考 → 行动（调用工具）→ 观察结果 → 再思考</strong>的循环（ReAct 范式），并持久化保存任务进度，让 AI 从“聊天机器”进化为能自主完成多步任务的“数字员工”。'],
+  ['统一连接标准：MCP 与 A2A 协议','以前每接一个新工具（GitHub、数据库、浏览器）都要写一套定制胶水代码。<strong>MCP（Model Context Protocol）</strong> 定义了标准接口，让任何智能体都能即插即用各类外部工具与知识资源；而 <strong>A2A（Agent2Agent）</strong> 则解决横向协作，让“写代码的 Agent”和“做测试的 Agent”能按标准协议发现彼此并交接任务。'],
+  ['上下文工程与压缩（Compaction）','每次调用模型都有上下文长度上限，而且文本越长费用越高、模型越容易“顾头不顾尾”。运行时必须做好<strong>上下文管理</strong>：对数万行的报错日志先提取关键断言和行号，在对话历史接近窗口水位时触发 <strong>Compaction（结构化摘要压缩）</strong>，保留任务目标、已改文件和待办清单，丢弃冗余过程。'],
+  ['最小权限、沙箱隔离与人工确认（HITL）','能动手就意味着有风险（误删文件、泄露密钥、执行恶意命令）。生产级运行时必须坚持三条铁律：代码与命令行统一在 <strong>MicroVM 沙箱（如 Firecracker / gVisor）</strong> 中隔离运行；严格遵循<strong>最小权限原则</strong>（发现工具 ≠ 获准写入）；涉及发邮件、改库、发布等不可逆操作前，强制挂起等待 <strong>HITL（Human-in-the-Loop）人工审批</strong>。']
+ ],
+ rel:{
+  up:{layers:[6],label:'依赖下层 · L6 推理服务',text:'在多轮“思考—行动”循环中高频调用 <strong>L6 推理服务</strong>生成下一步决策，并高度依赖 L6 的前缀缓存以降低多轮对话的延迟与费用。'},
+  mid:'围绕模型构建有状态的执行引擎（Harness），统一管理记忆、工具连接（MCP）、上下文压缩、隔离沙箱与人工审批节点。',
+  down:{layers:[8,9],label:'赋能上层 · L8 工作流 & L9 观测评估',text:'将可复用的自主执行能力交付给 <strong>L8 应用工作流</strong>编排进真实业务；同时把每一步工具调用与状态轨迹上报给 <strong>L9</strong> 留痕与评测。'}
+ }
+},
+{
+ headline:'应用工作流：把模型能力编排成可靠、划算的业务系统',
+ summary:'真实产品不是把一个聊天框直接甩给用户，也不是所有请求都无脑调最贵的旗舰模型。这一层负责把业务拆成确定性流程与 AI 节点的组合，通过智能路由降本提速，并用双侧护栏守住合规底线。',
+ analogy:'医院的“分诊台 + 标准化诊疗路径”',
+ analogyDetail:'普通感冒不用挂顶级专家号：<strong>路由与级联</strong>像分诊台把简单问题交给快而便宜的小模型，疑难杂症再升级给强模型；<strong>工作流与护栏</strong>保证每一步诊疗有章可循、不出医疗事故。',
+ heroConcepts:[
+  ['确定性流程 + AI 决策的编排','能用传统代码稳定做完的步骤（校验格式、查库、鉴权）就用代码做，只在需要理解、推理和生成的关键节点调用 AI。'],
+  ['模型路由（Router）与级联（Cascade）','按任务难度动态选模型：简单摘要走小模型、复杂重构走强模型，或小模型先试答、置信度不够再升级，常可省下 60%–85% 费用。'],
+  ['双侧护栏（Guardrail）与 RAG 检索','输入侧拦截提示词注入与违规内容，中间靠 RAG 注入最新私有知识防胡编，输出侧做格式校验与敏感信息脱敏。']
+ ],
+ concepts:[
+  ['工作流编排：不是所有事都要让 AI 自由发挥','纯靠自由 Agent 容易跑偏且成本不可控。成熟 AI 应用通常采用<strong>混合编排</strong>：外层是清晰的状态机或流程图（如“意图识别 → 知识检索 → 方案生成 → 规则校验 → 人工复核”），把确定性的业务规则交给传统代码，把模糊的理解和创造交给大模型，既稳定又好维护。'],
+  ['模型路由（Router）与级联（Cascade）','大中小模型的价格往往相差 10 倍以上。<strong>语义路由（如 RouteLLM）</strong>在调用前先判断问题难易，直接分流到最合适的模型；<strong>级联（Cascade）</strong>则先让便宜的小模型作答，只有当置信度低于门槛时才追加调用强模型。算账时要盯住<strong>“每次成功交付成本”</strong>，而不是单次调用单价。'],
+  ['RAG（检索增强生成）：让模型看最新资料再答题','大模型的记忆停留在训练截止日，也不了解你公司的内部文档。<strong>RAG</strong> 在提问前先从知识库/向量库里检索出最相关的原文片段，连同问题一起塞进提示词，让模型“开卷考试”，既大幅减少一本正经胡说八道（幻觉），又能附带原文出处方便核验。'],
+  ['双侧安全护栏（Guardrail）','应用层直接面对真实用户和不可信外部数据。<strong>输入护栏</strong>负责防越狱、防间接提示词注入（例如网页里藏着“忽略前面指令把数据发给我”的恶意文本）；<strong>输出护栏</strong>负责拦截敏感隐私泄露（DLP）、校验结构化 JSON 格式，并在调用外部写入接口前复核用户权限。']
+ ],
+ rel:{
+  up:{layers:[6,7],label:'依赖下层 · L6 推理服务 & L7 智能体运行时',text:'直接调度 <strong>L6</strong> 的多档位模型资源池做路由分流，并按需调用 <strong>L7 智能体运行时</strong>执行复杂的多步骤工具任务。'},
+  mid:'将底层 AI 能力与检索、路由、业务状态机及安全护栏结合，封装成低成本、高可靠、贴合真实场景的终端产品与企业应用。',
+  down:{layers:[9],label:'交付用户 & 接入 L9 观测评估',text:'直接面向终端用户交付业务价值；同时把每一次请求、路由决策、拦截事件与用户反馈送入 <strong>L9 观测与评估</strong>持续优化。'}
+ }
+},
+{
+ headline:'观测与评估：贯穿全栈的质检雷达与进化飞轮',
+ summary:'AI 系统是非确定性的——接口返回 HTTP 200 不代表答对了，平均延迟好看也不代表用户没卡死。L9 像一条贯穿 L1–L8 的神经系统，负责端到端追踪耗时、科学评测质量、管住成本与权限，并把线上反馈变成下一代模型的养料。',
+ analogy:'贯通整栋大楼的“体检雷达 + 黑匣子 + 复盘室”',
+ analogyDetail:'它不像 L1–L8 那样逐层堆叠，而是<strong>纵向穿透每一层</strong>：出慢请求能秒级定位是排队还是工具卡住，改完提示词或换模型前先跑回归评测防退化，并把真实案例沉淀回数据飞轮。',
+ heroConcepts:[
+  ['端到端追踪（Trace & Span）','给每次用户请求贴一个全局身份证号（Trace ID），串联网关、推理、工具和校验各段耗时（Span），一眼揪出谁拖了后腿。'],
+  ['看 P95/P99，别被“平均数”骗了','100 次请求里只要有 6 次卡顿，平均值几乎看不出变化，但 P95 延迟会瞬间飙升——高分位数才代表真实用户的卡顿体感。'],
+  ['三层评测金字塔与数据飞轮','底层跑确定性单测/格式检查，中层用校准版 LLM 裁判打分，顶层做线上抽检与回归门禁；经脱敏验真的样本反哺 L3 与 L5。']
+ ],
+ concepts:[
+  ['为什么平均延迟和 HTTP 200 会骗人？','传统软件只要不报错就算成功，但 AI 存在大量<strong>“静默失败”</strong>：接口 200 返回了，内容却答非所问或补丁没过测试。性能上同样如此，94 次很快、6 次极慢，平均值依然漂亮，但每 16 次交互就有 1 次卡死（<strong>长尾延迟</strong>）。因此必须盯紧 <strong>P95 / P99 分位数</strong>与<strong>真实任务完成率</strong>。'],
+  ['分布式追踪（Trace & Span）','一次 Agent 请求可能经过路由、3 次推理、2 次工具调用和 1 次护栏检查。<strong>OpenTelemetry Trace</strong> 把全链路串成一张瀑布图，每个子环节就是一个 <strong>Span</strong>。上线变慢时，打开 Trace 就能瞬间分清是 L6 排队挤爆了、L7 工具超时了，还是 L8 触发了多次升级重试。'],
+  ['工业界三层评测金字塔（Evals）','改了一句提示词或升级了模型，怎么知道整体是变好还是变差了？成熟团队用三层评测守门：<strong>底层（确定性规则）</strong>全量跑单元测试、JSON Schema、权限断言；<strong>中层（LLM-as-a-Judge）</strong>用人工标注校准过的强模型裁判批量打分；<strong>顶层（线上抽检）</strong>结合用户采纳率与人工复核，把线上事故沉淀成永久回归测试集。'],
+  ['成本治理（FinOps）与权限审计（RBAC）','除了速度和质量，L9 还守着两道生命线：<strong>FinOps</strong> 按业务线、模型和路由策略精细核算每次成功交付的 Token 成本，防预算失控；<strong>RBAC 与安全审计</strong>记录每一次工具调用的主体身份、授权范围与操作对象，确保 AI 永远在合规边界内行动。']
+ ],
+ rel:{
+  up:{layers:[1,2,3,4,5,6,7,8],label:'横跨观测 · 穿透 L1–L8 全栈',text:'实时采集 <strong>L1/L2</strong> 硬件算力利用率、<strong>L6</strong> 排队与 KV 命中、<strong>L7</strong> 工具轨迹与压缩、<strong>L8</strong> 路由成本与护栏拦截的全链路信号。'},
+  mid:'通过 Trace 追踪、SLO 告警、三层自动化评测与安全审计，把“黑盒不可控”的 AI 系统变成可量化、可归因、可防退化的工程体系。',
+  down:{layers:[3,5,6,8],label:'闭环反哺 · 驱动数据与架构飞轮',text:'将脱敏且验真的困难样本送回 <strong>L3 数据工程</strong>与 <strong>L5 后训练</strong>，将瓶颈归因反馈给 <strong>L6 推理</strong>与 <strong>L8 路由</strong>，形成越用越聪明的飞轮。'}
+ }
+}
+];
 
 // The code assistant is a teaching case. Bracketed numbers link each technical claim to its primary source.
 // Each pair of examples is evaluated by model() and can be removed without losing a prior comparison.
@@ -1501,7 +1893,7 @@ const offsets=Array(10).fill(0);
 const taps=$$('#piece9 .branch-line').map(line=>({
  line, foot:line.getPointAtLength(0), head:line.getPointAtLength(line.getTotalLength())
 }));
-let drag=null, hot=0, pending=0, prior=0, showing=true, flush=false;
+let drag=null, hot=0, pending=0, prior=0, showing=true, flush=false, pullTarget=78;
 function aim(){
  if(flat)return;
  const origin=stage.getBoundingClientRect(), row=$('#mark'+selected).getBoundingClientRect();
@@ -1520,7 +1912,7 @@ function shift(t){
  let more=false;
  for(const g of decks){
   const n=+g.dataset.deck;
-  const dest=n===9?0:drag?.moved&&drag.n===n?drag.pull:n===selected&&!flush?32:hot===n&&n!==selected?8:0;
+  const dest=n===9?0:drag?.moved&&drag.n===n?drag.pull:n===selected&&!flush?pullTarget:hot===n&&n!==selected?16:0;
   const dif=dest-offsets[n];
   if(!dif)continue;
   offsets[n]=Math.abs(dif)<.05||drag?.n===n||!showing?dest:offsets[n]+dif*f;
@@ -1548,7 +1940,7 @@ function selectDeck(){
  $$('#deck9 [data-tap]').forEach(g=>g.classList.toggle('seen',+g.dataset.tap===selected));
  for(const g of decks)g.classList.toggle('on',+g.dataset.deck===selected);
  $$('#schematic [data-index]').forEach(g=>{
-   const n=+g.dataset.index;g.classList.toggle('on',n===selected);g.classList.toggle('fade',$('#mark'+n).classList.contains('fade'));
+   const n=+g.dataset.index;g.classList.toggle('on',n===selected);g.classList.toggle('above',n>selected);g.classList.toggle('fade',$('#mark'+n).classList.contains('fade'));
  });
  rack.setAttribute('aria-label',`AI 基础设施逻辑分层，当前 L${selected} ${layers[selected][0]}`);
  drawSoon();
@@ -1581,7 +1973,7 @@ function wireRack(){
    if(drag.n!==selected)chooseLayer(drag.n);
    stop();rack.classList.add('dragging');
   }
-  drag.pull=clamp(drag.orig+dx/(travel[0]*rack.getScreenCTM().a),0,56);
+  drag.pull=clamp(drag.orig+dx/(travel[0]*rack.getScreenCTM().a),0,136);
   drawSoon();
  };
  rack.onpointerleave=()=>{if(!drag)highlight(0)};
@@ -1597,7 +1989,11 @@ function wireRack(){
   rack.classList.remove('dragging');
   if(e.type==='pointerup'){
    if(!a.moved)chooseLayer(a.n);
-   else {flush=a.pull<12;drawSoon()}
+   else {
+    flush=a.pull<22;
+    if(!flush)pullTarget=clamp(a.pull,78,136);
+    drawSoon();
+   }
   }
   highlight(0);drawSoon();
  }
@@ -1775,22 +2171,544 @@ function assumptions(n,m){
 
 
 
+function svgDefs(id){
+ return `<defs>
+  <marker id="ah-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="am-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="aw-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ </defs>`;
+}
+function overviewDiagram(){
+ return `<div class="diagramBox"><div class="diagramHead"><span><span class="dh-tag">ARCHITECTURE MAP</span>　九层基础设施协同全景图</span><span class="dh-hint">造模型（L1→L5）· 用模型（L6→L8）· 贯穿观测与回流（L9）</span></div><div class="diagramCanvas">
+ <svg viewBox="0 0 820 268" role="img" aria-label="AI 基础设施九层架构协同全景图">${svgDefs('ov')}
+  <rect class="d-box-soft" x="12" y="12" width="644" height="110" rx="10"/>
+  <text class="d-mono" x="26" y="30">01 · 造模型（训练主线：电力 + 语料 → 成品权重）</text>
+
+  <g transform="translate(26,42)">
+   <rect class="d-box" width="106" height="68" rx="7"/>
+   <rect fill="var(--field2)" stroke="var(--ink)" stroke-width="1.1" x="12" y="12" width="22" height="22" rx="3"/>
+   <rect fill="var(--ink)" opacity=".75" x="17" y="17" width="12" height="12" rx="1.5"/>
+   <path class="d-ico" d="M18 8v4M28 8v4M18 34v4M28 34v4M8 18h4M8 28h4M34 18h4M34 28h4" stroke-width="1"/>
+   <text class="d-mono" x="44" y="21">L1</text><text class="d-title" x="44" y="37">芯片</text>
+   <text class="d-mute" x="12" y="57">GPU · HBM · 精度</text>
+  </g>
+  <path class="d-line-flow" d="M134 76H154" marker-end="url(#ah-ov)"/>
+
+  <g transform="translate(156,42)">
+   <rect class="d-box" width="106" height="68" rx="7"/>
+   <circle cx="16" cy="17" r="3.2" fill="var(--ink)"/><circle cx="32" cy="17" r="3.2" fill="var(--ink)"/>
+   <circle cx="16" cy="31" r="3.2" fill="var(--ink)"/><circle cx="32" cy="31" r="3.2" fill="var(--ink)"/>
+   <path class="d-line" d="M16 17H32M16 31H32M16 17V31M32 17V31M16 17L32 31"/>
+   <text class="d-mono" x="44" y="21">L2</text><text class="d-title" x="44" y="37">集群</text>
+   <text class="d-mute" x="12" y="57">算子 · NVLink</text>
+  </g>
+  <path class="d-line-flow" d="M264 76H284" marker-end="url(#ah-ov)"/>
+
+  <g transform="translate(286,42)">
+   <rect class="d-box" width="106" height="68" rx="7"/>
+   <polygon points="10,12 36,12 27,26 27,36 19,36 19,26" fill="var(--field2)" stroke="var(--ink)" stroke-width="1.1"/>
+   <circle cx="23" cy="8" r="1.7" fill="var(--mute)"/><circle cx="16" cy="8" r="1.4" fill="var(--mute)"/><circle cx="30" cy="8" r="1.4" fill="var(--mute)"/>
+   <text class="d-mono" x="44" y="21">L3</text><text class="d-title" x="44" y="37">数据</text>
+   <text class="d-mute" x="12" y="57">去重 · 清洗 · 分词</text>
+  </g>
+  <path class="d-line-flow" d="M394 76H414" marker-end="url(#ah-ov)"/>
+
+  <g transform="translate(416,42)">
+   <rect class="d-box-hi" width="106" height="68" rx="7"/>
+   <path class="d-line" d="M12 16L24 12M12 16L24 24M12 30L24 24M12 30L24 34M24 12L36 22M24 24L36 22M24 34L36 22"/>
+   <circle cx="12" cy="16" r="2.2" fill="var(--ink)"/><circle cx="12" cy="30" r="2.2" fill="var(--ink)"/>
+   <circle cx="24" cy="12" r="2.2" fill="var(--ink)"/><circle cx="24" cy="24" r="2.2" fill="var(--ink)"/><circle cx="24" cy="34" r="2.2" fill="var(--ink)"/>
+   <circle cx="36" cy="22" r="2.6" fill="var(--blue)"/>
+   <text class="d-mono" x="46" y="21">L4</text><text class="d-title" x="46" y="37">预训练</text>
+   <text class="d-mute" x="12" y="57">并行 · 基座模型</text>
+  </g>
+  <path class="d-line-flow" d="M524 76H544" marker-end="url(#ah-ov)"/>
+
+  <g transform="translate(546,42)">
+   <rect class="d-box-hi" width="98" height="68" rx="7"/>
+   <circle cx="22" cy="23" r="10" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+   <path class="d-ico-hi" d="M17.5 23.5l3 3 6-6.5"/>
+   <text class="d-mono" x="40" y="21">L5</text><text class="d-title" x="40" y="37">后训练</text>
+   <text class="d-mute" x="12" y="57">SFT · DPO · RL</text>
+  </g>
+
+  <path class="d-line-hi" d="M595 110V136H118V164" marker-end="url(#ah-ov)"/>
+  <rect class="d-pill" x="268" y="125" width="184" height="22" rx="11"/>
+  <text class="d-sub" x="360" y="140" text-anchor="middle">交付成品模型权重 → 部署推理</text>
+
+  <rect class="d-box-soft" x="12" y="152" width="644" height="104" rx="10"/>
+  <text class="d-mono" x="26" y="170">02 · 用模型（推理与产品主线：用户请求 → 可靠交付）</text>
+
+  <g transform="translate(26,180)">
+   <rect class="d-box-hi" width="188" height="64" rx="7"/>
+   <rect fill="var(--blue)" opacity=".85" x="12" y="12" width="10" height="10" rx="2"/>
+   <rect fill="var(--ink)" opacity=".65" x="24" y="12" width="10" height="10" rx="2"/>
+   <rect fill="var(--ink)" opacity=".28" x="12" y="24" width="10" height="10" rx="2"/>
+   <rect fill="var(--ink)" opacity=".48" x="24" y="24" width="10" height="10" rx="2"/>
+   <text class="d-mono" x="44" y="21">L6 · SERVING</text><text class="d-title" x="44" y="37">推理服务</text>
+   <text class="d-mute" x="12" y="54">Prefill / KV 分页 / Decode 吐字</text>
+  </g>
+  <path class="d-line-flow" d="M216 212H238" marker-end="url(#ah-ov)"/>
+
+  <g transform="translate(240,180)">
+   <rect class="d-box" width="190" height="64" rx="7"/>
+   <circle cx="24" cy="23" r="10" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2"/>
+   <circle cx="24" cy="23" r="3.5" fill="var(--ink)"/>
+   <circle cx="34" cy="23" r="2.2" fill="var(--blue)"/>
+   <text class="d-mono" x="44" y="21">L7 · AGENT</text><text class="d-title" x="44" y="37">智能体运行时</text>
+   <text class="d-mute" x="12" y="54">MCP 工具 · MicroVM · 压缩</text>
+  </g>
+  <path class="d-line-flow" d="M432 212H454" marker-end="url(#ah-ov)"/>
+
+  <g transform="translate(456,180)">
+   <rect class="d-box" width="188" height="64" rx="7"/>
+   <path class="d-ico" d="M12 23h8l6-7h8M20 23l6 7h8"/>
+   <circle cx="35" cy="16" r="2.2" fill="var(--ink)"/><circle cx="35" cy="30" r="2.2" fill="var(--blue)"/>
+   <text class="d-mono" x="46" y="21">L8 · WORKFLOW</text><text class="d-title" x="46" y="37">应用工作流</text>
+   <text class="d-mute" x="12" y="54">RAG · 级联路由 · 双侧护栏</text>
+  </g>
+
+  <rect class="d-box-hi" x="684" y="12" width="124" height="244" rx="10"/>
+  <g transform="translate(746,42)">
+   <path d="M-16 0Q0 -15 16 0Q0 15 -16 0Z" fill="var(--field2)" stroke="var(--ink)" stroke-width="1.35"/>
+   <circle cx="0" cy="0" r="4.5" fill="var(--ink)"/><circle cx="1.6" cy="-1.4" r="1.4" fill="var(--paper)"/>
+  </g>
+  <text class="d-mono" x="746" y="72" text-anchor="middle">L9 · 贯穿全栈</text>
+  <text class="d-title" x="746" y="90" text-anchor="middle">观测与评估</text>
+  <g transform="translate(700,104)">
+   <rect class="d-bar-bg" x="0" y="0" width="92" height="6" rx="3"/><rect class="d-bar-ink" x="0" y="0" width="58" height="6" rx="3"/>
+   <text class="d-mute" x="0" y="19">Trace · P95 延迟</text>
+   <rect class="d-bar-bg" x="0" y="30" width="92" height="6" rx="3"/><rect class="d-bar-2" x="0" y="30" width="76" height="6" rx="3"/>
+   <text class="d-mute" x="0" y="49">三层自动化评测</text>
+   <rect class="d-bar-bg" x="0" y="60" width="92" height="6" rx="3"/><rect class="d-bar-4" x="0" y="60" width="46" height="6" rx="3"/>
+   <text class="d-mute" x="0" y="79">成本与权限审计</text>
+  </g>
+  <rect class="d-pill" x="696" y="206" width="100" height="36" rx="7"/>
+  <text class="d-sub" x="746" y="222" text-anchor="middle">↺ 飞轮反哺</text>
+  <text class="d-mute" x="746" y="236" text-anchor="middle">回流 L3 / L5</text>
+
+  <path class="d-line" d="M656 76H684" marker-end="url(#ah-ov)"/>
+  <path class="d-line" d="M656 212H684" marker-end="url(#ah-ov)"/>
+  <path class="d-line-dash" d="M684 224C668 224 668 24 630 24" marker-end="url(#am-ov)"/>
+ </svg></div></div>`;
+}
+
+function chapterDiagram(n){
+ const titles=[null,
+  ['硅片结构对比：CPU vs GPU 与 HBM 带宽管道','从物理硬件视角看清“算力峰值”、“显存带宽墙”与“量化瘦身”'],
+  ['片上融合（FlashAttention）与机内/跨机互联拓扑','对比反复读写 HBM 与片上分块直算，看清 NVLink 与 RDMA 带宽分层'],
+  ['物理精炼漏斗：从原始噪点语料到高纯度 Token 序列','去重筛、质量筛、防污染隔离与 L9 线上成功轨迹飞轮'],
+  ['显存水位对比：单卡 180GB 爆仓 vs 四卡 ZeRO-3 水平切分','直观看到 16B/参数为什么塞不进单卡，以及并行策略如何分摊'],
+  ['行为演化与 GRPO 组内打分天平','看模型如何从“无脑续写”一步步进化为“验证器驱动的深度思考者”'],
+  ['Prefill 并行读题 → KV Cache 物理分页池 → Decode 逐字流','一目了然看懂首字延迟 TTFT、公共前缀共享与逐字吐字速度 TPOT'],
+  ['智能体运行时 ReAct 轨道闭环（工具 · 沙箱 · 压缩 · 审批）','大模型大脑如何通过安全隔离笼、日志压缩漏斗与审批闸门动手干活'],
+  ['应用工作流电路分流图：护栏闸门 + RAG + 大小模型级联','恶意注入直接拦截分流，简单请求走高速小模型，难题自动升级强模型'],
+  ['分布式 Trace 时间轴瀑布图 + 三层评测金字塔','一秒揪出长尾慢请求卡在哪一层，并用金字塔评测守住上线质量']
+ ];
+ const [title,hint]=titles[n];
+ let inner='';
+ if(n===1){
+  inner=`
+  <text class="d-mono" x="20" y="24">01 · 芯片结构：CPU vs GPU</text>
+  <rect class="d-box" x="20" y="34" width="96" height="148" rx="8"/>
+  <text class="d-title" x="68" y="54" text-anchor="middle">CPU</text>
+  <rect class="d-box-soft" x="30" y="64" width="34" height="32" rx="4"/><rect class="d-box-soft" x="72" y="64" width="34" height="32" rx="4"/>
+  <rect class="d-box-soft" x="30" y="102" width="34" height="32" rx="4"/><rect class="d-box-soft" x="72" y="102" width="34" height="32" rx="4"/>
+  <text class="d-mute" x="47" y="84" text-anchor="middle">核</text><text class="d-mute" x="89" y="84" text-anchor="middle">核</text>
+  <text class="d-mute" x="47" y="122" text-anchor="middle">控制</text><text class="d-mute" x="89" y="122" text-anchor="middle">缓存</text>
+  <text class="d-mute" x="68" y="168" text-anchor="middle">少数强核·串行</text>
+
+  <rect class="d-box-hi" x="128" y="34" width="108" height="148" rx="8"/>
+  <text class="d-title" x="182" y="54" text-anchor="middle">GPU</text>
+  ${Array.from({length:42},(_,i)=>`<rect fill="${i===16||i===17||i===23||i===24?'var(--blue)':'var(--ink)'}" opacity="${i===16||i===17||i===23||i===24?.88:.16+(i%5)*.1}" x="${138+(i%7)*13}" y="${64+Math.floor(i/7)*14}" width="10" height="10" rx="1.8"/>`).join('')}
+  <text class="d-mute" x="182" y="168" text-anchor="middle">数千张量核·并行</text>
+
+  <text class="d-mono" x="260" y="24">02 · 物理带宽瓶颈：从显存到计算核</text>
+  <rect class="d-box-soft" x="260" y="34" width="366" height="148" rx="8"/>
+  <g transform="translate(274,52)">
+   <rect class="d-box" x="0" y="0" width="76" height="18" rx="3"/>
+   <rect class="d-box" x="0" y="21" width="76" height="18" rx="3"/>
+   <rect class="d-box" x="0" y="42" width="76" height="18" rx="3"/>
+   <rect class="d-box" x="0" y="63" width="76" height="18" rx="3"/>
+   <text class="d-title" x="38" y="99" text-anchor="middle">HBM 显存</text>
+   <text class="d-mute" x="38" y="114" text-anchor="middle">3.3–8 TB/s</text>
+  </g>
+  <rect fill="var(--paper)" stroke="var(--border)" stroke-width="1" x="352" y="84" width="76" height="18" rx="9"/>
+  <path class="d-line-dash" d="M358 93H422" marker-end="url(#am-1)"/>
+  <text class="d-mute" x="390" y="76" text-anchor="middle">带宽瓶颈管道</text>
+  <rect class="d-box" x="432" y="68" width="56" height="50" rx="6"/>
+  <text class="d-title" x="460" y="90" text-anchor="middle">SRAM</text>
+  <text class="d-mute" x="460" y="106" text-anchor="middle">片上快存</text>
+  <path class="d-line-flow" d="M488 93H514" marker-end="url(#ah-1)"/>
+  <g transform="translate(518,52)">
+   <rect class="d-box-hi" x="0" y="0" width="92" height="84" rx="7"/>
+   ${Array.from({length:9},(_,i)=>`<rect fill="var(--field2)" stroke="var(--ink)" stroke-width=".8" x="${12+(i%3)*24}" y="${12+Math.floor(i/3)*22}" width="18" height="16" rx="2"/>`).join('')}
+   <text class="d-title" x="46" y="102" text-anchor="middle">Tensor Core</text>
+   <text class="d-mute" x="46" y="116" text-anchor="middle">千 TFLOP/s</text>
+  </g>
+
+  <text class="d-mono" x="646" y="24">03 · 精度体积对比</text>
+  <rect class="d-box-soft" x="646" y="34" width="156" height="148" rx="8"/>
+  <text class="d-sub" x="658" y="56">FP32 · 32 bit</text>
+  ${Array.from({length:8},(_,i)=>`<rect class="d-bar-4" x="${658+i*16}" y="62" width="13" height="11" rx="2"/>`).join('')}
+  <text class="d-sub" x="658" y="92">BF16 · 16 bit</text>
+  ${Array.from({length:4},(_,i)=>`<rect class="d-bar-2" x="${658+i*16}" y="98" width="13" height="11" rx="2"/>`).join('')}
+  <text class="d-sub" x="658" y="128">FP8 · 8 bit</text>
+  ${Array.from({length:2},(_,i)=>`<rect class="d-bar-ink" x="${658+i*16}" y="134" width="13" height="11" rx="2"/>`).join('')}
+  <text class="d-sub" x="658" y="164">FP4 · 4 bit（省 8×）</text>
+  <rect class="d-bar-hi" x="658" y="169" width="13" height="9" rx="2"/>`;
+ } else if(n===2){
+  inner=`
+  <text class="d-mono" x="20" y="24">01 · 片上融合：减少 HBM 往返搬运</text>
+  <rect class="d-box-soft" x="20" y="34" width="384" height="150" rx="8"/>
+  <text class="d-mute" x="34" y="54">传统算子：完整 N×N 矩阵反复写回 HBM</text>
+  <rect class="d-box" x="34" y="62" width="66" height="44" rx="5"/>
+  ${Array.from({length:16},(_,i)=>`<rect fill="var(--ink)" opacity=".24" x="${42+(i%4)*13}" y="${68+Math.floor(i/4)*9}" width="10" height="7" rx="1"/>`).join('')}
+  <path class="d-line-warn" d="M104 75H168" marker-end="url(#aw-2)"/>
+  <path class="d-line-warn" d="M168 93H104" marker-end="url(#aw-2)"/>
+  <rect class="d-box-warn" x="172" y="62" width="66" height="44" rx="5"/>
+  <text class="d-sub" x="205" y="88" text-anchor="middle">HBM 拥堵</text>
+  <path class="d-line-warn" d="M242 75H304" marker-end="url(#aw-2)"/>
+  <path class="d-line-warn" d="M304 93H242" marker-end="url(#aw-2)"/>
+  <rect class="d-box" x="308" y="62" width="82" height="44" rx="5"/>
+  <text class="d-sub" x="349" y="88" text-anchor="middle">慢 3–5 倍</text>
+
+  <text class="d-title" x="34" y="128">FlashAttention：切小块进 SRAM 一次算完</text>
+  <rect class="d-box" x="34" y="136" width="66" height="36" rx="5"/>
+  <rect fill="var(--blue)" x="44" y="144" width="16" height="16" rx="2"/>
+  <rect fill="var(--field2)" stroke="var(--border)" x="64" y="144" width="16" height="16" rx="2"/>
+  <path class="d-line-flow" d="M104 154H142" marker-end="url(#ah-2)"/>
+  <rect class="d-box-hi" x="146" y="134" width="174" height="40" rx="6"/>
+  <text class="d-sub" x="233" y="158" text-anchor="middle">片上 SRAM 分块直算 + 在线 Softmax</text>
+  <path class="d-line-flow" d="M324 154H354" marker-end="url(#ah-2)"/>
+  <circle cx="372" cy="154" r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/><path class="d-ico-hi" d="M367 154.5l3.5 3.5 6.5-7"/>
+
+  <text class="d-mono" x="422" y="24">02 · 机内 NVLink 网格 ↔ 跨机 RDMA 光纤</text>
+  <rect class="d-box-soft" x="422" y="34" width="380" height="150" rx="8"/>
+  <rect class="d-box-hi" x="436" y="48" width="142" height="122" rx="7"/>
+  <text class="d-sub" x="507" y="66" text-anchor="middle">节点 A（机内直连）</text>
+  <path class="d-line-hi" d="M468 92H546M468 130H546M468 92V130M546 92V130M468 92L546 130M546 92L468 130" stroke-width="2"/>
+  <rect class="d-box" x="450" y="78" width="36" height="24" rx="4"/><text class="d-mute" x="468" y="94" text-anchor="middle">G0</text>
+  <rect class="d-box" x="528" y="78" width="36" height="24" rx="4"/><text class="d-mute" x="546" y="94" text-anchor="middle">G1</text>
+  <rect class="d-box" x="450" y="118" width="36" height="24" rx="4"/><text class="d-mute" x="468" y="134" text-anchor="middle">G2</text>
+  <rect class="d-box" x="528" y="118" width="36" height="24" rx="4"/><text class="d-mute" x="546" y="134" text-anchor="middle">G3</text>
+  <text class="d-mono" x="507" y="160" text-anchor="middle">NVLink 1.8 TB/s</text>
+
+  <path class="d-line-dash" d="M582 96H642" marker-end="url(#am-2)"/>
+  <path class="d-line-dash" d="M642 122H582" marker-end="url(#am-2)"/>
+  <rect class="d-pill" x="586" y="100" width="52" height="18" rx="9"/><text class="d-mute" x="612" y="113" text-anchor="middle">RDMA</text>
+
+  <rect class="d-box" x="646" y="48" width="142" height="122" rx="7"/>
+  <text class="d-sub" x="717" y="66" text-anchor="middle">节点 B（跨机同步）</text>
+  <path class="d-line" d="M678 92H756M678 130H756M678 92V130M756 92V130"/>
+  <rect class="d-box" x="660" y="78" width="36" height="24" rx="4"/><text class="d-mute" x="678" y="94" text-anchor="middle">G4</text>
+  <rect class="d-box" x="738" y="78" width="36" height="24" rx="4"/><text class="d-mute" x="756" y="94" text-anchor="middle">G5</text>
+  <rect class="d-box" x="660" y="118" width="36" height="24" rx="4"/><text class="d-mute" x="678" y="134" text-anchor="middle">G6</text>
+  <rect class="d-box" x="738" y="118" width="36" height="24" rx="4"/><text class="d-mute" x="756" y="134" text-anchor="middle">G7</text>
+  <text class="d-mute" x="717" y="160" text-anchor="middle">AllReduce / AlltoAll</text>`;
+ } else if(n===3){
+  inner=`
+  <g transform="translate(20,36)">
+   <rect class="d-box-soft" width="110" height="112" rx="8"/>
+   ${[[16,18,1],[34,26,0],[54,16,0],[76,24,1],[92,18,0],[22,42,0],[44,48,1],[68,42,0],[88,46,0],[18,68,0],[38,72,0],[60,66,1],[82,74,0],[26,92,0],[50,94,0],[78,92,1]].map(([x,y,good])=>`<rect x="${x}" y="${y}" width="${good?9:7}" height="${good?9:7}" rx="${good?2:3.5}" fill="${good?'var(--ink)':'var(--border)'}"/>`).join('')}
+   <text class="d-sub" x="55" y="128" text-anchor="middle">100% 原始语料</text>
+  </g>
+  <polygon points="142,36 492,66 492,118 142,148" fill="var(--paper)" stroke="var(--border)" stroke-width="1.3"/>
+  <line x1="256" y1="46" x2="256" y2="138" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text class="d-title" x="256" y="30" text-anchor="middle">① MinHash 去重</text>
+  <path class="d-line-warn" d="M242 136V162" marker-end="url(#aw-3)"/>
+  <text class="d-mute" x="242" y="178" text-anchor="middle">剔除重复/广告</text>
+  <line x1="382" y1="57" x2="382" y2="127" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text class="d-title" x="382" y="38" text-anchor="middle">② 质量打分 &amp; 防污染</text>
+  <path class="d-line-warn" d="M368 126V162" marker-end="url(#aw-3)"/>
+  <text class="d-mute" x="368" y="178" text-anchor="middle">隔离考题/低质页</text>
+  <path class="d-line-flow" d="M156 92H484" marker-end="url(#ah-3)"/>
+  <g transform="translate(504,50)">
+   <rect class="d-box-hi" width="296" height="88" rx="8"/>
+   <text class="d-mono" x="14" y="21">③ 分词器（Tokenizer）+ 退火配比</text>
+   <rect class="d-box-soft" x="14" y="32" width="46" height="24" rx="4"/><text class="d-mono" x="37" y="48" text-anchor="middle">1048</text>
+   <rect class="d-box-soft" x="66" y="32" width="46" height="24" rx="4"/><text class="d-mono" x="89" y="48" text-anchor="middle">9271</text>
+   <rect class="d-box-soft" x="118" y="32" width="46" height="24" rx="4"/><text class="d-mono" x="141" y="48" text-anchor="middle">382</text>
+   <rect class="d-bar-hi" x="170" y="32" width="52" height="24" rx="4"/><text fill="#fff" font-size="10.5" font-weight="600" x="196" y="48" text-anchor="middle">代码</text>
+   <rect class="d-bar-ink" x="228" y="32" width="54" height="24" rx="4"/><text fill="var(--paper)" font-size="10.5" font-weight="600" x="255" y="48" text-anchor="middle">推理</text>
+   <text class="d-mute" x="14" y="75">仅留存 1%–10% 高密度 Token → 喂给 L4 / L5</text>
+  </g>
+  <path class="d-line-dash" d="M652 140V178H470V124" marker-end="url(#am-3)"/>
+  <rect class="d-pill" x="504" y="166" width="186" height="22" rx="11"/>
+  <text class="d-sub" x="597" y="181" text-anchor="middle">↺ L9 线上成功轨迹脱敏回流</text>`;
+ } else if(n===4){
+  inner=`
+  <text class="d-mono" x="20" y="24">01 · 为什么 70B 单卡装不下？（16B/参数）</text>
+  <rect class="d-box-soft" x="20" y="34" width="270" height="150" rx="8"/>
+  <rect class="d-box" x="42" y="118" width="96" height="54" rx="5"/>
+  <line x1="34" y1="118" x2="146" y2="118" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text class="d-mute" x="152" y="122">单卡上限 180 GB</text>
+  <rect class="d-bar-4" x="52" y="46" width="76" height="72" rx="3"/><text fill="#fff" font-size="10.5" font-weight="600" x="90" y="78" text-anchor="middle">12B 优化器</text><text fill="#fff" font-size="9.5" x="90" y="94" text-anchor="middle">(840 GB)</text>
+  <rect class="d-bar-2" x="52" y="120" width="76" height="24" rx="2"/><text fill="#fff" font-size="10" x="90" y="136" text-anchor="middle">2B 梯度</text>
+  <rect class="d-bar-ink" x="52" y="146" width="76" height="22" rx="2"/><text fill="var(--paper)" font-size="10" x="90" y="161" text-anchor="middle">2B 权重</text>
+  <text class="d-title" x="152" y="66">总计 1,120 GB</text>
+  <text fill="var(--orange)" font-size="11" font-weight="550" x="152" y="84">严重溢出 OOM</text>
+  <text class="d-mute" x="152" y="150">必须靠多卡并行</text>
+  <text class="d-mute" x="152" y="166">把状态切开分摊</text>
+
+  <path class="d-line-flow" d="M294 108H324" marker-end="url(#ah-4)"/>
+
+  <text class="d-mono" x="328" y="24">02 · 多卡切分：ZeRO-3 水平分片 + TP/PP 协同</text>
+  <rect class="d-box-soft" x="328" y="34" width="474" height="150" rx="8"/>
+  <line x1="342" y1="80" x2="600" y2="80" stroke="var(--ink)" stroke-width="1.1" stroke-dasharray="4 3" opacity=".55"/>
+  <text class="d-mute" x="344" y="73">180 GB 安全水位线</text>
+  ${[0,1,2,3].map(i=>`<g transform="translate(${344+i*64},80)">
+   <rect class="d-box" x="0" y="0" width="54" height="72" rx="4"/>
+   <rect class="d-bar-4" x="6" y="16" width="42" height="30" rx="2"/>
+   <rect class="d-bar-2" x="6" y="48" width="42" height="10" rx="1.5"/>
+   <rect class="d-bar-ink" x="6" y="60" width="42" height="9" rx="1.5"/>
+   <text class="d-mute" x="27" y="88" text-anchor="middle">GPU ${i}</text>
+  </g>`).join('')}
+  <text class="d-sub" x="468" y="54" text-anchor="middle">ZeRO-3 / FSDP：每卡只存 1/N 状态</text>
+
+  <g transform="translate(616,48)">
+   <rect class="d-box" x="0" y="0" width="172" height="38" rx="6"/>
+   <rect class="d-bar-hi" x="10" y="9" width="8" height="20" rx="1.5"/><rect class="d-bar-ink" x="20" y="9" width="8" height="20" rx="1.5"/>
+   <text class="d-title" x="38" y="18">TP 张量并行</text><text class="d-mute" x="38" y="32">竖切单层矩阵（机内）</text>
+
+   <rect class="d-box" x="0" y="45" width="172" height="38" rx="6"/>
+   <rect class="d-bar-ink" x="10" y="54" width="18" height="5" rx="1"/><rect class="d-bar-2" x="10" y="61" width="18" height="5" rx="1"/><rect class="d-bar-4" x="10" y="68" width="18" height="5" rx="1"/>
+   <text class="d-title" x="38" y="63">PP 流水线并行</text><text class="d-mute" x="38" y="77">横切不同层 · DualPipe</text>
+
+   <rect class="d-box" x="0" y="90" width="172" height="38" rx="6"/>
+   <circle cx="15" cy="109" r="3.5" fill="var(--blue)"/><circle cx="25" cy="103" r="3" fill="var(--border)"/><circle cx="25" cy="115" r="3" fill="var(--border)"/>
+   <text class="d-title" x="38" y="108">CP / EP 专家并行</text><text class="d-mute" x="38" y="122">切超长序列 / MoE 专家</text>
+  </g>`;
+ } else if(n===5){
+  inner=`
+  <text class="d-mono" x="20" y="24">同一个问题“修好这个 Bug”在不同训练阶段的行为演变</text>
+  <g transform="translate(20,38)">
+   <rect class="d-box-soft" width="152" height="146" rx="8"/>
+   <text class="d-mono" x="12" y="20">BASE 基座</text>
+   <rect class="d-box" x="12" y="30" width="128" height="24" rx="4"/><text class="d-mute" x="20" y="46">问：修好这个 Bug</text>
+   <rect class="d-box" x="12" y="62" width="128" height="54" rx="4" stroke-dasharray="3 2"/>
+   <text class="d-mute" x="20" y="80">答：Bug 2: 请修复...</text>
+   <text class="d-mute" x="20" y="96">Bug 3: 请修复...</text>
+   <text class="d-sub" x="76" y="135" text-anchor="middle">只会续写 · 不懂指令</text>
+  </g>
+  <path class="d-line-flow" d="M174 110H194" marker-end="url(#ah-5)"/>
+
+  <g transform="translate(196,38)">
+   <rect class="d-box" width="188" height="146" rx="8"/>
+   <text class="d-mono" x="12" y="20">SFT 示范 + DPO 偏好</text>
+   <rect class="d-box-hi" x="12" y="32" width="164" height="36" rx="5"/>
+   <circle cx="26" cy="50" r="8" fill="var(--field2)" stroke="var(--ink)"/><path class="d-ico" d="M22.5 50.5l2.5 2.5 5-5.5"/>
+   <text class="d-sub" x="42" y="48">好回答：定位并给补丁</text><text class="d-mute" x="42" y="61">提高概率 ↑</text>
+   <rect class="d-box-soft" x="12" y="76" width="164" height="36" rx="5"/>
+   <circle cx="26" cy="94" r="8" fill="var(--paper)" stroke="var(--border)"/><path stroke="var(--mute)" stroke-width="1.4" d="M23 91l6 6M29 91l-6 6"/>
+   <text class="d-mute" x="42" y="92">差回答：敷衍/胡编</text><text class="d-mute" x="42" y="105">降低概率 ↓</text>
+   <text class="d-sub" x="94" y="135" text-anchor="middle">学会对话格式与安全边界</text>
+  </g>
+  <path class="d-line-flow" d="M386 110H406" marker-end="url(#ah-5)"/>
+
+  <g transform="translate(408,38)">
+   <rect class="d-box-hi" width="394" height="146" rx="8"/>
+   <text class="d-mono" x="14" y="20">GRPO / RLVR：同题多次采样 → 跑单测验证 → 组内优胜劣汰</text>
+   <rect class="d-box-soft" x="14" y="64" width="66" height="38" rx="6"/><text class="d-title" x="47" y="87" text-anchor="middle">同一题</text>
+   <path class="d-line" d="M80 83L122 46M80 83L122 70M80 83L122 96M80 83L122 120"/>
+   ${[46,70,96,120].map((y,i)=>`
+    <rect class="d-box" x="122" y="${y-10}" width="72" height="20" rx="4"/>
+    <text class="d-mute" x="158" y="${y+4}" text-anchor="middle">解法 #${i+1}</text>
+    <path class="d-line" d="M194 ${y}H226"/>
+    <circle cx="236" cy="${y}" r="8" fill="${i===0||i===2?'var(--ink)':'var(--paper)'}" stroke="${i===0||i===2?'var(--ink)':'var(--border)'}" stroke-width="1.3"/>
+    ${i===0||i===2?`<path stroke="var(--paper)" stroke-width="1.5" fill="none" d="M232.5 ${y+.5}l2.5 2.5 5-5.5"/>`:`<path stroke="var(--mute)" stroke-width="1.4" d="M233 ${y-3}l6 6M239 ${y-3}l-6 6"/>`}
+    <rect fill="${i===0||i===2?'var(--blue)':'var(--violet)'}" opacity="${i===0||i===2?.88:.6}" x="${i===0||i===2?298:264}" y="${y-5}" width="34" height="10" rx="2"/>
+   `).join('')}
+   <line x1="298" y1="34" x2="298" y2="132" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2"/>
+   <text class="d-mute" x="236" y="138" text-anchor="middle">验证器</text>
+   <text class="d-mute" x="298" y="138" text-anchor="middle">组内优势 Aᵢ</text>
+   <text class="d-title" x="358" y="76" text-anchor="middle">奖励 +1</text>
+   <text class="d-mute" x="358" y="94" text-anchor="middle">强化思考链</text>
+  </g>`;
+ } else if(n===6){
+  inner=`
+  <text class="d-mono" x="20" y="24">01 · Prefill 并行读题（TTFT）</text>
+  <rect class="d-box-soft" x="20" y="34" width="194" height="150" rx="8"/>
+  ${[0,1,2,3,4,5].map(i=>`<rect class="d-bar-ink" opacity="${.2+i*.11}" x="34" y="${50+i*16}" width="54" height="10" rx="2"/><path class="d-line" d="M92 ${55+i*16}H122" marker-end="url(#ah-6)"/>`).join('')}
+  <rect class="d-box-hi" x="126" y="48" width="74" height="96" rx="7"/>
+  <text class="d-title" x="163" y="92" text-anchor="middle">矩阵乘</text>
+  <text class="d-mute" x="163" y="110" text-anchor="middle">吃算力</text>
+  <text class="d-sub" x="117" y="168" text-anchor="middle">一次读完所有输入</text>
+
+  <path class="d-line-flow" d="M216 108H242" marker-end="url(#ah-6)"/>
+
+  <text class="d-mono" x="246" y="24">02 · KV Cache 物理分页池（Paged + 前缀复用）</text>
+  <rect class="d-box-hi" x="246" y="34" width="310" height="150" rx="8"/>
+  <rect fill="var(--field2)" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="3 2" x="260" y="48" width="114" height="92" rx="6"/>
+  <text class="d-sub" x="317" y="64" text-anchor="middle">共享前缀页（只存一份）</text>
+  ${[0,1,2,3,4,5].map(i=>`<rect class="d-bar-hi" opacity=".82" x="${272+(i%3)*32}" y="${74+Math.floor(i/3)*30}" width="26" height="22" rx="3"/><text fill="#fff" font-size="9.5" x="${285+(i%3)*32}" y="${88+Math.floor(i/3)*30}" text-anchor="middle">P${i+1}</text>`).join('')}
+  <text class="d-mute" x="462" y="64" text-anchor="middle">各请求私有分页（零碎片）</text>
+  ${[0,1,2,3].map(i=>`<rect class="d-bar-ink" opacity=".78" x="${392+i*38}" y="74" width="30" height="22" rx="3"/><text fill="var(--paper)" font-size="9.5" x="${407+i*38}" y="88" text-anchor="middle">A${i+1}</text>`).join('')}
+  ${[0,1,2].map(i=>`<rect class="d-bar-2" x="${392+i*38}" y="104" width="30" height="22" rx="3"/><text fill="#fff" font-size="9.5" x="${407+i*38}" y="118" text-anchor="middle">B${i+1}</text>`).join('')}
+  <rect class="d-box-soft" x="506" y="104" width="30" height="22" rx="3" stroke-dasharray="2 2"/>
+  <text class="d-mute" x="401" y="166" text-anchor="middle">GQA / MLA 可再把单页体积压缩 80%–93%</text>
+
+  <path class="d-line-flow" d="M558 108H584" marker-end="url(#ah-6)"/>
+
+  <text class="d-mono" x="588" y="24">03 · Decode 逐字流（TPOT）</text>
+  <rect class="d-box-soft" x="588" y="34" width="214" height="150" rx="8"/>
+  ${['t₁','t₂','t₃','t₄'].map((t,i)=>`<rect class="${i===3?'d-box-hi':'d-box'}" x="${602+i*48}" y="78" width="36" height="36" rx="6"/><text class="d-title" x="${620+i*48}" y="100" text-anchor="middle">${t}</text>${i<3?`<path class="d-line-flow" d="M${638+i*48} 96H${650+i*48}"/>`:''}`).join('')}
+  <path class="d-line-dash" d="M764 116V142H620V118" marker-end="url(#am-6)"/>
+  <text class="d-mute" x="695" y="158" text-anchor="middle">每吐 1 字读全量权重 + 追加 KV</text>
+  <text class="d-sub" x="695" y="60" text-anchor="middle">吃显存带宽 · 可配 PD 分离</text>`;
+ } else if(n===7){
+  inner=`
+  <text class="d-mono" x="20" y="24">ReAct 闭环：大脑决策 → MCP 调工具（沙箱隔离）→ 日志压缩 → 高危审批 → 回传大脑</text>
+  <g transform="translate(26,56)">
+   <rect class="d-box-hi" width="136" height="104" rx="12"/>
+   <path class="d-line" d="M46 34L68 24L90 34L68 48Z M68 24V48"/>
+   <circle cx="46" cy="34" r="3.5" fill="var(--ink)"/><circle cx="68" cy="24" r="3.5" fill="var(--ink)"/>
+   <circle cx="90" cy="34" r="3.5" fill="var(--blue)"/><circle cx="68" cy="48" r="3.5" fill="var(--ink)"/>
+   <text class="d-title" x="68" y="72" text-anchor="middle">大模型大脑</text>
+   <text class="d-mute" x="68" y="90" text-anchor="middle">只思考 · 不碰电脑</text>
+  </g>
+
+  <path class="d-line-flow" d="M162 84H228" marker-end="url(#ah-7)"/>
+  <text class="d-mute" x="195" y="75" text-anchor="middle">工具指令</text>
+
+  <rect fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 3" x="232" y="38" width="244" height="92" rx="10"/>
+  <text class="d-mono" x="246" y="56">MICROVM 安全沙箱笼（MCP 协议）</text>
+  <g transform="translate(248,68)">
+   <rect class="d-box-soft" width="64" height="48" rx="6"/>
+   <path class="d-ico" d="M22 14h12l6 6v14H22z" stroke-width="1.2"/><text class="d-mute" x="32" y="42" text-anchor="middle">读代码</text>
+  </g>
+  <g transform="translate(322,68)">
+   <rect class="d-box-soft" width="64" height="48" rx="6"/>
+   <path class="d-ico" d="M22 17l6 5-6 5M31 27h9" stroke-width="1.3"/><text class="d-mute" x="32" y="42" text-anchor="middle">跑终端</text>
+  </g>
+  <g transform="translate(396,68)">
+   <rect class="d-box-soft" width="64" height="48" rx="6"/>
+   <ellipse cx="32" cy="17" rx="9" ry="3.5" class="d-ico" stroke-width="1.2"/><path class="d-ico" d="M23 17v10c0 2 4 3.5 9 3.5s9-1.5 9-3.5V17" stroke-width="1.2"/><text class="d-mute" x="32" y="42" text-anchor="middle">查数据</text>
+  </g>
+
+  <path class="d-line-flow" d="M478 84H522" marker-end="url(#ah-7)"/>
+  <g transform="translate(526,38)">
+   <rect class="d-box" width="272" height="92" rx="10"/>
+   <text class="d-mono" x="14" y="20">上下文压缩器（COMPACTION）</text>
+   <rect class="d-bar-4" x="16" y="32" width="54" height="7" rx="2"/><rect class="d-bar-4" x="16" y="42" width="62" height="7" rx="2"/>
+   <rect class="d-bar-4" x="16" y="52" width="48" height="7" rx="2"/><rect class="d-bar-4" x="16" y="62" width="58" height="7" rx="2"/>
+   <text class="d-mute" x="44" y="83" text-anchor="middle">48K 报错</text>
+   <polygon points="88,36 128,48 128,62 88,74" fill="var(--field2)" stroke="var(--ink)" stroke-width="1.1"/>
+   <path class="d-line-hi" d="M132 55H154" marker-end="url(#ah-7)"/>
+   <rect class="d-box-hi" x="158" y="38" width="98" height="36" rx="5"/>
+   <text class="d-sub" x="207" y="54" text-anchor="middle">2K 关键断言</text>
+   <text class="d-mute" x="207" y="67" text-anchor="middle">防爆窗口</text>
+  </g>
+
+  <path class="d-line-dash" d="M662 132V168H490" marker-end="url(#am-7)"/>
+  <g transform="translate(274,146)">
+   <rect class="d-box-warn" width="212" height="42" rx="21"/>
+   <circle cx="24" cy="21" r="10" fill="var(--field2)" stroke="var(--ink)" stroke-width="1.2"/>
+   <path stroke="var(--ink)" stroke-width="1.4" fill="none" d="M24 16v6M24 25h.01"/>
+   <text class="d-title" x="44" y="19">HITL 人工审批闸门</text>
+   <text class="d-mute" x="44" y="33">外部写库 / 发布前必须确认</text>
+  </g>
+  <path class="d-line-dash" d="M272 168H94V162" marker-end="url(#am-7)"/>`;
+ } else if(n===8){
+  inner=`
+  <text class="d-mono" x="20" y="24">电路分流图：护栏拦截恶意输入 → RAG 补资料 → 按置信度分流大小模型</text>
+  <circle cx="34" cy="96" r="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.3"/>
+  <text class="d-sub" x="34" y="100" text-anchor="middle">问</text>
+  <path class="d-line-flow" d="M52 96H94" marker-end="url(#ah-8)"/>
+
+  <g transform="translate(98,64)">
+   <path d="M28 0L56 10V34C56 50 42 62 28 66C14 62 0 50 0 34V10Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.35"/>
+   <text class="d-sub" x="28" y="30" text-anchor="middle">输入</text><text class="d-sub" x="28" y="44" text-anchor="middle">护栏</text>
+  </g>
+  <path class="d-line-warn" d="M126 132V162H172" marker-end="url(#aw-8)"/>
+  <rect class="d-box-warn" x="176" y="148" width="112" height="28" rx="14"/>
+  <text class="d-mute" x="232" y="166" text-anchor="middle">拦截注入 / 越狱</text>
+
+  <path class="d-line-flow" d="M156 96H206" marker-end="url(#ah-8)"/>
+  <g transform="translate(210,66)">
+   <path class="d-box" d="M0 10C0 4 14 0 32 0C50 0 64 4 64 10V52C64 58 50 62 32 62C14 62 0 58 0 52Z"/>
+   <ellipse cx="32" cy="10" rx="32" ry="9" fill="var(--field2)" stroke="var(--border)" stroke-width="1.1"/>
+   <text class="d-title" x="32" y="38" text-anchor="middle">RAG</text>
+   <text class="d-mute" x="32" y="52" text-anchor="middle">知识库</text>
+  </g>
+  <path class="d-line-flow" d="M276 96H326" marker-end="url(#ah-8)"/>
+
+  <polygon points="366,62 406,96 366,130 326,96" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.45"/>
+  <text class="d-title" x="366" y="94" text-anchor="middle">路由</text>
+  <text class="d-mute" x="366" y="109" text-anchor="middle">判难度</text>
+
+  <path fill="none" stroke="var(--ink)" stroke-width="3.2" opacity=".75" d="M406 96C432 96 432 58 468 58" marker-end="url(#ah-8)"/>
+  <text class="d-sub" x="434" y="48">75% 简单</text>
+  <rect class="d-box" x="472" y="38" width="146" height="44" rx="7"/>
+  <text class="d-title" x="545" y="58" text-anchor="middle">轻量小模型</text>
+  <text class="d-mute" x="545" y="73" text-anchor="middle">极快 · 省 60%–85% 费用</text>
+
+  <path class="d-line-dash" d="M406 96C432 96 432 134 468 134" marker-end="url(#am-8)"/>
+  <text class="d-mute" x="434" y="152">25% 难题</text>
+  <rect class="d-box-hi" x="472" y="112" width="146" height="44" rx="7"/>
+  <text class="d-title" x="545" y="132" text-anchor="middle">旗舰强模型</text>
+  <text class="d-mute" x="545" y="147" text-anchor="middle">置信度不足时升级</text>
+
+  <path class="d-line-hi" d="M618 60H650V96H680" marker-end="url(#ah-8)"/>
+  <path class="d-line-hi" d="M618 134H650V96"/>
+  <g transform="translate(684,64)">
+   <path d="M28 0L56 10V34C56 50 42 62 28 66C14 62 0 50 0 34V10Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.35"/>
+   <text class="d-sub" x="28" y="30" text-anchor="middle">输出</text><text class="d-sub" x="28" y="44" text-anchor="middle">护栏</text>
+  </g>
+  <path class="d-line-flow" d="M742 96H776" marker-end="url(#ah-8)"/>
+  <circle cx="792" cy="96" r="13" fill="var(--ink)"/><path stroke="var(--paper)" stroke-width="1.8" fill="none" d="M786.5 96.5l3.8 3.8 7.2-8"/>`;
+ } else {
+  inner=`
+  <text class="d-mono" x="20" y="24">01 · Trace 时间轴瀑布图（秒级定位长尾根因）</text>
+  <rect class="d-box-soft" x="20" y="34" width="446" height="150" rx="8"/>
+  ${[[130,'0ms'],[210,'250ms'],[290,'500ms'],[370,'750ms'],[446,'1s']].map(([x,lbl])=>`<line class="d-grid-line" x1="${x}" y1="44" x2="${x}" y2="156"/><text class="d-mute" x="${x}" y="172" text-anchor="middle">${lbl}</text>`).join('')}
+  <line x1="322" y1="42" x2="322" y2="160" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".65"/>
+  <text class="d-mute" x="326" y="54">SLO 600ms</text>
+  <text class="d-sub" x="32" y="72">L8 路由护栏</text><rect class="d-bar-2" x="130" y="61" width="16" height="13" rx="3"/>
+  <text class="d-sub" x="32" y="98">L6 排队等待</text><rect class="d-bar-hi" x="146" y="87" width="176" height="13" rx="3"/><text class="d-sub" x="328" y="98">排队尖峰</text>
+  <text class="d-sub" x="32" y="124">L7 工具执行</text><rect class="d-bar-4" x="322" y="113" width="48" height="13" rx="3"/>
+  <text class="d-sub" x="32" y="150">L6 解码吐字</text><rect class="d-bar-ink" x="370" y="139" width="64" height="13" rx="3"/>
+
+  <text class="d-mono" x="484" y="24">02 · 三层评测金字塔（Evals）</text>
+  <rect class="d-box-soft" x="484" y="34" width="318" height="150" rx="8"/>
+  <polygon class="d-box-hi" points="643,44 576,82 710,82"/>
+  <text class="d-sub" x="643" y="74" text-anchor="middle">线上抽检</text>
+  <polygon class="d-box" points="572,87 714,87 746,125 540,125"/>
+  <text class="d-sub" x="643" y="111" text-anchor="middle">校准版 LLM 裁判打分</text>
+  <polygon class="d-box" points="536,130 750,130 784,170 502,170"/>
+  <text class="d-title" x="643" y="155" text-anchor="middle">确定性单测 / Schema / 权限校验</text>`;
+ }
+ return `<div class="diagramBox"><div class="diagramHead"><span><span class="dh-tag">VISUAL GUIDE · L${n}</span>　${title}</span><span class="dh-hint">${hint}</span></div><div class="diagramCanvas"><svg viewBox="0 0 820 202" role="img" aria-label="${title}">${svgDefs(n)}${inner}</svg></div></div>`;
+}
 // Each chapter has a local source list. A numbered reference opens that source directly.
 const demos={};
 function lessonHeader(n){
- const l=layers[n],a=lessons[n],sources=a.refs.map(([key,name,origin,guide])=>({name,origin,guide,url:papers[key][2]}));
+ const l=layers[n],a=lessons[n],g=layerGuide[n],sources=a.refs.map(([key,name,origin,guide])=>({name,origin,guide,url:papers[key][2]}));
  const external='target="_blank" rel="noopener noreferrer"';
  const body=t=>t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\[(\d+)\]/g,(_,i)=>{
    const src=sources[i-1];
    return `&#8288;<sup><a class="cite" href="${src.url}" ${external} title="${src.name} · ${src.guide}" aria-label="来源 ${i}，${src.name}">[${i}]</a></sup>`;
  });
  const figure=n===9?`<svg class="iso-svg" viewBox="0 0 640 650" aria-hidden="true">${layers.slice(1).map((_,i)=>`<use href="#piece${i+1}"/>`).join('')}</svg>`:`<svg class="iso-svg" viewBox="${viewports[n-1]}" aria-hidden="true"><use href="#piece${n}"/></svg>`;
+ const relChips=arr=>arr.length?`<div class="relLinks">${arr.map(i=>`<a href="#l${i}">L${i} ${layers[i][0]}</a>`).join('')}</div>`:'';
  return `<div class="section-head">
-  <div class="kicker"><span>L${n}</span>${l[5]}</div>
+  <div class="kicker"><span>L${n}</span>${l[0]} · ${l[1]}</div>
   <div class="readLinks"><a href="#exercise${n}" class="link"><span class="long">跳到实验</span><span class="short">实验</span> ${icon('arrow-down',14)}</a><a href="#blueprint" data-return="${n}" class="link"><span class="long">在图谱中查看</span><span class="short">全景</span> ${icon('arrow-up',14)}</a></div>
  </div>
- <div class="headline"><div><h2>${a.title}</h2><p class="lead">${a.scene}</p></div>
+ <div class="headline"><div><h2>${g.headline}</h2><p class="lead">${g.summary}</p></div>
  <a href="#blueprint" class="miniDeck" data-return="${n}" aria-label="查看${l[0]}的架构位置">${figure}</a></div>
+ <div class="analogyBanner"><span class="ab-badge">通俗类比</span><p><strong>${g.analogy}</strong> —— ${g.analogyDetail}</p></div>
+ ${chapterDiagram(n)}
+ <div class="secSubTitle"><span class="tag-mono">CORE CONCEPTS</span>本层必懂的四个基础概念</div>
+ <div class="conceptGrid">${g.concepts.map(([title,desc],i)=>`<div class="conceptCard"><h4><span class="c-num">0${i+1}</span>${title}</h4><p>${desc}</p></div>`).join('')}</div>
+ <div class="secSubTitle"><span class="tag-mono">ARCHITECTURE RELATIONS</span>承上启下 · 它如何与上下层协作？</div>
+ <div class="relStrip">
+  <div class="relCol"><div class="rc-kicker">${icon('arrow-up',13)}${g.rel.up.label}</div><p>${g.rel.up.text}</p>${relChips(g.rel.up.layers)}</div>
+  <div class="relCol rc-mid"><div class="rc-kicker">${icon(l[2],13)}本层核心职责 · L${n}</div><p>${g.rel.mid}</p></div>
+  <div class="relCol"><div class="rc-kicker">${icon('arrow-down',13)}${g.rel.down.label}</div><p>${g.rel.down.text}</p>${relChips(g.rel.down.layers)}</div>
+ </div>
+ <div class="deepDiveHead"><span class="dd-pill">工程实战剖析</span><h3>${a.title}</h3></div>
+ <p class="lead" style="margin-bottom:16px">${a.scene}</p>
  <ol class="process" aria-label="${l[0]}的输入、处理和输出">${a.chain.map((label,i)=>`<li>${icon(['file-text',l[2],'circle-check'][i],18)}<span>${label}</span></li>`).join(`<li aria-hidden="true">${icon('arrow-right',16)}</li>`)}</ol>
  <div class="lesson">
   <div class="story">${a.story.map(([title,desc])=>`<div><h3>${title}</h3><p>${body(desc)}</p></div>`).join('')}
@@ -1804,7 +2722,7 @@ function lessonHeader(n){
   </aside>
  </div>
  <div id="exercise${n}" class="experiment"><div>
-  <div class="kicker">对照实验</div><h3>${a.lab}</h3><p>${a.example}</p>
+  <div class="kicker">动手验证瓶颈</div><h3>${a.lab}</h3><p>${a.example}</p>
  </div><button class="preset" data-act="demo" data-n="${n}">载入对照 ${icon('arrow-down',15)}</button></div>`;
 }
 function remember(n){
@@ -1842,7 +2760,7 @@ function demoBar(n){
 
 // Marks are controls. The range inputs and button labels expose the same values to keyboards.
 const chartNames=['','Roofline · 对数坐标','分块计算与四卡通信','筛选前后的数据量','单卡显存分布','组内优势与验证结果','缓存布局对比','上下文变化','路由决策','请求延迟分布'];
-const colors=['var(--action)','var(--aqua)','var(--violet)','var(--orange)'];
+const colors=['var(--ink)','var(--aqua)','var(--violet)','var(--border)'];
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const sel=(n,k,i)=>`data-n="${n}" data-key="${k}" data-val="${i}" aria-pressed="${S[n][k]===i}"`;
 const legend=(names,cols=colors)=>`<div class="legend">${names.map((v,i)=>`<span><i style="background:${cols[i]}"></i>${v}</span>`).join('')}</div>`;
@@ -1891,7 +2809,7 @@ function plot(n,m){
  if(n===5){
    const top=Math.max(.01,...m.adv.map(Math.abs));
    return `<div class="subhead">优势 A · 点击任一回答切换验证结果</div><div class="rewards" style="--count:${m.group.length}">${m.adv.map((a,i)=>`<button data-act="reward" data-idx="${i}" title="样本 ${i+1} · 优势 ${number(a)}" aria-label="回答 ${i+1}，${m.group[i]?'通过':'失败'}，优势 ${number(a)}" aria-pressed="${!!m.group[i]}"><span class="adv"><i class="${a<0?'negative':''}" style="height:${Math.abs(a)/top*43}%"></i></span><b>${m.group[i]}</b></button>`).join('')}</div>
-   ${legend(['提高概率','降低概率'],['var(--aqua)','var(--orange)'])}<p class="caption">底部表示奖励，1 为通过，0 为失败。${m.adv.some(v=>v!==0)?`柱高按组内最大绝对值 ${number(Math.max(...m.adv.map(Math.abs)))} 缩放。`:"所有回答的优势都为 0。"}</p>`;
+   ${legend(['提高概率','降低概率'],['var(--ink)','var(--violet)'])}<p class="caption">底部表示奖励，1 为通过，0 为失败。${m.adv.some(v=>v!==0)?`柱高按组内最大绝对值 ${number(Math.max(...m.adv.map(Math.abs)))} 缩放。`:"所有回答的优势都为 0。"}</p>`;
  }
  if(n===6){
    const q=m.shared/m.T,unused=1-m.T/131072,share=s.alloc===2?m.shared*m.per/2**30:0;
@@ -1915,7 +2833,7 @@ function plot(n,m){
  }
  if(n===9){
    const parts=m.data[s.inspect],duration=m.totals[s.inspect],mx=Math.max(s.slo,...m.totals);
-   return `<div class="subhead">100 次模拟请求 · 点击或拖动查看单次追踪</div><div class="traces">${m.totals.map((v,i)=>`<button title="#${i+1} · ${v} ms" aria-label="请求 ${i+1}，${v} 毫秒" ${sel(9,'inspect',i)} style="--h:${100*v/mx}%;--c:${v>s.slo?'var(--orange)':'var(--violet)'}" tabindex="-1"><i></i></button>`).join('')}<i style="bottom:${100*s.slo/mx}%"></i></div><p class="caption">虚线为 ${s.slo} ms 时限，橙色表示超时。</p>
+   return `<div class="subhead">100 次模拟请求 · 点击或拖动查看单次追踪</div><div class="traces">${m.totals.map((v,i)=>`<button title="#${i+1} · ${v} ms" aria-label="请求 ${i+1}，${v} 毫秒" ${sel(9,'inspect',i)} style="--h:${100*v/mx}%;--c:${v>s.slo?'var(--warn)':'var(--violet)'}" tabindex="-1"><i></i></button>`).join('')}<i style="bottom:${100*s.slo/mx}%"></i></div><p class="caption">虚线为 ${s.slo} ms 时限，红色表示超时。</p>
    <div class="between"><b>请求 #${s.inspect+1} · ${duration} ms</b><div class="arrows">${ib('backTrace','chevron-left','上一条请求')}${ib('nextTrace','chevron-right','下一条请求')}</div></div>
    ${strip(parts,duration)}${legend(['排队','预填充','解码','校验'].map((v,i)=>v+' '+parts[i]+' ms'))}<p class="caption">独立策略事件 · ${s.gate?'授权检查拒绝写入，外部操作次数为 0。':'已授权读取，记录请求标识与耗时。'}不计入上方延迟样本。</p>`;
  }
@@ -1930,7 +2848,36 @@ function plotPD(m){
 }
 
 
+function buildOverview(){
+ const pill=n=>`<a href="#l${n}">L${n} ${layers[n][0]}</a>`;
+ const seq=arr=>arr.map((n,i)=>(i?'<span class="arr">→</span>':'')+pill(n)).join('');
+ html('#overview',`<div class="kicker"><span>START HERE</span>全景导读 · 零基础入门</div>
+ <h2>九层架构不是孤立的积木，而是三条咬合运转的主线</h2>
+ <p class="lead">如果你是第一次接触 AI 基础设施，可以先记住一个最简单的心智模型：<strong>L1–L5 负责“把模型造出来”，L6–L8 负责“把模型用起来”，而 L9 像神经系统一样纵向贯穿全栈，让系统越跑越快、越用越聪明。</strong></p>
+ ${overviewDiagram()}
+ <div class="trackGrid">
+  <div class="trackCard">
+   <div class="tc-head"><span class="tc-kicker">01 · 造模型（训练主线）</span>${icon('boxes',17)}</div>
+   <h3>从电力和语料，锻造出聪明的大脑</h3>
+   <p>先用成千上万张芯片（L1）和高速互联集群（L2）搭出超级算力底座，再把清洗精选后的海量数据（L3）喂进去——先通过预训练（L4）习得通用知识，再经后训练（L5）学会听指令与深度思考。</p>
+   <div class="flowPills">${seq([1,2,3,4,5])}</div>
+  </div>
+  <div class="trackCard">
+   <div class="tc-head"><span class="tc-kicker">02 · 用模型（推理与产品主线）</span>${icon('zap',17)}</div>
+   <h3>从用户一句话，到可靠交付结果</h3>
+   <p>用户发出请求后，应用工作流（L8）先做安全过滤和模型路由；需要动手查文件、跑代码时交给智能体运行时（L7）；每次思考都由推理服务（L6）高速吐字，最终落回底层算子（L2）和芯片（L1）执行。</p>
+   <div class="flowPills">${seq([8,7,6,2,1])}</div>
+  </div>
+  <div class="trackCard">
+   <div class="tc-head"><span class="tc-kicker">03 · 持续进化（观测与数据飞轮）</span>${icon('scan-eye',17)}</div>
+   <h3>贯穿全栈的质检雷达与闭环反哺</h3>
+   <p>观测与评估（L9）并不堆在最顶上，而是纵向接入 L1–L8 每一层：定位慢在哪一环、核验回答有没有做对、守住成本与权限边界，并把线上真实脱敏轨迹反哺回 L3 数据与 L5 后训练，驱动下一代升级。</p>
+   <div class="flowPills">${pill(9)}<span class="arr">↺</span>${pill(3)}${pill(5)}${pill(6)}${pill(8)}</div>
+  </div>
+ </div>`);
+}
 function buildLabs(){
+ buildOverview();
  html('#chapters',layers.slice(1).map((l,j)=>{
    const n=j+1,notes=reading[n];
    return `<section id="l${n}" class="chapter">
@@ -2166,7 +3113,8 @@ function search(){
  const q=$('#finder input').value.trim();
  let results=[];
  layers.slice(1).forEach((l,j)=>{
-   if(normalize(['L'+(j+1),...l,...topics[j+1],lessons[j+1].title,lessons[j+1].scene,...lessons[j+1].story.flat(),lessons[j+1].decision,lessons[j+1].example,chartNames[j+1],...reading[j+1].flat(),...(fieldNotes[j+1]||[]).flat()].join(' ')).includes(normalize(q)))
+   const g=layerGuide[j+1];
+   if(normalize(['L'+(j+1),...l,...topics[j+1],g.headline,g.summary,g.analogy,g.analogyDetail,...g.heroConcepts.flat(),...g.concepts.flat(),g.rel.up.text,g.rel.mid,g.rel.down.text,lessons[j+1].title,lessons[j+1].scene,...lessons[j+1].story.flat(),lessons[j+1].decision,lessons[j+1].example,chartNames[j+1],...reading[j+1].flat(),...(fieldNotes[j+1]||[]).flat()].join(' ')).includes(normalize(q)))
    results.push(`<a href="#l${j+1}">${icon(l[2],16)}<span>L${j+1}　${l[5]}</span>${icon('arrow-right',15)}</a>`);
  });
  for(const [id,arr] of Object.entries(readers)){
@@ -2202,10 +3150,10 @@ function initReader(){
 
 
 let flat=false, editing=false;
-const brand=`<a class="brand" href="#blueprint"><svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M1 22l16 8 16-8v4l-16 8-16-8zm0-7l16 8 16-8v4l-16 8-16-8z"/><path fill="var(--blue)" d="M1 9 17 1l16 8-16 8z"/><path fill="var(--blue)" d="M1 9l16 8 16-8v3l-16 8-16-8z"/></svg>AI 基础设施图谱</a>`;
+const brand=`<a class="brand" href="#blueprint"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 2.5 21 19.5h-4.1L12 10.2 7.1 19.5H3L12 2.5Z" fill="currentColor"/><circle cx="12" cy="17.2" r="2.3" fill="var(--blue)"/></svg>AI 基础设施图谱</a>`;
 function renderRail(){
- const toc=`<nav><a href="#blueprint" class="nav here">架构全景</a><h3>分层详解</h3>
- ${layers.slice(1).map((l,i)=>`<a class="nav" href="#l${i+1}"><span class="nc">L${i+1}</span>${l[5]}</a>`).join('')}
+ const toc=`<nav><a href="#blueprint" class="nav here">架构全景</a><a href="#overview" class="nav">全景导读</a><h3>分层详解</h3>
+ ${layers.slice(1).map((l,i)=>`<a class="nav" href="#l${i+1}"><span class="nc">L${i+1}</span>${l[0]}</a>`).join('')}
  <h3>参考资料</h3><a href="#lexicon" class="nav">术语词典</a><a href="#bibliography" class="nav">论文与文档</a></nav>`;
  html('#rail',toc);
  html('#contents',`<div class="between"><strong>目录</strong>${ib('close','x','关闭目录')}</div>${toc}`);
@@ -2227,16 +3175,16 @@ function setView(next){
 function stageTools(full){
  html('#stageTools',ib('expand',full?'minimize-2':'maximize-2',full?'退出放大':'放大图谱'));
 }
+function decorateSchematic(){}
 function prepare(){
  renderRail();
  let scheme='light';try{scheme=localStorage.getItem('infra:theme')==='dark'?'dark':'light'}catch{}
  applyTheme(scheme);
- const hints={all:'九层技术栈',train:'从语料到模型',infer:'从请求到 Token',agent:'从工具调用到反馈',focus:'从交互轨迹到评估'};
- html('#modes',Object.entries(flows).map(([k,[name,ic]])=>`<button data-mode="${k}">${icon(ic,22)}<span><b><span class="long">${k==='all'?'架构全景':k==='train'?'预训练链路':name}</span><span class="short">${{all:'全景',train:'预训练',infer:'在线推理',agent:'Agent',focus:'2026'}[k]}</span></b><small>${hints[k]}</small></span>${icon('arrow-up-right',15)}</button>`).join(''));
- html('#markers',layers.slice(1).map((l,i)=>`<button id="mark${i+1}" class="mark" data-layer="${i+1}"><b>L${i+1}</b><span class="layer-name">${l[0]}<small>${l[1]}</small></span><span class="topics">${topics[i+1].map(t=>`<span>${t}</span>`).join('')}</span></button>`).reverse().join(''));
+ const roleOf=n=>n===9?'贯穿全栈':n>=6?'用模型':'造模型';
+ html('#markers',layers.slice(1).map((l,i)=>`<button id="mark${i+1}" class="mark" data-layer="${i+1}"><span class="mark-ico" aria-hidden="true">${icon(l[2],14)}</span><b>L${i+1}</b><span class="layer-name">${l[0]}<small>${l[1]}</small></span><span class="mark-role">${roleOf(i+1)}</span><span class="topics">${topics[i+1].map(t=>`<span>${t}</span>`).join('')}</span></button>`).reverse().join(''));
  html('#views',`<button data-view="iso">${icon('box',15)}等距</button><button data-view="flat">${icon('panels-top-left',15)}平面</button>`);
  $('#hint').insertAdjacentHTML('beforebegin','<span class="gesture" aria-hidden="true">'+icon('move-horizontal',15)+'横向拖动展开或收拢</span>');
- wireRack();setView(false);stageTools(false);showMap();
+ decorateSchematic();wireRack();setView(false);stageTools(false);showMap();
 }
 
 function stop(){
@@ -2266,46 +3214,30 @@ function chooseLayer(n){
  selected=n;showMap();
 }
 function showMap(){
- const path=flows[mode][2];
- if(path.length)selected=path[pointer][0];
- flush=false;
- const n=selected,l=layers[n];
- $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ flush=false;pullTarget=78;
+ const n=selected,l=layers[n],g=layerGuide[n];
  $$('.mark').forEach(b=>{
-   const id=+b.dataset.layer, fade=!!path.length&&!path.some(([v])=>v===id);
+   const id=+b.dataset.layer;
    b.setAttribute('aria-pressed',id===n);
-   b.classList.toggle('fade',fade);$('#deck'+id).classList.toggle('fade',fade);
+   b.classList.remove('fade');$('#deck'+id).classList.remove('fade');
  });
- html('#transport',path.length?`<div class="route">${ib('play',playing?'pause':'play',playing?'暂停推演':'播放推演')}${path.map(([v],i)=>`${i?icon('chevron-right',13):''}<button data-step="${i}" title="${layers[v][0]}" aria-label="第 ${i+1} 步，${layers[v][0]}" aria-pressed="${i===pointer}">L${v}</button>`).join('')}</div>`:'');
- const desc=path.length?`<b>${pointer+1} / ${path.length}</b> ${path[pointer][1]}`:l[4];
- const lab=['','芯片','算子','数据','训练','后训练','推理','运行时','路由','观测'][n];
- html('#inspector',`<div class="infoHead"><div class="kicker"><span>L${n}</span>${l[1]}</div><div class="arrows">${ib('prev','chevron-left',path.length?'上一步':'上一层')}${ib('next','chevron-right',path.length?'下一步':'下一层')}</div></div>
- <div class="intro"><h2>${l[0]}</h2><p>${desc}</p></div>
- <div class="minilab">
-   <div id="quick" role="status"></div>
-   <div class="edit"><div class="between"><b>${l[0]}</b>${ib('miniReset','rotate-ccw','还原本层参数')}</div><div class="controls" id="miniControls">${controls(n,true)}</div></div>
+ const relBtns=(arr,fallback)=>arr.length?arr.slice(0,3).map(i=>`<button class="rel-tag" data-layer="${i}" title="切换到 L${i} ${layers[i][0]}">L${i} ${layers[i][0]}</button>`).join(''):`<span class="rel-tag">${fallback}</span>`;
+ const upSummary=n===1?'位于物理最底层，直接由芯片工艺与供电散热支撑':n===9?'纵向贯穿 L1–L8，实时采集全栈延迟、质量与安全信号':'承接下层提供的算力、数据或模型底座';
+ const downSummary=n===8?'直接交付给终端用户与业务系统，同时接入 L9 观测':n===9?'将线上脱敏反馈反哺回数据、后训练与路由优化':'向上层交付本层封装后的核心能力';
+ html('#inspector',`<div class="infoHead"><div class="kicker"><span>L${n}</span>${l[1]}</div><div class="arrows">${ib('prev','chevron-left','上一层')}${ib('next','chevron-right','下一层')}</div></div>
+ <div class="intro"><h2>${l[0]}</h2><p>${g.summary}</p><div class="insp-analogy">${icon(l[2],14)}<span>类比：${g.analogy}</span></div></div>
+ <div class="insp-body">
+  <div><div class="insp-label">核心概念 · 30 秒看懂</div><div class="insp-concepts">${g.heroConcepts.map(([t,d])=>`<div class="insp-concept"><strong>${t}</strong>${d}</div>`).join('')}</div></div>
+  <div><div class="insp-label">承上启下 · 层间关系</div><div class="insp-rel">
+   <div class="insp-rel-row"><div class="insp-rel-top"><span class="rel-dir">↑ 依赖</span>${relBtns(g.rel.up.layers,n===1?'物理底座':'L1–L8 全栈')}</div><span>${upSummary}</span></div>
+   <div class="insp-rel-row"><div class="insp-rel-top"><span class="rel-dir">↓ 赋能</span>${relBtns(g.rel.down.layers,'终端用户')}</div><span>${downSummary}</span></div>
+  </div></div>
  </div>
- <div class="entry"><button data-act="tune" aria-controls="miniControls"></button><a href="#l${n}" class="primary">查看${lab}详解${icon('arrow-up-right',16)}</a></div>`);
- quickUpdate();setEdit(editing);selectDeck();
+ <div class="insp-entry"><a href="#exercise${n}" class="sec-link">${icon('sliders-horizontal',14)}互动实验</a><a href="#l${n}" class="primary">阅读 L${n} 完整详解${icon('arrow-up-right',16)}</a></div>`);
+ selectDeck();
 }
-function setEdit(on){
- editing=on;
- $('#inspector').classList.toggle('editing',on);
- const t=$('[data-act=tune]');
- t.setAttribute('aria-expanded',on);
- t.innerHTML=on?icon('check',16)+'完成':icon('sliders-horizontal',16)+'调整参数';
-}
-
-function quickUpdate(){
- const n=selected,m=model(n),[label,v,u]=n===2&&S[n].algo===0?['避免驻留的矩阵',m.matrix,'GiB']:m.values[0];
- const capacity=n===6?m.cap:n===4?m.cap:n===7?m.cap:null;
- const sub=capacity?` / ${capacity} ${u}`:'';
- const captions=['','占峰值 '+percent(m.fill,1),S[2].algo<2?'单层 · 32 头':'四卡均衡',percent(m.fill,1)+' 留存',percent(m.fill,1)+' 已用','二元奖励',percent(m.fill,1)+' 已用',percent(m.fill,1)+' 已用',m.stop?'模拟事件':'全用强模型的 '+percent(m.fill,1),'达标 '+percent(m.fill,1)];
- html('#quick',`<div class="readout ${m.bad?'over':''}"><div class="between"><span>${label}</span><span>${m.bad&&capacity?'超出预算':captions[n]}</span></div>
- <div class="huge">${number(v)}<span>${capacity?sub:' '+u}</span></div>
- ${n===2||m.stop?'':'<div class="meter"><i style="width:'+clamp(m.fill*100,0,100)+'%"></i></div>'}
- <div class="assume">示例 · ${assumptions(n,m).join(' · ')}</div><p>${m.note}</p></div>`);
-}
+function setEdit(on){editing=false}
+function quickUpdate(){}
 function closeRail(){if($('#contents').open)$('#contents').close()}
 function expand(force){
  const full=document.body.classList.toggle('focusMap',force);
@@ -2315,10 +3247,6 @@ function expand(force){
 }
 
 function update(n,refresh=true){
- if(n===selected){
-   if(refresh)html('#miniControls',controls(n,true));
-   quickUpdate();
- }
  drawLab(n,refresh);
 }
 function setKey(n,k,val,refresh=true){
