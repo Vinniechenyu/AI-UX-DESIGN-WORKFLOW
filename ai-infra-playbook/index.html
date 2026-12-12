@@ -855,6 +855,23 @@ dialog[open]{animation:dialogIn .22s var(--ease-out)}
 #backTop.show{opacity:1;pointer-events:auto;transform:none}
 #backTop:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
 
+/* Production Field Cards (Rule of Thumb / Pitfall / 2026 Shift) */
+.fieldGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 18px}
+.fieldCard{
+ background:var(--field);border:1px solid var(--line);border-radius:9px;padding:13px 15px;
+ transition:border-color .2s ease,transform .22s var(--ease-out),box-shadow .22s var(--ease-out);
+}
+.fieldCard:hover{border-color:var(--border);transform:translateY(-2px);box-shadow:var(--soft)}
+.fieldCard .fc-tag{
+ display:inline-flex;align-items:center;gap:5px;font:600 11px var(--mono);
+ letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;
+}
+.fieldCard.pitfall .fc-tag{color:var(--warn)}
+.fieldCard.frontier .fc-tag{color:var(--ink)}
+.fieldCard p{margin:0;font-size:13px;line-height:1.68;color:var(--body)}
+.fieldCard strong{color:var(--ink);font-weight:620}
+@media(max-width:880px){.fieldGrid{grid-template-columns:1fr;gap:9px}}
+
 </style>
 </head>
 <body>
@@ -1079,7 +1096,11 @@ const terms = [
   [[9],"Trace / Span","Trace 串起一次请求的端到端路径，Span 记录一段操作的时间和上下文。"],
   [[9],"P95 / P99","延迟分布中的高分位点。应标明样本窗口、样本数、失败处理和分位数算法。"],
   [[9],"SLO 服务目标","定义统计窗口、指标和达标门槛。例如一小时内至少 99% 的请求在目标时间内完成。"],
-  [[9],"RBAC 基于角色的访问控制","用角色关联权限和主体。工具执行还要核对资源范围和当前请求的授权。"]
+  [[9],"RBAC 基于角色的访问控制","用角色关联权限和主体。工具执行还要核对资源范围和当前请求的授权。"],
+  [[4],"DualPipe 双向流水线","从流水线两端同时喂入微批，将前向/反向计算与跨机 AlltoAll 通信高度重叠，大幅压低气泡比例。"],
+  [[5],"RLVR 可验证奖励强化学习","基于单元测试、数学验算或编译器等客观确定性验证器给出 0/1 奖励，避免主观奖励模型黑客问题。"],
+  [[6],"MTP 多 Token 预测","训练阶段同步预测未来多个位置，推理时可直接充当轻量级自草稿头配合投机解码，无损加速解码。"],
+  [[2,4],"Async Checkpointing 异步快照","先将训练状态毫秒级拷贝至宿主机内存，再由后台线程异步落盘至对象存储，把万卡故障恢复停机压缩到最低。"]
 ];
 const papers = [
   [[1],"Roofline · NERSC","https://docs.nersc.gov/tools/performance/roofline/","通过算术强度和带宽判断性能上限。"],
@@ -1805,6 +1826,7 @@ function buildLabs(){
    <div class="eq"><span>计算依据</span><code>${notes[1]}</code></div>
    <p>${notes[2]}</p>
    ${notes.slice(3).map(([title,desc])=>`<details><summary>${title}${icon('chevron-down',17)}</summary><div>${desc}</div></details>`).join('')}
+   ${fieldNotes[n]?`<div class="fieldGrid">${fieldNotes[n].map(([cls,tag,body])=>`<div class="fieldCard ${cls}"><div class="fc-tag">${tag}</div><p>${body}</p></div>`).join('')}</div>`:''}
    <div class="sources"><a href="#l${lessons[n].next[0]}"><b>L${lessons[n].next[0]}</b> ${lessons[n].next[1]} ${icon('arrow-right',15)}</a><a href="#bibliography" data-ref="${n}">本层资料 ${icon('book-open-text',14)}</a></div></div>
    </section>`
  }).join(''));
@@ -1887,6 +1909,55 @@ function wireScrub(){
 }
 
 
+
+// Production field notes: [class, tag, htmlBody] per layer (L1-L9)
+const fieldNotes=[null,
+ [
+  ['rule','经验阈值 · BENCHMARK','单路解码算术强度极低（BF16 下约 <strong>1 FLOP/B</strong>），受困于 HBM 带宽墙；批量推高至接近硬件拐点（约 250–560 FLOP/B）才进入算力区。'],
+  ['pitfall','常见误区 · PITFALL','直接拿厂商宣传的<strong>稀疏峰值（2:4 Sparsity）</strong>评估稠密模型，或把卡间 NVLink 与本地 HBM 带宽混为一谈，都会导致容量规划偏差 2 倍以上。'],
+  ['frontier','2026 演进 · FRONTIER','<strong>GB300 NVL72</strong> 将 72 卡拉入同一 1.8 TB/s NVLink 域承载超大 MoE；<strong>NVFP4</strong> 微缩放量化与 TPU OCS 光交换、SRAM ASIC（Groq）正分化出不同延迟-成本梯队。']
+ ],
+ [
+  ['rule','经验阈值 · BENCHMARK','片上 SRAM 带宽（20+ TB/s）比跨机 RDMA 快 <strong>200 倍以上</strong>。高频同步的 TP 必须锁在机内 NVLink 域，跨机优先跑通信量更低的 DP / PP / 限跳 EP。'],
+  ['pitfall','常见误区 · PITFALL','万卡集群下每数小时即可能出现单卡 ECC 或光模块闪断。只追单卡算子峰值而忽视故障恢复，会让整机 <strong>Goodput（有效产出时间）</strong> 跌破 80%。'],
+  ['frontier','2026 演进 · FRONTIER','算子开发形成 <strong>CUDA/PTX → Triton → TileLang</strong> 三层协同；集群标配 <strong>Async Checkpointing（内存异步快照）</strong> 与备节点热替换，守住 Goodput &gt; 95%。']
+ ],
+ [
+  ['rule','经验阈值 · BENCHMARK','公开网页经严格去重与质量打分后，高密度精炼留存率常仅 <strong>1%–10%</strong>（如 FineWeb 15T → Edu 1.3T），数据纯度对收敛速度的杠杆常高于盲目加卡。'],
+  ['pitfall','常见误区 · PITFALL','未先按仓库/任务源切分测试集就做全局去重或合成扩增，会导致隐性<strong>数据污染</strong>——离线榜单虚高，上线遇到新仓库立刻露馅。'],
+  ['frontier','2026 演进 · FRONTIER','预训练末期 <strong>Annealing 退火配比</strong>拉高代码与推理占比；真实 <strong>Agent 交互轨迹（脱敏 + 沙箱验真）</strong> 正取代静态网页成为核心数据护城河。']
+ ],
+ [
+  ['rule','经验阈值 · BENCHMARK','BF16 混合精度 + Adam 训练静态状态约 <strong>16 Bytes / 参数</strong>（70B ≈ 1,120 GB）。大规模预训练的优秀 <strong>MFU</strong> 行业标杆通常在 <strong>45%–60%</strong>。'],
+  ['pitfall','常见误区 · PITFALL','只按静态显存均分就开跑，忽略 FSDP 跨层预取重叠与长上下文激活峰值，常在第一个反向步立刻 <strong>OOM</strong>；需结合激活重计算与收窄预取窗口。'],
+  ['frontier','2026 演进 · FRONTIER','<strong>DualPipe 双向流水线</strong>将流水气泡压至 ~3%；128K–1M 超长序列训练全面引入 <strong>Context Parallelism（Ring Attention）</strong> 均摊激活显存。']
+ ],
+ [
+  ['rule','经验阈值 · BENCHMARK','GRPO 省去同尺寸 Critic 网络，后训练显存门槛近乎减半；单题采样组大小常取 <strong>G = 8–16</strong>，需持续监控「对错混合组」占比而非只看总通过率。'],
+  ['pitfall','常见误区 · PITFALL','整组全对或全错时组内相对优势退化为 <strong>0</strong>（无梯度信号）；且规则验证器若写得太松，模型会迅速学会「改测试/硬编码」的奖励黑客行为。'],
+  ['frontier','2026 演进 · FRONTIER','<strong>RLVR（可验证奖励）</strong> 驱动 Test-Time Compute 长思维链涌现；面向 2s–120s 长尾沙箱的 <strong>异步 Off-Policy Rollout + 3D-HybridEngine</strong> 成为训推标配。']
+ ],
+ [
+  ['rule','经验阈值 · BENCHMARK','KV 体积随层数×KV头×序列×并发线性膨胀：70B GQA 在 32K 下每路约 <strong>10 GiB</strong>，而 DeepSeek <strong>MLA</strong> 低秩压缩可将 KV 显存较 MHA 直降 <strong>93%+</strong>。'],
+  ['pitfall','常见误区 · PITFALL','低并发或短输入场景盲目上 PD 分离，跨池 KV 传输耗时反而吃掉收益；且前缀缓存命中后若 D 池无本地副本，仍需付出跨机 RDMA 搬运代价。'],
+  ['frontier','2026 演进 · FRONTIER','短中上下文靠 <strong>Chunked Prefill + 投机解码（MTP）</strong> 提速 1.8–3×；超长上下文与严格 SLA 全面转向 <strong>llm-d 前缀路由 + NIXL / Mooncake</strong> 分布式 KV 池。']
+ ],
+ [
+  ['rule','经验阈值 · BENCHMARK','长程 Agent 任务建议为工具返回设置硬截断与摘要预算（如单次 ≤ 2–4K Token），并在上下文水位达 <strong>75%–85%</strong> 前主动触发 Compaction。'],
+  ['pitfall','常见误区 · PITFALL','把 <strong>MCP 工具发现</strong>等同于已获执行权限，或把原始数万行报错直接塞进上下文，既容易引发越权写操作，也会冲垮前缀缓存并诱发注意力稀释。'],
+  ['frontier','2026 演进 · FRONTIER','<strong>MCP（纵向接工具）+ A2A（横向协智能体）</strong> 分层清晰；代码与浏览器操作统一落入 <strong>Firecracker / gVisor MicroVM 沙箱</strong>，配合断点持久化与 HITL 审批锁。']
+ ],
+ [
+  ['rule','经验阈值 · BENCHMARK','企业工作流中 65%–80% 子步骤可由小模型完成，合理级联路由可降本 <strong>60%–85%</strong>；但一旦升级率逼近 <strong>90%</strong>，级联两次调用反而比直调强模型更贵。'],
+  ['pitfall','常见误区 · PITFALL','只算「单次 API 账单」不算「每次成功交付成本」——若省钱导致重试翻倍或人工返工，真实总拥有成本（TCO）与用户流失率反而更高。'],
+  ['frontier','2026 演进 · FRONTIER','<strong>生成前语义路由（RouteLLM）</strong> 与 <strong>生成后级联（Cascade）</strong> 组合使用；双侧 <strong>Guardrail</strong>（防间接注入 + 输出 DLP/权限校验）成为生产必选闸门。']
+ ],
+ [
+  ['rule','经验阈值 · BENCHMARK','端到端慢请求一旦突破 <strong>5%</strong>，P95 延迟就会从正常组瞬间跃迁至慢请求组；SLO 必须同时绑定 <strong>P95/P99 延迟、任务完成率与零越权拦截率</strong>。'],
+  ['pitfall','常见误区 · PITFALL','把各实例的 P95 直接求平均（统计学错误，必须合并原始直方图），或只看 HTTP 200 成功率而忽略补丁未通过回归测试的「静默失败」。'],
+  ['frontier','2026 演进 · FRONTIER','工业界收敛为<strong>三层评测金字塔</strong>：底层确定性单测/Schema 全量跑 → 中层校准版 LLM-as-a-Judge → 顶层线上真实轨迹抽检与发布前防退化门禁。']
+ ]
+];
 
 // Reading notes connect estimates to checks that can be made on a real service.
 const reading=[null,
@@ -1972,7 +2043,7 @@ function search(){
  const q=$('#finder input').value.trim();
  let results=[];
  layers.slice(1).forEach((l,j)=>{
-   if(normalize(['L'+(j+1),...l,...topics[j+1],lessons[j+1].title,lessons[j+1].scene,...lessons[j+1].story.flat(),lessons[j+1].decision,lessons[j+1].example,chartNames[j+1],...reading[j+1].flat()].join(' ')).includes(normalize(q)))
+   if(normalize(['L'+(j+1),...l,...topics[j+1],lessons[j+1].title,lessons[j+1].scene,...lessons[j+1].story.flat(),lessons[j+1].decision,lessons[j+1].example,chartNames[j+1],...reading[j+1].flat(),...(fieldNotes[j+1]||[]).flat()].join(' ')).includes(normalize(q)))
    results.push(`<a href="#l${j+1}">${icon(l[2],16)}<span>L${j+1}　${l[5]}</span>${icon('arrow-right',15)}</a>`);
  });
  for(const [id,arr] of Object.entries(readers)){
@@ -2212,7 +2283,7 @@ buildLabs();wireScrub();
 initReader();
 window.addEventListener('scroll',spy,{passive:true});spy();
 if(location.hash==='#l8-l9')location.replace('#l8');
-if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
 
 /* ==== Scroll Progress, Back-to-Top, Inspector Micro-Transition & Below-Fold Reveal ==== */
 (function(){
@@ -2244,10 +2315,9 @@ if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash
     const obs=new IntersectionObserver(es=>{
       es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');obs.unobserve(en.target);}});
     },{threshold:0.04,rootMargin:'0px 0px -24px 0px'});
-    requestAnimationFrame(()=>{
-      $$('.chapter,.library').forEach(el=>{
-        if(el.getBoundingClientRect().top>window.innerHeight*0.92){el.classList.add('reveal');obs.observe(el);}
-      });
+    $$('.chapter,.library').forEach(el=>{
+      if(location.hash==='#'+el.id)return;
+      if(el.getBoundingClientRect().top>window.innerHeight*0.95){el.classList.add('reveal');obs.observe(el);}
     });
   }
 })();
