@@ -1084,31 +1084,32 @@ button.rel-tag:hover{border-color:var(--blue);color:var(--blue);background:var(-
 }
 .diagramHead .dh-tag{font:600 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .diagramHead .dh-hint{font-size:11.5px;color:var(--mute);font-weight:450}
-.diagramCanvas{padding:16px 14px 14px;overflow-x:auto}
-.diagramCanvas svg{display:block;width:100%;min-width:560px;height:auto;font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-.diagramCanvas .d-box{fill:var(--paper);stroke:var(--border);stroke-width:1.15}
-.diagramCanvas .d-box-hi{fill:var(--paper);stroke:var(--ink);stroke-width:1.45}
-.diagramCanvas .d-box-soft{fill:var(--field2);stroke:var(--line);stroke-width:1}
-.diagramCanvas .d-box-warn{fill:var(--paper);stroke:var(--ink);stroke-width:1.25;stroke-dasharray:4 3}
-.diagramCanvas .d-title{fill:var(--ink);font-size:12.5px;font-weight:620}
-.diagramCanvas .d-sub{fill:var(--body);font-size:11px;font-weight:450}
-.diagramCanvas .d-mute{fill:var(--mute);font-size:10.5px}
-.diagramCanvas .d-mono{fill:var(--mute);font-family:var(--mono);font-size:10.5px;font-weight:600}
-.diagramCanvas .d-pill{fill:var(--field2);stroke:var(--border);stroke-width:1}
-.diagramCanvas .d-line{fill:none;stroke:var(--border);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.diagramCanvas .d-line-hi{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
-.diagramCanvas .d-line-dash{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:5 4;stroke-linecap:round;animation:dashFlow 1.8s linear infinite}
-.diagramCanvas .d-line-flow{fill:none;stroke:var(--ink);stroke-width:1.45;stroke-dasharray:4 5;stroke-linecap:round;opacity:.7;animation:dashFlow 1.6s linear infinite}
-.diagramCanvas .d-line-warn{fill:none;stroke:var(--mute);stroke-width:1.3;stroke-dasharray:4 3;stroke-linecap:round}
+.diagramCanvas{padding:18px 16px 16px;overflow-x:auto}
+.diagramCanvas svg{display:block;width:100%;max-width:860px;min-width:560px;margin-inline:auto;height:auto;font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.diagramCanvas .d-box{fill:var(--paper);stroke:var(--line);stroke-width:1}
+.diagramCanvas .d-box-hi{fill:var(--paper);stroke:var(--border);stroke-width:1.1;filter:drop-shadow(0 2px 6px rgba(16,18,26,.055))}
+[data-theme=dark] .diagramCanvas .d-box-hi{stroke:#363c4d;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.diagramCanvas .d-box-soft{fill:var(--field2);stroke:var(--line);stroke-width:.9}
+.diagramCanvas .d-box-warn{fill:var(--paper);stroke:var(--border);stroke-width:1;stroke-dasharray:3.5 2.5}
+.diagramCanvas .d-title{fill:var(--ink);font-size:11.5px;font-weight:600;letter-spacing:-.01em}
+.diagramCanvas .d-sub{fill:var(--body);font-size:10px;font-weight:450}
+.diagramCanvas .d-mute{fill:var(--mute);font-size:9.5px;font-weight:420}
+.diagramCanvas .d-mono{fill:var(--mute);font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:9.5px;font-weight:580;letter-spacing:.025em}
+.diagramCanvas .d-pill{fill:var(--paper);stroke:var(--line);stroke-width:.95}
+.diagramCanvas .d-line{fill:none;stroke:var(--border);stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round}
+.diagramCanvas .d-line-hi{fill:none;stroke:var(--mute);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.diagramCanvas .d-line-dash{fill:none;stroke:var(--blue);stroke-width:1.15;stroke-dasharray:4 4;stroke-linecap:round;opacity:.85;animation:dashFlow 1.8s linear infinite}
+.diagramCanvas .d-line-flow{fill:none;stroke:var(--mute);stroke-width:1.15;stroke-dasharray:3.5 4;stroke-linecap:round;animation:dashFlow 1.6s linear infinite}
+.diagramCanvas .d-line-warn{fill:none;stroke:var(--mute);stroke-width:1.05;stroke-dasharray:3.5 3;stroke-linecap:round}
 .diagramCanvas .d-bar-bg{fill:var(--track)}
 .diagramCanvas .d-bar-hi{fill:var(--blue)}
 .diagramCanvas .d-bar-ink{fill:var(--ink)}
 .diagramCanvas .d-bar-2{fill:var(--aqua)}
 .diagramCanvas .d-bar-3{fill:var(--ink)}
 .diagramCanvas .d-bar-4{fill:var(--violet)}
-.diagramCanvas .d-grid-line{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 3}
-.diagramCanvas .d-ico{fill:none;stroke:var(--ink);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
-.diagramCanvas .d-ico-hi{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.diagramCanvas .d-grid-line{stroke:var(--line);stroke-width:.75;stroke-dasharray:2 3}
+.diagramCanvas .d-ico{fill:none;stroke:var(--body);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.diagramCanvas .d-ico-hi{fill:none;stroke:var(--blue);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 @keyframes dashFlow{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
 
 /* Chapter Foundational Concept Cards & Layer Relationship Strip */
@@ -2173,9 +2174,9 @@ function assumptions(n,m){
 
 function svgDefs(id){
  return `<defs>
-  <marker id="ah-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-  <marker id="am-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-  <marker id="aw-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="ah-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="am-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="aw-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--mute)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
  </defs>`;
 }
 function overviewDiagram(){
@@ -2186,106 +2187,97 @@ function overviewDiagram(){
 
   <g transform="translate(26,42)">
    <rect class="d-box" width="106" height="68" rx="7"/>
-   <rect fill="var(--field2)" stroke="var(--ink)" stroke-width="1.1" x="12" y="12" width="22" height="22" rx="3"/>
-   <rect fill="var(--ink)" opacity=".75" x="17" y="17" width="12" height="12" rx="1.5"/>
-   <path class="d-ico" d="M18 8v4M28 8v4M18 34v4M28 34v4M8 18h4M8 28h4M34 18h4M34 28h4" stroke-width="1"/>
-   <text class="d-mono" x="44" y="21">L1</text><text class="d-title" x="44" y="37">芯片</text>
-   <text class="d-mute" x="12" y="57">GPU · HBM · 精度</text>
+   <rect class="d-box-soft" x="10" y="10" width="24" height="24" rx="5"/>
+   <g transform="translate(15,15) scale(0.58)" class="d-ico">${icons.cpu}</g>
+   <text class="d-mono" x="42" y="20">L1</text><text class="d-title" x="42" y="34">计算芯片</text>
+   <text class="d-mute" x="10" y="55">GPU · HBM · 精度</text>
   </g>
   <path class="d-line-flow" d="M134 76H154" marker-end="url(#ah-ov)"/>
 
   <g transform="translate(156,42)">
    <rect class="d-box" width="106" height="68" rx="7"/>
-   <circle cx="16" cy="17" r="3.2" fill="var(--ink)"/><circle cx="32" cy="17" r="3.2" fill="var(--ink)"/>
-   <circle cx="16" cy="31" r="3.2" fill="var(--ink)"/><circle cx="32" cy="31" r="3.2" fill="var(--ink)"/>
-   <path class="d-line" d="M16 17H32M16 31H32M16 17V31M32 17V31M16 17L32 31"/>
-   <text class="d-mono" x="44" y="21">L2</text><text class="d-title" x="44" y="37">集群</text>
-   <text class="d-mute" x="12" y="57">算子 · NVLink</text>
+   <rect class="d-box-soft" x="10" y="10" width="24" height="24" rx="5"/>
+   <g transform="translate(15,15) scale(0.58)" class="d-ico">${icons.network}</g>
+   <text class="d-mono" x="42" y="20">L2</text><text class="d-title" x="42" y="34">算子集群</text>
+   <text class="d-mute" x="10" y="55">CUDA · NVLink</text>
   </g>
   <path class="d-line-flow" d="M264 76H284" marker-end="url(#ah-ov)"/>
 
   <g transform="translate(286,42)">
    <rect class="d-box" width="106" height="68" rx="7"/>
-   <polygon points="10,12 36,12 27,26 27,36 19,36 19,26" fill="var(--field2)" stroke="var(--ink)" stroke-width="1.1"/>
-   <circle cx="23" cy="8" r="1.7" fill="var(--mute)"/><circle cx="16" cy="8" r="1.4" fill="var(--mute)"/><circle cx="30" cy="8" r="1.4" fill="var(--mute)"/>
-   <text class="d-mono" x="44" y="21">L3</text><text class="d-title" x="44" y="37">数据</text>
-   <text class="d-mute" x="12" y="57">去重 · 清洗 · 分词</text>
+   <rect class="d-box-soft" x="10" y="10" width="24" height="24" rx="5"/>
+   <g transform="translate(15,15) scale(0.58)" class="d-ico">${icons.database}</g>
+   <text class="d-mono" x="42" y="20">L3</text><text class="d-title" x="42" y="34">数据工程</text>
+   <text class="d-mute" x="10" y="55">去重 · 清洗 · 分词</text>
   </g>
   <path class="d-line-flow" d="M394 76H414" marker-end="url(#ah-ov)"/>
 
   <g transform="translate(416,42)">
    <rect class="d-box-hi" width="106" height="68" rx="7"/>
-   <path class="d-line" d="M12 16L24 12M12 16L24 24M12 30L24 24M12 30L24 34M24 12L36 22M24 24L36 22M24 34L36 22"/>
-   <circle cx="12" cy="16" r="2.2" fill="var(--ink)"/><circle cx="12" cy="30" r="2.2" fill="var(--ink)"/>
-   <circle cx="24" cy="12" r="2.2" fill="var(--ink)"/><circle cx="24" cy="24" r="2.2" fill="var(--ink)"/><circle cx="24" cy="34" r="2.2" fill="var(--ink)"/>
-   <circle cx="36" cy="22" r="2.6" fill="var(--blue)"/>
-   <text class="d-mono" x="46" y="21">L4</text><text class="d-title" x="46" y="37">预训练</text>
-   <text class="d-mute" x="12" y="57">并行 · 基座模型</text>
+   <rect class="d-box-soft" x="10" y="10" width="24" height="24" rx="5"/>
+   <g transform="translate(15,15) scale(0.58)" class="d-ico">${icons.boxes}</g>
+   <text class="d-mono" x="42" y="20">L4</text><text class="d-title" x="42" y="34">预训练</text>
+   <text class="d-mute" x="10" y="55">并行 · 基座模型</text>
   </g>
   <path class="d-line-flow" d="M524 76H544" marker-end="url(#ah-ov)"/>
 
   <g transform="translate(546,42)">
    <rect class="d-box-hi" width="98" height="68" rx="7"/>
-   <circle cx="22" cy="23" r="10" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
-   <path class="d-ico-hi" d="M17.5 23.5l3 3 6-6.5"/>
-   <text class="d-mono" x="40" y="21">L5</text><text class="d-title" x="40" y="37">后训练</text>
-   <text class="d-mute" x="12" y="57">SFT · DPO · RL</text>
+   <rect class="d-box-soft" x="10" y="10" width="24" height="24" rx="5"/>
+   <g transform="translate(15,15) scale(0.58)" class="d-ico-hi">${icons['circle-check']}</g>
+   <text class="d-mono" x="42" y="20">L5</text><text class="d-title" x="42" y="34">后训练</text>
+   <text class="d-mute" x="10" y="55">SFT · DPO · RL</text>
   </g>
 
   <path class="d-line-hi" d="M595 110V136H118V164" marker-end="url(#ah-ov)"/>
-  <rect class="d-pill" x="268" y="125" width="184" height="22" rx="11"/>
-  <text class="d-sub" x="360" y="140" text-anchor="middle">交付成品模型权重 → 部署推理</text>
+  <rect class="d-pill" x="276" y="125" width="168" height="22" rx="11"/>
+  <text class="d-sub" x="360" y="139" text-anchor="middle">交付成品权重 → 部署上线</text>
 
   <rect class="d-box-soft" x="12" y="152" width="644" height="104" rx="10"/>
   <text class="d-mono" x="26" y="170">02 · 用模型（推理与产品主线：用户请求 → 可靠交付）</text>
 
   <g transform="translate(26,180)">
    <rect class="d-box-hi" width="188" height="64" rx="7"/>
-   <rect fill="var(--blue)" opacity=".85" x="12" y="12" width="10" height="10" rx="2"/>
-   <rect fill="var(--ink)" opacity=".65" x="24" y="12" width="10" height="10" rx="2"/>
-   <rect fill="var(--ink)" opacity=".28" x="12" y="24" width="10" height="10" rx="2"/>
-   <rect fill="var(--ink)" opacity=".48" x="24" y="24" width="10" height="10" rx="2"/>
-   <text class="d-mono" x="44" y="21">L6 · SERVING</text><text class="d-title" x="44" y="37">推理服务</text>
-   <text class="d-mute" x="12" y="54">Prefill / KV 分页 / Decode 吐字</text>
+   <rect class="d-box-soft" x="12" y="11" width="24" height="24" rx="5"/>
+   <g transform="translate(17,16) scale(0.58)" class="d-ico-hi">${icons['memory-stick']}</g>
+   <text class="d-mono" x="44" y="21">L6 · SERVING</text><text class="d-title" x="44" y="35">推理服务</text>
+   <text class="d-mute" x="12" y="53">Prefill / KV 分页 / Decode 吐字</text>
   </g>
   <path class="d-line-flow" d="M216 212H238" marker-end="url(#ah-ov)"/>
 
   <g transform="translate(240,180)">
    <rect class="d-box" width="190" height="64" rx="7"/>
-   <circle cx="24" cy="23" r="10" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2"/>
-   <circle cx="24" cy="23" r="3.5" fill="var(--ink)"/>
-   <circle cx="34" cy="23" r="2.2" fill="var(--blue)"/>
-   <text class="d-mono" x="44" y="21">L7 · AGENT</text><text class="d-title" x="44" y="37">智能体运行时</text>
-   <text class="d-mute" x="12" y="54">MCP 工具 · MicroVM · 压缩</text>
+   <rect class="d-box-soft" x="12" y="11" width="24" height="24" rx="5"/>
+   <g transform="translate(17,16) scale(0.58)" class="d-ico">${icons.bot}</g>
+   <text class="d-mono" x="44" y="21">L7 · AGENT</text><text class="d-title" x="44" y="35">智能体运行时</text>
+   <text class="d-mute" x="12" y="53">MCP 工具 · MicroVM · 压缩</text>
   </g>
   <path class="d-line-flow" d="M432 212H454" marker-end="url(#ah-ov)"/>
 
   <g transform="translate(456,180)">
    <rect class="d-box" width="188" height="64" rx="7"/>
-   <path class="d-ico" d="M12 23h8l6-7h8M20 23l6 7h8"/>
-   <circle cx="35" cy="16" r="2.2" fill="var(--ink)"/><circle cx="35" cy="30" r="2.2" fill="var(--blue)"/>
-   <text class="d-mono" x="46" y="21">L8 · WORKFLOW</text><text class="d-title" x="46" y="37">应用工作流</text>
-   <text class="d-mute" x="12" y="54">RAG · 级联路由 · 双侧护栏</text>
+   <rect class="d-box-soft" x="12" y="11" width="24" height="24" rx="5"/>
+   <g transform="translate(17,16) scale(0.58)" class="d-ico">${icons.workflow}</g>
+   <text class="d-mono" x="44" y="21">L8 · WORKFLOW</text><text class="d-title" x="44" y="35">应用工作流</text>
+   <text class="d-mute" x="12" y="53">RAG · 级联路由 · 双侧护栏</text>
   </g>
 
   <rect class="d-box-hi" x="684" y="12" width="124" height="244" rx="10"/>
-  <g transform="translate(746,42)">
-   <path d="M-16 0Q0 -15 16 0Q0 15 -16 0Z" fill="var(--field2)" stroke="var(--ink)" stroke-width="1.35"/>
-   <circle cx="0" cy="0" r="4.5" fill="var(--ink)"/><circle cx="1.6" cy="-1.4" r="1.4" fill="var(--paper)"/>
-  </g>
-  <text class="d-mono" x="746" y="72" text-anchor="middle">L9 · 贯穿全栈</text>
-  <text class="d-title" x="746" y="90" text-anchor="middle">观测与评估</text>
+  <rect class="d-box-soft" x="732" y="26" width="28" height="28" rx="7"/>
+  <g transform="translate(738.5,32.5) scale(0.62)" class="d-ico">${icons['scan-eye']}</g>
+  <text class="d-mono" x="746" y="70" text-anchor="middle">L9 · 贯穿全栈</text>
+  <text class="d-title" x="746" y="86" text-anchor="middle">观测与评估</text>
   <g transform="translate(700,104)">
-   <rect class="d-bar-bg" x="0" y="0" width="92" height="6" rx="3"/><rect class="d-bar-ink" x="0" y="0" width="58" height="6" rx="3"/>
-   <text class="d-mute" x="0" y="19">Trace · P95 延迟</text>
-   <rect class="d-bar-bg" x="0" y="30" width="92" height="6" rx="3"/><rect class="d-bar-2" x="0" y="30" width="76" height="6" rx="3"/>
-   <text class="d-mute" x="0" y="49">三层自动化评测</text>
-   <rect class="d-bar-bg" x="0" y="60" width="92" height="6" rx="3"/><rect class="d-bar-4" x="0" y="60" width="46" height="6" rx="3"/>
-   <text class="d-mute" x="0" y="79">成本与权限审计</text>
+   <rect class="d-bar-bg" x="0" y="0" width="92" height="5" rx="2.5"/><rect class="d-bar-ink" x="0" y="0" width="58" height="5" rx="2.5"/>
+   <text class="d-mute" x="0" y="18">Trace · P95 延迟</text>
+   <rect class="d-bar-bg" x="0" y="30" width="92" height="5" rx="2.5"/><rect class="d-bar-2" x="0" y="30" width="76" height="5" rx="2.5"/>
+   <text class="d-mute" x="0" y="48">三层自动化评测</text>
+   <rect class="d-bar-bg" x="0" y="60" width="92" height="5" rx="2.5"/><rect class="d-bar-4" x="0" y="60" width="46" height="5" rx="2.5"/>
+   <text class="d-mute" x="0" y="78">成本与权限审计</text>
   </g>
   <rect class="d-pill" x="696" y="206" width="100" height="36" rx="7"/>
   <text class="d-sub" x="746" y="222" text-anchor="middle">↺ 飞轮反哺</text>
-  <text class="d-mute" x="746" y="236" text-anchor="middle">回流 L3 / L5</text>
+  <text class="d-mute" x="746" y="235" text-anchor="middle">回流 L3 / L5</text>
 
   <path class="d-line" d="M656 76H684" marker-end="url(#ah-ov)"/>
   <path class="d-line" d="M656 212H684" marker-end="url(#ah-ov)"/>
