@@ -953,20 +953,19 @@ dialog[open]{animation:dialogIn .22s var(--ease-out)}
 #backTop.show{opacity:1;pointer-events:auto;transform:none}
 #backTop:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
 
-/* Hero Isometric Stage Amplification (Compact Masthead + Larger Centerpiece + Zero Overlap) */
-:root{--stage:clamp(520px,calc(100svh - 266px),780px)}
-.mast{padding:clamp(18px,2.2vh,28px) 0 clamp(18px,2.2vh,26px);align-items:center}
+/* Hero Isometric Stage Amplification (Compact Masthead + Full First-Screen Fit + No Dashed Outline) */
+:root{--stage:clamp(440px,calc(100svh - 264px),700px)}
+.mast{padding:clamp(16px,2vh,24px) 0 clamp(16px,2vh,22px);align-items:center}
 .mast h1{font-size:clamp(36px,3.6vw,58px);letter-spacing:-.045em}
 .mast p{font-size:clamp(12.5px,.92vw,14.5px);line-height:1.68}
 .board{grid-template-columns:minmax(0,1fr) clamp(264px,22.5%,336px);gap:clamp(16px,2.2vw,42px)}
-.drawing{inset:22px 0 10px 20%}
-#stack:focus:not(:focus-visible){outline:none}
-#stack:focus-visible{outline:1.5px dashed color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:-4px;border-radius:12px}
-#modes button{min-height:clamp(72px,8.2svh,90px)}
+.drawing{inset:18px 0 8px 20%}
+#stack:focus,#stack:focus-visible{outline:none}
+#modes button{min-height:clamp(64px,7.2svh,80px)}
 @media(min-width:1530px){
- :root{--stage:clamp(600px,calc(100svh - 240px),840px)}
+ :root{--stage:clamp(470px,calc(100svh - 270px),720px)}
  .mast h1{font-size:clamp(46px,3.4vw,62px)}
- .drawing{inset:24px 0 10px 19%}
+ .drawing{inset:20px 0 8px 19%}
 }
 @media(max-width:1220px){
  :root{--stage:clamp(490px,calc(100svh - 235px),720px)}
