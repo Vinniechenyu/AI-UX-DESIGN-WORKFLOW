@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>AI Infra Playbook · AI 基础设施图谱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 .iso{
   --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
@@ -743,6 +746,114 @@ dialog::backdrop{background:#111e3659;backdrop-filter:blur(3px)}
 }
 @media(max-width:380px){.source{display:block}.source span{text-align:left;margin-bottom:4px}.source p{margin-top:3px}}
 
+/* ==== Visual & Motion Craft Layer ==== */
+:root{
+ --serif:"Newsreader","Times New Roman",Times,serif;
+ --mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+ --soft:0 1px 2px rgba(24,25,29,.04),0 10px 28px -16px rgba(24,25,29,.12);
+ --soft-hover:0 2px 6px rgba(24,25,29,.05),0 16px 34px -18px rgba(24,25,29,.16);
+ --ease-out:cubic-bezier(.22,1,.36,1);
+ --ease-spring:cubic-bezier(.34,1.35,.64,1);
+}
+[data-theme=dark]{
+ --soft:inset 0 1px 0 rgba(255,255,255,.04),0 12px 32px -16px rgba(0,0,0,.55);
+ --soft-hover:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -14px rgba(0,0,0,.72);
+}
+body{
+ font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+ transition:background-color .3s var(--ease-out),color .3s var(--ease-out);
+}
+
+/* Frosted Sticky Topbar + Scroll Progress Hairline */
+#topbar{
+ background:color-mix(in srgb,var(--bg) 82%,transparent);
+ backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+ transition:background-color .3s var(--ease-out);
+}
+#scrollProg{
+ position:absolute;left:0;bottom:0;height:2px;width:0%;pointer-events:none;
+ background:linear-gradient(90deg,var(--accent),var(--blue));
+ transition:width .08s linear;
+}
+#nav nav a,#nav nav button,.searchbtn,.ib{transition:color .18s var(--ease-out),background-color .18s var(--ease-out),transform .16s var(--ease-spring)}
+.ib:active,.searchbtn:active{transform:scale(.94)}
+
+/* Hero Entrance Choreography */
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes inspIn{from{opacity:.42;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes leaderPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.mast{animation:riseIn .55s var(--ease-out) both}
+#blueprint .board{animation:riseIn .65s var(--ease-out) .06s both}
+#inspector.insp-anim .intro,#inspector.insp-anim .minilab{animation:inspIn .32s var(--ease-out)}
+
+/* Living Isometric Stack & Leader Line */
+#stack .deck{transition:opacity .34s var(--ease-out),filter .34s var(--ease-out)}
+#stack .deck.on{filter:drop-shadow(0 10px 22px color-mix(in srgb,var(--blue) 18%,transparent))}
+#leader path{transition:opacity .2s ease}
+#leader circle{animation:leaderPulse 2.4s ease-in-out infinite}
+.mark{transition:color .18s var(--ease-out),opacity .2s ease,transform .2s var(--ease-out)}
+.mark:hover,.mark.hover{transform:translateX(3px)}
+.mark[aria-pressed=true]{transform:translateX(4px)}
+
+/* Modes Bar Micro-Interactions */
+#modes button{padding-inline:12px;transition:color .2s var(--ease-out),background-color .22s var(--ease-out)}
+#modes button:hover{background:color-mix(in srgb,var(--field) 75%,transparent)}
+#modes button .ico{transition:transform .24s var(--ease-spring),opacity .2s}
+#modes button:hover .ico:first-child{transform:translateY(-2px)}
+#modes button[aria-pressed=true]:before{transform-origin:left center;animation:modeBar .32s var(--ease-out)}
+@keyframes modeBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Tactile Controls, Sliders & Segmented Pills */
+#views button,.group button,.outline,.route button,.dist button,.rewards button,.preset,.demoBar button[data-act=case]{
+ transition:color .18s var(--ease-out),background-color .18s var(--ease-out),border-color .18s ease,box-shadow .2s ease,transform .14s var(--ease-spring);
+}
+#views button:active,.group button:active,.outline:active,.route button:active,.preset:active{transform:scale(.96)}
+input[type=range]::-webkit-slider-thumb{transition:transform .16s var(--ease-spring),box-shadow .18s ease}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18);box-shadow:0 0 0 5px color-mix(in srgb,var(--action) 16%,transparent),0 2px 6px rgba(13,70,203,.32)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.06)}
+
+/* Elevated Guided Labs & Smooth Data Animations */
+.lab{border-radius:10px;transition:border-color .24s ease,box-shadow .28s var(--ease-out)}
+.lab:hover{border-color:color-mix(in srgb,var(--border) 65%,var(--blue));box-shadow:var(--soft-hover)}
+.labtop{background:color-mix(in srgb,var(--field) 55%,var(--paper))}
+.meter i{transition:width .32s var(--ease-out),background-color .22s ease}
+.track i,.strip i{transition:width .32s var(--ease-out),flex-basis .32s var(--ease-out),background-color .22s ease}
+.dist i,.adv i,.traces button i{transition:height .32s var(--ease-out),background-color .2s ease}
+.bar{transition:background-color .18s ease,box-shadow .2s ease,color .18s ease,transform .16s var(--ease-out)}
+button.bar:hover{transform:translateX(2px)}
+summary .ico{transition:transform .24s var(--ease-out)}
+summary{transition:color .18s ease}
+
+/* Rail Active Pill Indicator */
+.rail .nav{position:relative;padding-left:10px;border-radius:6px;transition:color .18s ease,background-color .18s ease,transform .18s var(--ease-out)}
+.rail .nav:hover{background:color-mix(in srgb,var(--field) 85%,transparent);transform:translateX(2px)}
+.rail .nav.here{background:color-mix(in srgb,var(--tint) 55%,transparent)}
+.rail .nav.here::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2.5px;border-radius:99px;background:var(--blue)}
+
+/* Library Cards & Dialog Polish */
+.term,.paper{padding:18px 12px;border-radius:8px;transition:background-color .2s ease,border-color .2s ease}
+.term:hover,.paper:hover{background:color-mix(in srgb,var(--field) 72%,transparent)}
+.paper .ico{transition:transform .2s var(--ease-spring)}
+.paper:hover .ico{transform:translate(2px,-2px)}
+dialog[open]{animation:dialogIn .22s var(--ease-out)}
+@keyframes dialogIn{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+
+/* Below-the-Fold Scroll Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+/* Floating Back-to-Top Pill */
+#backTop{
+ position:fixed;right:24px;bottom:24px;z-index:25;
+ display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+ background:color-mix(in srgb,var(--paper) 86%,transparent);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ border:1px solid var(--border);color:var(--ink);font:500 12.5px var(--mono);
+ box-shadow:var(--soft-hover);opacity:0;pointer-events:none;transform:translateY(10px);
+ transition:opacity .24s var(--ease-out),transform .24s var(--ease-out),border-color .18s,color .18s;
+}
+#backTop.show{opacity:1;pointer-events:auto;transform:none}
+#backTop:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
 
 </style>
 </head>
@@ -2103,7 +2214,43 @@ window.addEventListener('scroll',spy,{passive:true});spy();
 if(location.hash==='#l8-l9')location.replace('#l8');
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
 
+/* ==== Scroll Progress, Back-to-Top, Inspector Micro-Transition & Below-Fold Reveal ==== */
+(function(){
+  const topbar=$('#topbar');
+  const prog=document.createElement('div');prog.id='scrollProg';topbar?.appendChild(prog);
+  const btt=document.createElement('button');btt.id='backTop';btt.type='button';btt.textContent='↑ TOP';
+  btt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  document.body.appendChild(btt);
+  function syncScroll(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(max>0?Math.min(100,Math.max(0,(window.scrollY/max)*100)):0)+'%';
+    btt.classList.toggle('show',window.scrollY>580);
+  }
+  window.addEventListener('scroll',syncScroll,{passive:true});syncScroll();
 
+  const insp=$('#inspector');
+  let lastKicker='';
+  if(insp){
+    new MutationObserver(()=>{
+      const k=insp.querySelector('.kicker')?.textContent||'';
+      if(k&&k!==lastKicker){
+        lastKicker=k;
+        insp.classList.remove('insp-anim');void insp.offsetWidth;insp.classList.add('insp-anim');
+      }
+    }).observe(insp,{childList:true,subtree:true,characterData:true});
+  }
+
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const obs=new IntersectionObserver(es=>{
+      es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');obs.unobserve(en.target);}});
+    },{threshold:0.04,rootMargin:'0px 0px -24px 0px'});
+    requestAnimationFrame(()=>{
+      $$('.chapter,.library').forEach(el=>{
+        if(el.getBoundingClientRect().top>window.innerHeight*0.92){el.classList.add('reveal');obs.observe(el);}
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>
