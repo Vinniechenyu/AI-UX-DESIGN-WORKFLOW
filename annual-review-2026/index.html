@@ -3474,12 +3474,13 @@ html body #deck-overview .ov2-card:not(.is-open) .ov2-detail {
 }
 
 html body :is(#deck-overview, [data-orig-id="deck-overview"]) .ov2-card h3 {
-  font-size: 17.5px !important;
+  font-size: 21px !important;
   font-weight: 600 !important;
-  letter-spacing: -.022em !important;
+  letter-spacing: -.025em !important;
+  white-space: nowrap !important;
 }
 html body #deck-overview .ov2-card:not(.is-open) h3 {
-  font-size: 20px !important;
+  font-size: 24px !important;
 }
 
 /* ===== P02 分组标题栏精修：自然无衬线 + 精致圆点层级标识 ===== */
@@ -4761,8 +4762,22 @@ html body #deck-as-bg[data-step="1"] .asbg-main {
 }
 html body #deck-as-bg[data-step="1"] .asbg-panel.p-bg {
   width: 100%;
-  max-width: 820px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
+  padding: 20px 24px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-bg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+html body #deck-as-bg[data-step="1"] .asbg-bg-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 24px;
+  align-items: stretch;
 }
 html body #deck-as-bg[data-step="1"] .asbg-panel.p-pain {
   opacity: 0 !important;
@@ -4803,24 +4818,145 @@ html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-hd h3 {
   color: #101114;
 }
 html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-formula {
-  background: #F7F8FA;
-  border-left: 2.5px solid #6920DC;
-  border-radius: 0 8px 8px 0;
-  padding: 10px 14px;
+  position: relative;
+  background: #FAFAFC;
+  background-image: radial-gradient(#DCE0E8 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+  border: 1px solid #EAECEF;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
 }
-html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-formula b {
-  display: block;
-  font-size: 14px;
+html body #deck-as-bg[data-step="1"] .asbg-formula {
+  padding: 24px 28px;
+  gap: 18px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 10px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: .06em;
+  color: #8A909E;
+  text-transform: uppercase;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 2px 0;
+}
+html body #deck-as-bg[data-step="1"] .asbg-eq {
+  gap: 16px;
+  padding: 12px 0;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-lhs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-lhs strong {
+  font-size: 15px;
   font-weight: 600;
   color: #101114;
   letter-spacing: -.01em;
 }
-html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-formula span {
-  display: block;
-  margin-top: 3px;
-  font-size: 11.6px;
-  line-height: 1.45;
+html body #deck-as-bg[data-step="1"] .asbg-eq-lhs strong {
+  font-size: 19px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-lhs small {
+  font: 500 9.5px/1.2 ui-monospace, Menlo, monospace;
+  color: #8A909E;
+  margin-top: 2px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-sign {
+  font: 300 20px/1 "Times New Roman", Georgia, serif;
   color: #5E6370;
+}
+html body #deck-as-bg[data-step="1"] .asbg-eq-sign {
+  font-size: 26px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-frac {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 190px;
+}
+html body #deck-as-bg[data-step="1"] .asbg-eq-frac {
+  min-width: 250px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-num {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #18181B;
+  white-space: nowrap;
+}
+html body #deck-as-bg[data-step="1"] .asbg-eq-num {
+  font-size: 18px;
+  padding: 0 14px 10px;
+  gap: 10px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-num i {
+  font: 400 13px/1 ui-monospace, Menlo, monospace;
+  color: #8A909E;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-bar {
+  width: 100%;
+  height: 1.5px;
+  background: #18181B;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-den {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #6920DC;
+  white-space: nowrap;
+}
+html body #deck-as-bg[data-step="1"] .asbg-eq-den {
+  font-size: 19px;
+  padding-top: 10px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-den em {
+  font: 600 9.5px/1 ui-monospace, Menlo, monospace;
+  font-style: normal;
+  color: #6920DC;
+  background: #F4F0FC;
+  border: 1px solid #E2D6FA;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 7px;
+  border-top: 1px solid #EAECEF;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #5E6370;
+}
+html body #deck-as-bg[data-step="1"] .asbg-eq-note {
+  font-size: 12px;
+  padding-top: 12px;
+}
+html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-eq-note b {
+  font-weight: 600;
+  color: #18181B;
 }
 html body :is(#deck-as-bg, [data-orig-id="deck-as-bg"]) .asbg-viz {
   flex: 1 1 auto;
@@ -7744,13 +7880,32 @@ html body :is(#deck, .thumb-inner) .slide:not(.is-cover):not(.is-div):not(.is-cl
           <div class="asbg-panel p-bg">
             <div class="asbg-hd">
               <h3>业务背景 · 从单点提效到压低组织摩擦</h3>
-              <span class="mini-pill ok">组织竞争力公式</span>
+              <span class="mini-pill">组织效能模型</span>
             </div>
-            <div class="asbg-formula">
-              <b>组织竞争力 = (人才密度 × AI 杠杆) / 组织摩擦</b>
-              <span>单点工具越强，跨环节人肉交接与重复配置的分母越成为瓶颈。</span>
-            </div>
-            <div class="asbg-viz">
+            <div class="asbg-bg-body">
+              <div class="asbg-formula">
+                <div class="asbg-eq-meta">
+                  <span>EQ.01 · EFFICIENCY MODEL</span>
+                  <span>C = (D × L) / F</span>
+                </div>
+                <div class="asbg-eq">
+                  <div class="asbg-eq-lhs">
+                    <strong>组织竞争力</strong>
+                    <small>Competitiveness</small>
+                  </div>
+                  <span class="asbg-eq-sign">=</span>
+                  <div class="asbg-eq-frac">
+                    <div class="asbg-eq-num"><span>人才密度</span><i>×</i><span>AI 杠杆</span></div>
+                    <div class="asbg-eq-bar"></div>
+                    <div class="asbg-eq-den"><span>组织摩擦</span><em>↓ 核心杠杆</em></div>
+                  </div>
+                </div>
+                <div class="asbg-eq-note">
+                  <span><b>分子 · 单点工具</b>已持续放大</span>
+                  <span><b>分母 · 跨端交接与重复配置</b>成为瓶颈</span>
+                </div>
+              </div>
+              <div class="asbg-viz">
               <svg viewBox="0 0 460 220" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Top band: 现状 · 单点割裂 (monochrome hairline) -->
                 <rect x="0.5" y="0.5" width="459" height="94" rx="9" fill="#FAFAFB" stroke="#E4E7EC" stroke-dasharray="4 3"/>
@@ -7796,6 +7951,7 @@ html body :is(#deck, .thumb-inner) .slide:not(.is-cover):not(.is-div):not(.is-cl
                 <text x="404" y="179" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6920DC">云端托管</text>
                 <text x="404" y="194" text-anchor="middle" font-size="9" fill="#6920DC" fill-opacity=".75">长程调度</text>
               </svg>
+              </div>
             </div>
           </div>
 
