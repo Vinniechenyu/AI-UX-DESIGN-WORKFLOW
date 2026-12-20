@@ -990,13 +990,15 @@ html body #deck-ca-req .ap.hero{background:#2E5BEA!important}
 html body #deck-ca-req .ap.hero .hb .b1{background:#7FB2FF!important} html body #deck-ca-req .ap.hero .hb .b2{background:#33C3E6!important} html body #deck-ca-req .ap.hero .hb .b3{background:#8A7CFF!important} html body #deck-ca-req .ap.hero .hb .b4{background:#5FE0D0!important} html body #deck-ca-req .ap.hero .hb .b5{background:#2342D6!important}
 html body #deck-as-req .ap.hero{background:linear-gradient(135deg,#2563EB 0%,#6920DC 52%,#06B6D4 100%)!important}
 html body #deck-as-req .ap.hero .hb .b1{background:#38BDF8!important} html body #deck-as-req .ap.hero .hb .b2{background:#7C3AED!important} html body #deck-as-req .ap.hero .hb .b3{background:#22D3EE!important} html body #deck-as-req .ap.hero .hb .b4{background:#3B82F6!important} html body #deck-as-req .ap.hero .hb .b5{background:#5B21B6!important}
-/* ===== P16 & P22 Bento 配图矢量视觉升级：零裁切、克制色系 ===== */
-:is(html body #deck-ca-req,html body #deck-as-req) .ap{padding:10px 12px 10px!important;gap:6px!important}
-:is(html body #deck-ca-req,html body #deck-as-req) .ap-v{flex:1 1 0!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:0!important}
-:is(html body #deck-ca-req,html body #deck-as-req) .ap-svg{width:100%;height:100%;display:block}
-html body #deck-as-req .vx-kp>div:first-child b{color:#6920DC!important}
+/* ===== P17 & P22 Bento 配图矢量视觉升级：Apple WWDC 风格（左对齐标题 + 满幅零留白） ===== */
+:is(html body #deck-ca-req,html body #deck-as-req) .ap{background:#F5F5F7!important;border-radius:18px!important;padding:13px 15px 13px!important;gap:9px!important;justify-content:flex-start!important;align-items:stretch!important}
+:is(html body #deck-ca-req,html body #deck-as-req) .ap.hero{padding:0!important;justify-content:center!important;align-items:center!important}
+:is(html body #deck-ca-req,html body #deck-as-req) .ap-t{justify-content:flex-start!important;text-align:left!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:-.015em!important;color:#1D1D1F!important;margin:0!important;padding:0 1px!important;flex:0 0 auto!important}
+:is(html body #deck-ca-req,html body #deck-as-req) .ap.big .ap-t{font-size:14px!important}
+:is(html body #deck-ca-req,html body #deck-as-req) .ap-v{flex:1 1 0!important;min-height:0!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:0!important}
+:is(html body #deck-ca-req,html body #deck-as-req) .ap-svg{width:100%!important;height:100%!important;display:block}
+html body #deck-ca-req .v-st{width:100%!important;justify-content:space-evenly!important}
 html body #deck-ca-req .v-st b.o{color:#2563EB!important}
-html body #deck-ca-req .ap[style*="grid-area:chk"] .v-st b.o{color:#6920DC!important}
 
 
 /* 路标浅色版 */
@@ -8397,47 +8399,47 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
   <!-- 6. Smart Prompt (2-col spacious card) -->
   <div class="ap" style="grid-area:newt"><div class="ap-t"><i class="d1"></i>Smart Prompt</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <rect x="12" y="11" width="236" height="24" rx="6" fill="#F7F8FA" stroke="#E2E5EC"/>
+    <svg class="ap-svg" viewBox="0 0 340 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="336" height="78" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
+      <rect x="12" y="11" width="316" height="22" rx="6" fill="#F7F8FA" stroke="#E2E5EC"/>
       <text x="20" y="26" font-size="9" fill="#101114">帮我做一次核心模块代码检视与安全排查</text>
       <rect x="190" y="17" width="1.5" height="12" rx="0.75" fill="#2563EB"/>
-      <rect x="12" y="42" width="236" height="20" rx="5" fill="#EFF6FF"/>
+      <rect x="12" y="42" width="316" height="19" rx="5" fill="#EFF6FF"/>
       <text x="20" y="55" font-size="8.6" font-weight="600" fill="#2563EB">✦ 代码检视专家 · 自动载入规范</text>
-      <rect x="218" y="46" width="24" height="12" rx="3" fill="#101114"/><text x="230" y="54.5" text-anchor="middle" font-size="7" font-weight="600" fill="#FFFFFF">Tab</text>
+      <rect x="298" y="45" width="24" height="12" rx="3" fill="#101114"/><text x="310" y="53.5" text-anchor="middle" font-size="7" font-weight="600" fill="#FFFFFF">Tab</text>
       <text x="20" y="75" font-size="8.2" fill="#6E7482">✦ 安全扫描技能 · 一键补全上下文</text>
     </svg>
   </div></div>
 
   <!-- 7. 项目资产沉淀 (2-col spacious card) -->
   <div class="ap" style="grid-area:asset"><div class="ap-t"><i class="d3"></i>项目资产沉淀</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
+    <svg class="ap-svg" viewBox="0 0 340 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="336" height="78" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
       <rect x="14" y="11" width="18" height="18" rx="5" fill="#6920DC"/><text x="23" y="23" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">W</text>
       <text x="39" y="23" font-size="9.2" font-weight="600" fill="#101114">项目级知识与经验资产</text>
-      <rect x="206" y="12" width="40" height="16" rx="8" fill="#F3ECFE"/><text x="226" y="22.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#6920DC">跨仓复用</text>
-      <rect x="14" y="38" width="112" height="36" rx="6" fill="#F7F8FA"/>
+      <rect x="286" y="12" width="40" height="16" rx="8" fill="#F3ECFE"/><text x="306" y="22.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#6920DC">跨仓复用</text>
+      <rect x="14" y="38" width="152" height="35" rx="6" fill="#F7F8FA"/>
       <text x="22" y="53" font-size="8.4" font-weight="600" fill="#101114"><tspan fill="#2563EB">✓</tspan> 代码与记忆关联</text>
       <text x="22" y="66" font-size="7.4" fill="#6E7482">跨会话保留架构决策</text>
-      <rect x="134" y="38" width="112" height="36" rx="6" fill="#F7F8FA"/>
-      <text x="142" y="53" font-size="8.4" font-weight="600" fill="#101114"><tspan fill="#6920DC">✓</tspan> 有效经验自动沉淀</text>
-      <text x="142" y="66" font-size="7.4" fill="#6E7482">随任务持续复用进化</text>
+      <rect x="174" y="38" width="152" height="35" rx="6" fill="#F7F8FA"/>
+      <text x="182" y="53" font-size="8.4" font-weight="600" fill="#101114"><tspan fill="#6920DC">✓</tspan> 有效经验自动沉淀</text>
+      <text x="182" y="66" font-size="7.4" fill="#6E7482">随任务持续复用进化</text>
     </svg>
   </div></div>
 
   <!-- 8. 逐文件审阅 (2-col spacious card) -->
   <div class="ap" style="grid-area:rev"><div class="ap-t"><i class="d2"></i>逐文件审阅</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
+    <svg class="ap-svg" viewBox="0 0 340 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="336" height="78" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
       <text x="14" y="21" font-size="9" font-weight="600" fill="#101114">变更文件审阅</text>
-      <rect x="196" y="10" width="50" height="15" rx="7.5" fill="#EFF6FF"/>
-      <text x="221" y="20" text-anchor="middle" font-size="7.8" font-weight="600" fill="#2563EB">3 个文件</text>
-      <rect x="14" y="31" width="232" height="20" rx="5" fill="#F7F8FA"/>
+      <rect x="276" y="10" width="50" height="15" rx="7.5" fill="#EFF6FF"/>
+      <text x="301" y="20" text-anchor="middle" font-size="7.8" font-weight="600" fill="#2563EB">3 个文件</text>
+      <rect x="14" y="31" width="312" height="19" rx="5" fill="#F7F8FA"/>
       <text x="22" y="44" font-size="8.4" font-family="ui-monospace,Menlo,monospace" fill="#101114">src/service/order.ts</text>
-      <text x="238" y="44" text-anchor="end" font-size="8.2" font-family="ui-monospace,Menlo,monospace"><tspan fill="#0891B2" font-weight="600">+12</tspan>  <tspan fill="#6920DC" font-weight="600">−3</tspan></text>
-      <rect x="14" y="56" width="232" height="20" rx="5" fill="#F7F8FA"/>
+      <text x="318" y="43.5" text-anchor="end" font-size="8.2" font-family="ui-monospace,Menlo,monospace"><tspan fill="#0891B2" font-weight="600">+12</tspan>  <tspan fill="#6920DC" font-weight="600">−3</tspan></text>
+      <rect x="14" y="56" width="312" height="19" rx="5" fill="#F7F8FA"/>
       <text x="22" y="69" font-size="8.4" font-family="ui-monospace,Menlo,monospace" fill="#101114">src/utils/date.ts</text>
-      <text x="238" y="69" text-anchor="end" font-size="8.2" font-family="ui-monospace,Menlo,monospace"><tspan fill="#0891B2" font-weight="600">+4</tspan>  <tspan fill="#858A94">可逐项撤销</tspan></text>
+      <text x="318" y="67.5" text-anchor="end" font-size="8.2" font-family="ui-monospace,Menlo,monospace"><tspan fill="#0891B2" font-weight="600">+4</tspan>  <tspan fill="#858A94">可逐项撤销</tspan></text>
     </svg>
   </div></div>
 </div>
@@ -8568,104 +8570,104 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
         <div class="ap-grid">
   <div class="ap hero" style="grid-area:hero"><div class="hb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></div><div class="hx"><b>AgentSpace</b><em>团队级智能作业平台</em></div></div>
 
-  <!-- 1. 项目任务运行看板 (Crisp 3-column mini Kanban UI) -->
+  <!-- 1. 项目任务运行看板 (Apple WWDC Full-Bleed Mini Kanban) -->
   <div class="ap big" style="grid-area:board"><div class="ap-t"><i class="d1"></i>项目任务运行看板</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 340 164" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0.5" y="0.5" width="339" height="163" rx="10" fill="#FFFFFF" stroke="#E8EAEE"/>
-      <!-- Top bar -->
-      <rect x="10" y="10" width="54" height="14" rx="4" fill="#F3ECFE"/>
-      <text x="37" y="20" text-anchor="middle" font-size="7.5" font-weight="600" fill="#6920DC">运行看板</text>
-      <rect x="70" y="10" width="44" height="14" rx="4" fill="#F5F6F8"/>
-      <text x="92" y="20" text-anchor="middle" font-size="7.5" fill="#6E7482">定时 2</text>
-      <rect x="120" y="10" width="44" height="14" rx="4" fill="#F5F6F8"/>
-      <text x="142" y="20" text-anchor="middle" font-size="7.5" fill="#6E7482">事件 1</text>
-      <rect x="274" y="10" width="56" height="14" rx="7" fill="#101114"/>
-      <text x="302" y="20" text-anchor="middle" font-size="7.2" font-weight="600" fill="#FFFFFF">+ 新建任务</text>
+    <svg class="ap-svg" viewBox="0 0 340 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0.5" y="0.5" width="339" height="205" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <rect x="12" y="12" width="56" height="18" rx="6" fill="#F3ECFE"/>
+      <text x="40" y="24" text-anchor="middle" font-size="8.5" font-weight="600" fill="#6920DC">运行看板</text>
+      <rect x="74" y="12" width="48" height="18" rx="6" fill="#F5F5F7"/>
+      <text x="98" y="24" text-anchor="middle" font-size="8.2" fill="#6E7482">定时 2</text>
+      <rect x="128" y="12" width="48" height="18" rx="6" fill="#F5F5F7"/>
+      <text x="152" y="24" text-anchor="middle" font-size="8.2" fill="#6E7482">事件 1</text>
+      <rect x="266" y="12" width="62" height="18" rx="9" fill="#1D1D1F"/>
+      <text x="297" y="23.8" text-anchor="middle" font-size="8" font-weight="600" fill="#FFFFFF">+ 新建任务</text>
+
       <!-- Col 1: 待开始 -->
-      <rect x="10" y="32" width="102" height="122" rx="7" fill="#F7F8FA"/>
-      <circle cx="20" cy="43" r="3" fill="#9EA3AD"/><text x="27" y="45.5" font-size="7.8" font-weight="600" fill="#5E6370">待开始 · 2</text>
-      <rect x="16" y="53" width="90" height="44" rx="6" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="22" y="65" font-size="7.6" font-weight="600" fill="#101114">容器 QA 质量回归</text>
-      <text x="22" y="76" font-size="6.8" fill="#858A94">云端 · 链式任务</text>
-      <rect x="22" y="83" width="28" height="9" rx="4.5" fill="#F5F6F8"/><text x="36" y="89.5" text-anchor="middle" font-size="6.2" fill="#5E6370">话题触发</text>
-      <rect x="16" y="103" width="90" height="44" rx="6" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="22" y="115" font-size="7.6" font-weight="600" fill="#101114">SpecX 需求输入整理</text>
-      <text x="22" y="126" font-size="6.8" fill="#858A94">云端 · 5 步骤</text>
-      <rect x="22" y="133" width="26" height="9" rx="4.5" fill="#F3ECFE"/><text x="35" y="139.5" text-anchor="middle" font-size="6.2" fill="#6920DC">绿区</text>
+      <rect x="12" y="40" width="100" height="154" rx="9" fill="#F5F5F7"/>
+      <circle cx="22" cy="53" r="3.2" fill="#9EA3AD"/><text x="30" y="56" font-size="8.5" font-weight="600" fill="#5E6370">待开始 · 2</text>
+      <rect x="18" y="65" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#ECEEF2"/>
+      <text x="25" y="80" font-size="8.2" font-weight="600" fill="#1D1D1F">容器 QA 质量回归</text>
+      <text x="25" y="94" font-size="7.4" fill="#86868B">云端 · 链式任务</text>
+      <rect x="25" y="102" width="36" height="12" rx="6" fill="#F5F5F7"/><text x="43" y="110.5" text-anchor="middle" font-size="6.8" fill="#5E6370">话题触发</text>
+      <rect x="18" y="128" width="88" height="58" rx="7" fill="#FFFFFF" stroke="#ECEEF2"/>
+      <text x="25" y="143" font-size="8.2" font-weight="600" fill="#1D1D1F">SpecX 需求输入</text>
+      <text x="25" y="157" font-size="7.4" fill="#86868B">云端 · 5 步骤</text>
+      <rect x="25" y="166" width="30" height="12" rx="6" fill="#F3ECFE"/><text x="40" y="174.5" text-anchor="middle" font-size="6.8" fill="#6920DC">绿区</text>
+
       <!-- Col 2: 进行中 -->
-      <rect x="119" y="32" width="102" height="122" rx="7" fill="#F4F0FC"/>
-      <circle cx="129" cy="43" r="3" fill="#6920DC"/><text x="136" y="45.5" font-size="7.8" font-weight="600" fill="#6920DC">进行中 · 6</text>
-      <rect x="125" y="53" width="90" height="46" rx="6" fill="#FFFFFF" stroke="#E2D6FA"/>
-      <text x="131" y="65" font-size="7.6" font-weight="600" fill="#101114">需求 #206 Spec 核对</text>
-      <rect x="131" y="72" width="76" height="4" rx="2" fill="#F3ECFE"/><rect x="131" y="72" width="52" height="4" rx="2" fill="#6920DC"/>
-      <text x="131" y="88" font-size="6.6" fill="#6920DC">3 / 5 步骤 · Agent 运行中</text>
-      <rect x="125" y="105" width="90" height="42" rx="6" fill="#FFFFFF" stroke="#E2D6FA"/>
-      <text x="131" y="117" font-size="7.6" font-weight="600" fill="#101114">多端切换上下文核验</text>
-      <text x="131" y="128" font-size="6.8" fill="#858A94">小队任务 · 4 Agent</text>
-      <circle cx="195" cy="136" r="5" fill="#6920DC" fill-opacity=".16"/><circle cx="203" cy="136" r="5" fill="#2563EB" fill-opacity=".2"/>
+      <rect x="120" y="40" width="100" height="154" rx="9" fill="#F4F0FC"/>
+      <circle cx="130" cy="53" r="3.2" fill="#6920DC"/><text x="138" y="56" font-size="8.5" font-weight="600" fill="#6920DC">进行中 · 6</text>
+      <rect x="126" y="65" width="88" height="60" rx="7" fill="#FFFFFF" stroke="#E2D6FA"/>
+      <text x="133" y="80" font-size="8.2" font-weight="600" fill="#1D1D1F">需求 #206 核对</text>
+      <rect x="133" y="90" width="74" height="5" rx="2.5" fill="#F3ECFE"/><rect x="133" y="90" width="50" height="5" rx="2.5" fill="#6920DC"/>
+      <text x="133" y="112" font-size="7.2" fill="#6920DC">3 / 5 步 · 运行中</text>
+      <rect x="126" y="132" width="88" height="54" rx="7" fill="#FFFFFF" stroke="#E2D6FA"/>
+      <text x="133" y="147" font-size="8.2" font-weight="600" fill="#1D1D1F">多端上下文核验</text>
+      <text x="133" y="161" font-size="7.4" fill="#86868B">小队 · 4 Agent</text>
+      <circle cx="192" cy="174" r="5.5" fill="#6920DC" fill-opacity=".18"/><circle cx="201" cy="174" r="5.5" fill="#2563EB" fill-opacity=".22"/>
+
       <!-- Col 3: 待验收 -->
-      <rect x="228" y="32" width="102" height="122" rx="7" fill="#F7F8FA"/>
-      <circle cx="238" cy="43" r="3" fill="#06B6D4"/><text x="245" y="45.5" font-size="7.8" font-weight="600" fill="#0E7490">待验收 · 3</text>
-      <rect x="234" y="53" width="90" height="52" rx="6" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="240" y="65" font-size="7.6" font-weight="600" fill="#101114">IM 1230 回归报告</text>
-      <text x="240" y="76" font-size="6.8" fill="#6E7482">已产出 5 份证据快照</text>
-      <rect x="240" y="84" width="78" height="15" rx="4" fill="#101114"/>
-      <text x="279" y="94" text-anchor="middle" font-size="6.8" font-weight="600" fill="#FFFFFF">进入产物验收 ↗</text>
-      <rect x="234" y="111" width="90" height="36" rx="6" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="240" y="123" font-size="7.6" font-weight="600" fill="#101114">版本发布风险清单</text>
-      <text x="240" y="135" font-size="6.8" fill="#0E7490">✓ 待 Owner 确认</text>
+      <rect x="228" y="40" width="100" height="154" rx="9" fill="#F5F5F7"/>
+      <circle cx="238" cy="53" r="3.2" fill="#06B6D4"/><text x="246" y="56" font-size="8.5" font-weight="600" fill="#0E7490">待验收 · 3</text>
+      <rect x="234" y="65" width="88" height="66" rx="7" fill="#FFFFFF" stroke="#ECEEF2"/>
+      <text x="241" y="80" font-size="8.2" font-weight="600" fill="#1D1D1F">IM 1230 回归报告</text>
+      <text x="241" y="94" font-size="7.4" fill="#6E7482">已产出 5 份证据</text>
+      <rect x="241" y="105" width="74" height="18" rx="5" fill="#1D1D1F"/>
+      <text x="278" y="116.8" text-anchor="middle" font-size="7.4" font-weight="600" fill="#FFFFFF">进入产物验收 ↗</text>
+      <rect x="234" y="138" width="88" height="48" rx="7" fill="#FFFFFF" stroke="#ECEEF2"/>
+      <text x="241" y="153" font-size="8.2" font-weight="600" fill="#1D1D1F">发布风险清单</text>
+      <text x="241" y="170" font-size="7.4" fill="#0E7490">✓ 待 Owner 确认</text>
     </svg>
   </div></div>
 
-  <!-- 2. 千人千面自定义工作台 (Multi-Workbench Gallery Showcase SVG) -->
+  <!-- 2. 千人千面自定义工作台 (Apple WWDC Full-Bleed Multi-Workbench Gallery) -->
   <div class="ap big" style="grid-area:bench"><div class="ap-t"><i class="d3"></i>千人千面自定义工作台</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 340 164" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0.5" y="0.5" width="339" height="163" rx="10" fill="#FFFFFF" stroke="#E8EAEE"/>
-      <!-- Header -->
-      <text x="12" y="19.5" font-size="8.2" font-weight="600" fill="#101114">我的工作台 · 多视角自定义集合</text>
-      <rect x="276" y="9" width="52" height="14" rx="7" fill="#F3ECFE"/>
-      <text x="302" y="18.5" text-anchor="middle" font-size="7" font-weight="600" fill="#6920DC">千人千面</text>
+    <svg class="ap-svg" viewBox="0 0 340 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0.5" y="0.5" width="339" height="205" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="14" y="24" font-size="9" font-weight="600" fill="#1D1D1F">我的工作台 · 多角色自定义集合</text>
+      <rect x="272" y="11" width="56" height="17" rx="8.5" fill="#F3ECFE"/>
+      <text x="300" y="22.2" text-anchor="middle" font-size="7.6" font-weight="600" fill="#6920DC">千人千面</text>
 
-      <!-- Card 1 (Top-Left): 容器质量日报 (QA / Risk Trend) -->
-      <rect x="12" y="29" width="154" height="60" rx="8" fill="#F7F8FA" stroke="#E8EAEE"/>
-      <rect x="19" y="36" width="14" height="14" rx="4" fill="#6920DC"/>
-      <text x="26" y="45.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">质</text>
-      <text x="38" y="45" font-size="8" font-weight="600" fill="#101114">容器质量日报</text>
-      <rect x="132" y="36" width="26" height="12" rx="6" fill="#F3ECFE"/><text x="145" y="44.2" text-anchor="middle" font-size="6.4" font-weight="600" fill="#6920DC">V2</text>
-      <text x="19" y="64" font-size="7" fill="#6E7482">阻塞 <tspan font-weight="700" fill="#6920DC">2</tspan> · RR <tspan font-weight="700" fill="#101114">24</tspan></text>
-      <path d="M98 78 L112 72 L126 75 L140 64 L156 60" stroke="#6920DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="19" y="79" font-size="6.6" fill="#858A94">质量负责人视角</text>
+      <!-- Card 1: 容器质量日报 -->
+      <rect x="14" y="36" width="152" height="75" rx="10" fill="#F5F5F7"/>
+      <rect x="22" y="45" width="17" height="17" rx="5" fill="#6920DC"/>
+      <text x="30.5" y="56.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">质</text>
+      <text x="45" y="56" font-size="9" font-weight="600" fill="#1D1D1F">容器质量日报</text>
+      <rect x="132" y="46" width="26" height="14" rx="7" fill="#F3ECFE"/><text x="145" y="55.5" text-anchor="middle" font-size="7" font-weight="600" fill="#6920DC">V2</text>
+      <text x="22" y="80" font-size="8" fill="#6E7482">阻塞 <tspan font-weight="700" fill="#6920DC">2</tspan> · RR <tspan font-weight="700" fill="#1D1D1F">24</tspan></text>
+      <path d="M98 96 L112 88 L126 91 L140 78 L156 72" stroke="#6920DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" y="99" font-size="7.4" fill="#86868B">质量负责人视角</text>
 
-      <!-- Card 2 (Top-Right): Runtime 每日合入 (Dev / Bar Chart) -->
-      <rect x="174" y="29" width="154" height="60" rx="8" fill="#F7F8FA" stroke="#E8EAEE"/>
-      <rect x="181" y="36" width="14" height="14" rx="4" fill="#2563EB"/>
-      <text x="188" y="45.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">合</text>
-      <text x="200" y="45" font-size="8" font-weight="600" fill="#101114">Runtime 每日合入</text>
-      <rect x="292" y="36" width="28" height="12" rx="6" fill="#EFF6FF"/><text x="306" y="44.2" text-anchor="middle" font-size="6.4" font-weight="600" fill="#2563EB">CI/CD</text>
-      <text x="181" y="64" font-size="7" fill="#6E7482">通过率 <tspan font-weight="700" fill="#2563EB">98.4%</tspan></text>
-      <rect x="268" y="68" width="9" height="14" rx="2" fill="#BFDBFE"/>
-      <rect x="281" y="62" width="9" height="20" rx="2" fill="#93C5FD"/>
-      <rect x="294" y="65" width="9" height="17" rx="2" fill="#60A5FA"/>
-      <rect x="307" y="57" width="9" height="25" rx="2" fill="#2563EB"/>
-      <text x="181" y="79" font-size="6.6" fill="#858A94">研发工程师视角</text>
+      <!-- Card 2: Runtime 每日合入 -->
+      <rect x="174" y="36" width="152" height="75" rx="10" fill="#F5F5F7"/>
+      <rect x="182" y="45" width="17" height="17" rx="5" fill="#2563EB"/>
+      <text x="190.5" y="56.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">合</text>
+      <text x="205" y="56" font-size="9" font-weight="600" fill="#1D1D1F">Runtime 每日合入</text>
+      <text x="182" y="80" font-size="8" fill="#6E7482">通过率 <tspan font-weight="700" fill="#2563EB">98.4%</tspan></text>
+      <rect x="266" y="83" width="9" height="17" rx="2.5" fill="#BFDBFE"/>
+      <rect x="279" y="76" width="9" height="24" rx="2.5" fill="#93C5FD"/>
+      <rect x="292" y="80" width="9" height="20" rx="2.5" fill="#60A5FA"/>
+      <rect x="305" y="70" width="9" height="30" rx="2.5" fill="#2563EB"/>
+      <text x="182" y="99" font-size="7.4" fill="#86868B">研发工程师视角</text>
 
-      <!-- Card 3 (Bottom-Left): 现网机器风险 (SRE / Health Ring) -->
-      <rect x="12" y="96" width="154" height="58" rx="8" fill="#F7F8FA" stroke="#E8EAEE"/>
-      <rect x="19" y="103" width="14" height="14" rx="4" fill="#0891B2"/>
-      <text x="26" y="112.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">网</text>
-      <text x="38" y="112" font-size="8" font-weight="600" fill="#101114">现网机器风险</text>
-      <rect x="130" y="103" width="28" height="12" rx="6" fill="#ECFEFF"/><text x="144" y="111.2" text-anchor="middle" font-size="6.4" font-weight="600" fill="#0891B2">巡检</text>
-      <text x="19" y="131" font-size="7" fill="#6E7482">健康度 <tspan font-weight="700" fill="#0891B2">99.2%</tspan></text>
-      <circle cx="144" cy="134" r="11" stroke="#E2E8F0" stroke-width="3"/>
-      <path d="M144 123 A11 11 0 1 1 134 139" stroke="#06B6D4" stroke-width="3" stroke-linecap="round"/>
-      <text x="19" y="145" font-size="6.6" fill="#858A94">SRE / 运维视角</text>
+      <!-- Card 3: 现网机器风险 -->
+      <rect x="14" y="119" width="152" height="75" rx="10" fill="#F5F5F7"/>
+      <rect x="22" y="128" width="17" height="17" rx="5" fill="#0891B2"/>
+      <text x="30.5" y="139.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">网</text>
+      <text x="45" y="139" font-size="9" font-weight="600" fill="#1D1D1F">现网机器风险</text>
+      <rect x="128" y="129" width="30" height="14" rx="7" fill="#ECFEFF"/><text x="143" y="138.5" text-anchor="middle" font-size="7" font-weight="600" fill="#0891B2">巡检</text>
+      <text x="22" y="163" font-size="8" fill="#6E7482">健康度 <tspan font-weight="700" fill="#0891B2">99.2%</tspan></text>
+      <circle cx="143" cy="168" r="13" stroke="#E2E8F0" stroke-width="3.2"/>
+      <path d="M143 155 A13 13 0 1 1 131 174" stroke="#06B6D4" stroke-width="3.2" stroke-linecap="round"/>
+      <text x="22" y="182" font-size="7.4" fill="#86868B">SRE / 运维视角</text>
 
-      <!-- Card 4 (Bottom-Right): + 对话生成新工作台 -->
-      <rect x="174" y="96" width="154" height="58" rx="8" fill="#F4F0FC" stroke="#C4B5FD" stroke-dasharray="3.5 2.5"/>
-      <circle cx="204" cy="125" r="12" fill="#FFFFFF" stroke="#DDD6FE"/>
-      <text x="204" y="129.5" text-anchor="middle" font-size="14" font-weight="500" fill="#6920DC">+</text>
-      <text x="224" y="122" font-size="8.2" font-weight="600" fill="#6920DC">对话生成新工作台</text>
-      <text x="224" y="135" font-size="6.8" fill="#6E7482">按需挂载 MCP 数据源</text>
+      <!-- Card 4: + 对话生成新工作台 -->
+      <rect x="174" y="119" width="152" height="75" rx="10" fill="#F4F0FC" stroke="#C4B5FD" stroke-dasharray="3.5 2.5"/>
+      <circle cx="206" cy="156.5" r="14" fill="#FFFFFF" stroke="#DDD6FE"/>
+      <text x="206" y="162" text-anchor="middle" font-size="16" font-weight="500" fill="#6920DC">+</text>
+      <text x="228" y="153" font-size="9" font-weight="600" fill="#6920DC">对话生成工作台</text>
+      <text x="228" y="168" font-size="7.6" fill="#6E7482">按需挂载 MCP 数据源</text>
     </svg>
   </div></div>
 
@@ -8700,46 +8702,46 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </svg>
   </div></div>
 
-  <!-- 5. AutoHarness 模板 (2-col spacious pipeline card) -->
+  <!-- 5. AutoHarness 模板 (Full-Width 340x82) -->
   <div class="ap" style="grid-area:tmpl"><div class="ap-t"><i class="d2"></i>AutoHarness 模板</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="14" y="21" font-size="9" font-weight="600" fill="#101114">需求澄清与交付模板</text>
-      <rect x="198" y="10" width="48" height="15" rx="7.5" fill="#F3ECFE"/>
-      <text x="222" y="20" text-anchor="middle" font-size="7.6" font-weight="600" fill="#6920DC">v1.2 快照</text>
-      <line x1="44" y1="49" x2="216" y2="49" stroke="#E2D6FA" stroke-width="1.6"/>
-      <circle cx="44" cy="49" r="11" fill="#6920DC"/><text x="44" y="52.5" text-anchor="middle" font-size="9" font-weight="600" fill="#FFFFFF">1</text>
-      <circle cx="130" cy="49" r="11" fill="#F3ECFE" stroke="#C4B5FD"/><text x="130" y="52.5" text-anchor="middle" font-size="9" font-weight="600" fill="#6920DC">2</text>
-      <circle cx="216" cy="49" r="11" fill="#F5F6F8" stroke="#D8DCE3"/><text x="216" y="52.5" text-anchor="middle" font-size="9" font-weight="600" fill="#5E6370">3</text>
-      <text x="44" y="73" text-anchor="middle" font-size="8.2" font-weight="600" fill="#101114">澄清需求</text>
-      <text x="130" y="73" text-anchor="middle" font-size="8.2" fill="#5E6370">形成方案</text>
-      <text x="216" y="73" text-anchor="middle" font-size="8.2" fill="#858A94">交付检查</text>
+    <svg class="ap-svg" viewBox="0 0 340 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0.5" y="0.5" width="339" height="81" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="14" y="21" font-size="9.5" font-weight="600" fill="#1D1D1F">需求澄清与交付模板</text>
+      <rect x="272" y="9" width="54" height="16" rx="8" fill="#F3ECFE"/>
+      <text x="299" y="19.8" text-anchor="middle" font-size="8" font-weight="600" fill="#6920DC">v1.2 快照</text>
+      <line x1="56" y1="47" x2="284" y2="47" stroke="#E2D6FA" stroke-width="1.8"/>
+      <circle cx="56" cy="47" r="11" fill="#6920DC"/><text x="56" y="50.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FFFFFF">1</text>
+      <circle cx="170" cy="47" r="11" fill="#F3ECFE" stroke="#C4B5FD"/><text x="170" y="50.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6920DC">2</text>
+      <circle cx="284" cy="47" r="11" fill="#F5F5F7" stroke="#D8DCE3"/><text x="284" y="50.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#5E6370">3</text>
+      <text x="56" y="72" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1D1D1F">澄清需求</text>
+      <text x="170" y="72" text-anchor="middle" font-size="8.6" fill="#5E6370">形成方案</text>
+      <text x="284" y="72" text-anchor="middle" font-size="8.6" fill="#86868B">交付检查</text>
     </svg>
   </div></div>
 
-  <!-- 6. 观测与进化 (2-col spacious card) -->
+  <!-- 6. 观测与进化 (Full-Width 340x82) -->
   <div class="ap" style="grid-area:snap"><div class="ap-t"><i class="d2"></i>观测与进化</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="14" y="21" font-size="9" font-weight="600" fill="#6920DC">轨迹健康观测 · 进化建议</text>
-      <rect x="212" y="10" width="34" height="15" rx="7.5" fill="#F3ECFE"/>
-      <text x="229" y="20" text-anchor="middle" font-size="8" font-weight="700" fill="#6920DC">3 项</text>
-      <rect x="14" y="31" width="232" height="20" rx="5" fill="#F7F8FA"/>
-      <circle cx="24" cy="41" r="3" fill="#6920DC"/><text x="33" y="44" font-size="8.2" fill="#101114">启动快照固定 · 多轮执行自动归因</text>
-      <rect x="14" y="56" width="232" height="20" rx="5" fill="#F7F8FA"/>
-      <circle cx="24" cy="66" r="3" fill="#06B6D4"/><text x="33" y="69" font-size="8.2" fill="#5E6370">规则与 Skill 经确认自动回流模板</text>
+    <svg class="ap-svg" viewBox="0 0 340 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0.5" y="0.5" width="339" height="81" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="14" y="21" font-size="9.5" font-weight="600" fill="#6920DC">轨迹健康观测 · 进化建议</text>
+      <rect x="288" y="9" width="38" height="16" rx="8" fill="#F3ECFE"/>
+      <text x="307" y="19.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#6920DC">3 项</text>
+      <rect x="14" y="30" width="312" height="20" rx="6" fill="#F5F5F7"/>
+      <circle cx="25" cy="40" r="3.2" fill="#6920DC"/><text x="35" y="43.2" font-size="8.8" fill="#1D1D1F">启动快照固定 · 多轮执行自动归因</text>
+      <rect x="14" y="55" width="312" height="20" rx="6" fill="#F5F5F7"/>
+      <circle cx="25" cy="65" r="3.2" fill="#06B6D4"/><text x="35" y="68.2" font-size="8.8" fill="#5E6370">规则与 Skill 经确认自动回流模板</text>
     </svg>
   </div></div>
 
-  <!-- 7. Agent Thread (2-col spacious card) -->
+  <!-- 7. Agent Thread (Full-Width 340x82) -->
   <div class="ap" style="grid-area:thread"><div class="ap-t"><i class="d3"></i>Agent Thread</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="14" y="20" font-size="8.8" font-weight="600" fill="#101114"># 话题：从讨论到可确认的研发输入</text>
-      <circle cx="21" cy="36" r="5" fill="#6920DC" fill-opacity=".18"/><text x="31" y="39" font-size="8.2" fill="#444855">目标、范围与约束已对齐，@SpecX 整理草稿</text>
-      <circle cx="21" cy="52" r="5" fill="#06B6D4" fill-opacity=".22"/><text x="31" y="55" font-size="8.2" fill="#444855">Spec 草稿与产物快照已就绪，等待确认</text>
-      <rect x="14" y="62" width="232" height="17" rx="5" fill="#6920DC"/>
-      <text x="130" y="73.5" text-anchor="middle" font-size="8" font-weight="600" fill="#FFFFFF">Owner 确认 · 自动启动 5 步链式交付</text>
+    <svg class="ap-svg" viewBox="0 0 340 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0.5" y="0.5" width="339" height="81" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+      <text x="14" y="19.5" font-size="9.2" font-weight="600" fill="#1D1D1F"># 话题：从讨论到可确认的研发输入</text>
+      <circle cx="21" cy="35" r="5" fill="#6920DC" fill-opacity=".18"/><text x="32" y="38.2" font-size="8.6" fill="#444855">目标、范围与约束已对齐，@SpecX 整理草稿</text>
+      <circle cx="21" cy="51" r="5" fill="#06B6D4" fill-opacity=".22"/><text x="32" y="54.2" font-size="8.6" fill="#444855">Spec 草稿与产物快照已就绪，等待 Owner 确认</text>
+      <rect x="14" y="60" width="312" height="17" rx="5.5" fill="#6920DC"/>
+      <text x="170" y="71.5" text-anchor="middle" font-size="8.4" font-weight="600" fill="#FFFFFF">Owner 确认 · 自动启动 5 步链式交付</text>
     </svg>
   </div></div>
 
