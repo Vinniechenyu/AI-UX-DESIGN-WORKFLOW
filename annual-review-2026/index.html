@@ -808,7 +808,7 @@ html body .mk-fig{display:flex;flex-direction:column}
 
 /* ===== CodeAgent / AgentSpace 全年重点需求 bento ===== */
 html body #deck-ca-req .ap-grid{grid-template-areas:"ws ws hero hero cloud cloud ext" "ws ws hero hero cloud cloud sched" "newt newt board asset asset rev rev"!important}
-html body #deck-as-req .ap-grid{grid-template-areas:"board board hero hero bench bench dual" "board board hero hero bench bench trig" "tmpl snap thread scale scale mkt mob"!important}
+html body #deck-as-req .ap-grid{grid-template-areas:"board board hero hero bench bench dual" "board board hero hero bench bench trig" "tmpl tmpl snap snap thread thread mob"!important}
 :is(html body #deck-ca-req,html body #deck-as-req) .ap-v{overflow:hidden}
 :is(html body #deck-ca-req,html body #deck-as-req) .vx-ws{width:92%;background:#fff;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
 :is(html body #deck-ca-req,html body #deck-as-req) .vx-ws .sy{display:flex;gap:6px}
@@ -8617,49 +8617,55 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </svg>
   </div></div>
 
-  <!-- 2. 千人千面自定义工作台 (Crisp Mini Bento Dashboard + Widget Market SVG) -->
+  <!-- 2. 千人千面自定义工作台 (Multi-Workbench Gallery Showcase SVG) -->
   <div class="ap big" style="grid-area:bench"><div class="ap-t"><i class="d3"></i>千人千面自定义工作台</div><div class="ap-v">
     <svg class="ap-svg" viewBox="0 0 340 164" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="0.5" y="0.5" width="339" height="163" rx="10" fill="#FFFFFF" stroke="#E8EAEE"/>
-      <!-- Left canvas: Editable Bento widgets -->
-      <text x="12" y="21" font-size="8.5" font-weight="600" fill="#101114">默认工作台 · 编辑态</text>
-      <rect x="174" y="10" width="44" height="15" rx="7.5" fill="#6920DC"/>
-      <text x="196" y="20" text-anchor="middle" font-size="7.2" font-weight="600" fill="#FFFFFF">发布 V3</text>
-      <!-- 3 KPI tiles -->
-      <rect x="12" y="30" width="64" height="42" rx="7" fill="#F7F8FA" stroke="#E8EAEE"/>
-      <text x="20" y="43" font-size="6.8" fill="#6E7482">待我处理</text>
-      <text x="20" y="62" font-size="14" font-weight="700" fill="#6920DC">7</text>
-      <rect x="83" y="30" width="64" height="42" rx="7" fill="#F7F8FA" stroke="#E8EAEE"/>
-      <text x="91" y="43" font-size="6.8" fill="#6E7482">执行中</text>
-      <text x="91" y="62" font-size="14" font-weight="700" fill="#2563EB">5</text>
-      <rect x="154" y="30" width="64" height="42" rx="7" fill="#F7F8FA" stroke="#E8EAEE"/>
-      <text x="162" y="43" font-size="6.8" fill="#6E7482">待验收</text>
-      <text x="162" y="62" font-size="14" font-weight="700" fill="#06B6D4">6</text>
-      <!-- Trend chart widget -->
-      <rect x="12" y="80" width="135" height="74" rx="7" fill="#F7F8FA" stroke="#E8EAEE"/>
-      <text x="20" y="94" font-size="7.5" font-weight="600" fill="#101114">7 日风险趋势</text>
-      <text x="139" y="94" text-anchor="end" font-size="6.6" fill="#06B6D4">● 实时刷新</text>
-      <path d="M22 138 L44 128 L66 132 L88 114 L110 118 L134 104" stroke="#6920DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22 138 L44 128 L66 132 L88 114 L110 118 L134 104 L134 146 L22 146 Z" fill="#6920DC" fill-opacity=".08"/>
-      <!-- Dashed add widget slot -->
-      <rect x="154" y="80" width="64" height="74" rx="7" fill="#F4F0FC" stroke="#C4B5FD" stroke-dasharray="3 2.5"/>
-      <text x="186" y="114" text-anchor="middle" font-size="14" font-weight="500" fill="#6920DC">+</text>
-      <text x="186" y="128" text-anchor="middle" font-size="7" font-weight="600" fill="#6920DC">拖入卡片</text>
-      <!-- Right drawer: 卡片市场 -->
-      <line x1="228" y1="8" x2="228" y2="156" stroke="#ECEEF2"/>
-      <text x="238" y="21" font-size="8" font-weight="600" fill="#101114">卡片市场</text>
-      <rect x="238" y="30" width="90" height="36" rx="6" fill="#F7F8FA" stroke="#ECEEF2"/>
-      <rect x="245" y="38" width="16" height="16" rx="4" fill="#F3ECFE"/>
-      <text x="267" y="45" font-size="7.2" font-weight="600" fill="#101114">我的待办</text>
-      <text x="267" y="56" font-size="6.4" fill="#858A94">大卡 · 实时</text>
-      <rect x="238" y="73" width="90" height="36" rx="6" fill="#F7F8FA" stroke="#ECEEF2"/>
-      <rect x="245" y="81" width="16" height="16" rx="4" fill="#EFF6FF"/>
-      <text x="267" y="88" font-size="7.2" font-weight="600" fill="#101114">项目动态</text>
-      <text x="267" y="99" font-size="6.4" fill="#858A94">中卡 · 聚合</text>
-      <rect x="238" y="116" width="90" height="38" rx="6" fill="#F7F8FA" stroke="#ECEEF2"/>
-      <rect x="245" y="124" width="16" height="16" rx="4" fill="#ECFEFF"/>
-      <text x="267" y="131" font-size="7.2" font-weight="600" fill="#101114">质量日报</text>
-      <text x="267" y="142" font-size="6.4" fill="#858A94">对话生成</text>
+      <!-- Header -->
+      <text x="12" y="19.5" font-size="8.2" font-weight="600" fill="#101114">我的工作台 · 多视角自定义集合</text>
+      <rect x="276" y="9" width="52" height="14" rx="7" fill="#F3ECFE"/>
+      <text x="302" y="18.5" text-anchor="middle" font-size="7" font-weight="600" fill="#6920DC">千人千面</text>
+
+      <!-- Card 1 (Top-Left): 容器质量日报 (QA / Risk Trend) -->
+      <rect x="12" y="29" width="154" height="60" rx="8" fill="#F7F8FA" stroke="#E8EAEE"/>
+      <rect x="19" y="36" width="14" height="14" rx="4" fill="#6920DC"/>
+      <text x="26" y="45.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">质</text>
+      <text x="38" y="45" font-size="8" font-weight="600" fill="#101114">容器质量日报</text>
+      <rect x="132" y="36" width="26" height="12" rx="6" fill="#F3ECFE"/><text x="145" y="44.2" text-anchor="middle" font-size="6.4" font-weight="600" fill="#6920DC">V2</text>
+      <text x="19" y="64" font-size="7" fill="#6E7482">阻塞 <tspan font-weight="700" fill="#6920DC">2</tspan> · RR <tspan font-weight="700" fill="#101114">24</tspan></text>
+      <path d="M98 78 L112 72 L126 75 L140 64 L156 60" stroke="#6920DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="19" y="79" font-size="6.6" fill="#858A94">质量负责人视角</text>
+
+      <!-- Card 2 (Top-Right): Runtime 每日合入 (Dev / Bar Chart) -->
+      <rect x="174" y="29" width="154" height="60" rx="8" fill="#F7F8FA" stroke="#E8EAEE"/>
+      <rect x="181" y="36" width="14" height="14" rx="4" fill="#2563EB"/>
+      <text x="188" y="45.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">合</text>
+      <text x="200" y="45" font-size="8" font-weight="600" fill="#101114">Runtime 每日合入</text>
+      <rect x="292" y="36" width="28" height="12" rx="6" fill="#EFF6FF"/><text x="306" y="44.2" text-anchor="middle" font-size="6.4" font-weight="600" fill="#2563EB">CI/CD</text>
+      <text x="181" y="64" font-size="7" fill="#6E7482">通过率 <tspan font-weight="700" fill="#2563EB">98.4%</tspan></text>
+      <rect x="268" y="68" width="9" height="14" rx="2" fill="#BFDBFE"/>
+      <rect x="281" y="62" width="9" height="20" rx="2" fill="#93C5FD"/>
+      <rect x="294" y="65" width="9" height="17" rx="2" fill="#60A5FA"/>
+      <rect x="307" y="57" width="9" height="25" rx="2" fill="#2563EB"/>
+      <text x="181" y="79" font-size="6.6" fill="#858A94">研发工程师视角</text>
+
+      <!-- Card 3 (Bottom-Left): 现网机器风险 (SRE / Health Ring) -->
+      <rect x="12" y="96" width="154" height="58" rx="8" fill="#F7F8FA" stroke="#E8EAEE"/>
+      <rect x="19" y="103" width="14" height="14" rx="4" fill="#0891B2"/>
+      <text x="26" y="112.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">网</text>
+      <text x="38" y="112" font-size="8" font-weight="600" fill="#101114">现网机器风险</text>
+      <rect x="130" y="103" width="28" height="12" rx="6" fill="#ECFEFF"/><text x="144" y="111.2" text-anchor="middle" font-size="6.4" font-weight="600" fill="#0891B2">巡检</text>
+      <text x="19" y="131" font-size="7" fill="#6E7482">健康度 <tspan font-weight="700" fill="#0891B2">99.2%</tspan></text>
+      <circle cx="144" cy="134" r="11" stroke="#E2E8F0" stroke-width="3"/>
+      <path d="M144 123 A11 11 0 1 1 134 139" stroke="#06B6D4" stroke-width="3" stroke-linecap="round"/>
+      <text x="19" y="145" font-size="6.6" fill="#858A94">SRE / 运维视角</text>
+
+      <!-- Card 4 (Bottom-Right): + 对话生成新工作台 -->
+      <rect x="174" y="96" width="154" height="58" rx="8" fill="#F4F0FC" stroke="#C4B5FD" stroke-dasharray="3.5 2.5"/>
+      <circle cx="204" cy="125" r="12" fill="#FFFFFF" stroke="#DDD6FE"/>
+      <text x="204" y="129.5" text-anchor="middle" font-size="14" font-weight="500" fill="#6920DC">+</text>
+      <text x="224" y="122" font-size="8.2" font-weight="600" fill="#6920DC">对话生成新工作台</text>
+      <text x="224" y="135" font-size="6.8" fill="#6E7482">按需挂载 MCP 数据源</text>
     </svg>
   </div></div>
 
@@ -8694,68 +8700,50 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </svg>
   </div></div>
 
-  <!-- 5. AutoHarness 模板 -->
+  <!-- 5. AutoHarness 模板 (2-col spacious pipeline card) -->
   <div class="ap" style="grid-area:tmpl"><div class="ap-t"><i class="d2"></i>AutoHarness 模板</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 150 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="2" width="142" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="14" y="22" font-size="8.8" font-weight="600" fill="#101114">需求澄清与交付</text>
-      <rect x="108" y="11" width="28" height="14" rx="7" fill="#F3ECFE"/>
-      <text x="122" y="20.5" text-anchor="middle" font-size="7.5" font-weight="600" fill="#6920DC">v1.2</text>
-      <line x1="34" y1="48" x2="116" y2="48" stroke="#E2D6FA" stroke-width="1.5"/>
-      <circle cx="30" cy="48" r="10" fill="#6920DC"/><text x="30" y="51" text-anchor="middle" font-size="8.5" font-weight="600" fill="#FFFFFF">1</text>
-      <circle cx="75" cy="48" r="10" fill="#F3ECFE" stroke="#C4B5FD"/><text x="75" y="51" text-anchor="middle" font-size="8.5" font-weight="600" fill="#6920DC">2</text>
-      <circle cx="120" cy="48" r="10" fill="#F5F6F8" stroke="#D8DCE3"/><text x="120" y="51" text-anchor="middle" font-size="8.5" font-weight="600" fill="#5E6370">3</text>
-      <text x="30" y="72" text-anchor="middle" font-size="8" font-weight="600" fill="#101114">澄清</text>
-      <text x="75" y="72" text-anchor="middle" font-size="8" fill="#5E6370">方案</text>
-      <text x="120" y="72" text-anchor="middle" font-size="8" fill="#858A94">检查</text>
+    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
+      <text x="14" y="21" font-size="9" font-weight="600" fill="#101114">需求澄清与交付模板</text>
+      <rect x="198" y="10" width="48" height="15" rx="7.5" fill="#F3ECFE"/>
+      <text x="222" y="20" text-anchor="middle" font-size="7.6" font-weight="600" fill="#6920DC">v1.2 快照</text>
+      <line x1="44" y1="49" x2="216" y2="49" stroke="#E2D6FA" stroke-width="1.6"/>
+      <circle cx="44" cy="49" r="11" fill="#6920DC"/><text x="44" y="52.5" text-anchor="middle" font-size="9" font-weight="600" fill="#FFFFFF">1</text>
+      <circle cx="130" cy="49" r="11" fill="#F3ECFE" stroke="#C4B5FD"/><text x="130" y="52.5" text-anchor="middle" font-size="9" font-weight="600" fill="#6920DC">2</text>
+      <circle cx="216" cy="49" r="11" fill="#F5F6F8" stroke="#D8DCE3"/><text x="216" y="52.5" text-anchor="middle" font-size="9" font-weight="600" fill="#5E6370">3</text>
+      <text x="44" y="73" text-anchor="middle" font-size="8.2" font-weight="600" fill="#101114">澄清需求</text>
+      <text x="130" y="73" text-anchor="middle" font-size="8.2" fill="#5E6370">形成方案</text>
+      <text x="216" y="73" text-anchor="middle" font-size="8.2" fill="#858A94">交付检查</text>
     </svg>
   </div></div>
 
-  <!-- 6. 观测与进化 -->
+  <!-- 6. 观测与进化 (2-col spacious card) -->
   <div class="ap" style="grid-area:snap"><div class="ap-t"><i class="d2"></i>观测与进化</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 150 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="2" width="142" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="14" y="21" font-size="8.5" font-weight="600" fill="#6920DC">进化建议</text>
-      <rect x="116" y="10" width="20" height="15" rx="7.5" fill="#F3ECFE"/>
-      <text x="126" y="20.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#6920DC">3</text>
-      <rect x="14" y="32" width="122" height="20" rx="5" fill="#F7F8FA"/>
-      <circle cx="24" cy="42" r="3" fill="#6920DC"/><text x="32" y="45" font-size="8" fill="#101114">启动快照 · 多轮归因</text>
-      <rect x="14" y="57" width="122" height="20" rx="5" fill="#F7F8FA"/>
-      <circle cx="24" cy="67" r="3" fill="#06B6D4"/><text x="32" y="70" font-size="8" fill="#5E6370">规则自动回流模板</text>
+    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
+      <text x="14" y="21" font-size="9" font-weight="600" fill="#6920DC">轨迹健康观测 · 进化建议</text>
+      <rect x="212" y="10" width="34" height="15" rx="7.5" fill="#F3ECFE"/>
+      <text x="229" y="20" text-anchor="middle" font-size="8" font-weight="700" fill="#6920DC">3 项</text>
+      <rect x="14" y="31" width="232" height="20" rx="5" fill="#F7F8FA"/>
+      <circle cx="24" cy="41" r="3" fill="#6920DC"/><text x="33" y="44" font-size="8.2" fill="#101114">启动快照固定 · 多轮执行自动归因</text>
+      <rect x="14" y="56" width="232" height="20" rx="5" fill="#F7F8FA"/>
+      <circle cx="24" cy="66" r="3" fill="#06B6D4"/><text x="33" y="69" font-size="8.2" fill="#5E6370">规则与 Skill 经确认自动回流模板</text>
     </svg>
   </div></div>
 
-  <!-- 7. Agent Thread -->
+  <!-- 7. Agent Thread (2-col spacious card) -->
   <div class="ap" style="grid-area:thread"><div class="ap-t"><i class="d3"></i>Agent Thread</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 150 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="2" width="142" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="14" y="19" font-size="8" font-weight="600" fill="#101114"># 从讨论到研发输入</text>
-      <circle cx="20" cy="35" r="5" fill="#6920DC" fill-opacity=".18"/><text x="30" y="38" font-size="7.8" fill="#444855">目标与范围已对齐</text>
-      <circle cx="20" cy="51" r="5" fill="#06B6D4" fill-opacity=".22"/><text x="30" y="54" font-size="7.8" fill="#444855">@SpecX 整理草稿</text>
-      <rect x="14" y="61" width="122" height="17" rx="5" fill="#6920DC"/>
-      <text x="75" y="72.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#FFFFFF">Owner 确认 · 启动交付</text>
+    <svg class="ap-svg" viewBox="0 0 260 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
+      <text x="14" y="20" font-size="8.8" font-weight="600" fill="#101114"># 话题：从讨论到可确认的研发输入</text>
+      <circle cx="21" cy="36" r="5" fill="#6920DC" fill-opacity=".18"/><text x="31" y="39" font-size="8.2" fill="#444855">目标、范围与约束已对齐，@SpecX 整理草稿</text>
+      <circle cx="21" cy="52" r="5" fill="#06B6D4" fill-opacity=".22"/><text x="31" y="55" font-size="8.2" fill="#444855">Spec 草稿与产物快照已就绪，等待确认</text>
+      <rect x="14" y="62" width="232" height="17" rx="5" fill="#6920DC"/>
+      <text x="130" y="73.5" text-anchor="middle" font-size="8" font-weight="600" fill="#FFFFFF">Owner 确认 · 自动启动 5 步链式交付</text>
     </svg>
   </div></div>
 
-  <!-- 8. 规模化落地 -->
-  <div class="ap wide" style="grid-area:scale"><div class="ap-t"><i class="dx"></i>规模化落地</div><div class="ap-v "><div class="vx-kp"><div><b>24</b><span>落地组织</span></div><div><b>8</b><span>覆盖产业</span></div><div><b>19</b><span>1230 特性启动</span></div></div></div></div>
-
-  <!-- 9. 数据源预检 -->
-  <div class="ap" style="grid-area:mkt"><div class="ap-t"><i class="d3"></i>数据源预检</div><div class="ap-v">
-    <svg class="ap-svg" viewBox="0 0 150 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="2" width="142" height="82" rx="9" fill="#FFFFFF" stroke="#ECEEF2"/>
-      <text x="14" y="20" font-size="8.2" font-weight="600" fill="#101114">连接探活</text>
-      <text x="136" y="20" text-anchor="end" font-size="7.8" font-weight="600" fill="#6920DC">142ms</text>
-      <rect x="14" y="29" width="122" height="21" rx="5" fill="#F7F8FA"/>
-      <text x="21" y="42.5" font-size="7.8" fill="#101114">HTTP 连接器</text>
-      <text x="129" y="42.5" text-anchor="end" font-size="7.5" font-weight="600" fill="#0891B2">✓ 通过</text>
-      <rect x="14" y="55" width="122" height="21" rx="5" fill="#F7F8FA"/>
-      <text x="21" y="68.5" font-size="7.8" fill="#101114">字段映射校验</text>
-      <text x="129" y="68.5" text-anchor="end" font-size="7.5" font-weight="600" fill="#0891B2">✓ 通过</text>
-    </svg>
-  </div></div>
-
-  <!-- 10. WeLink 移动处理 -->
+  <!-- 8. WeLink 移动处理 -->
   <div class="ap" style="grid-area:mob"><div class="ap-t"><i class="d3"></i>WeLink 移动处理</div><div class="ap-v">
     <svg class="ap-svg" viewBox="0 0 150 86" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="26" y="2" width="98" height="82" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
@@ -8784,7 +8772,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
       <div class="s-body rm-body">
         <div class="rm2">
           <div class="rt"><svg class="rt-cv" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rtg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6920DC" stop-opacity=".02"/><stop offset=".6" stop-color="#6920DC" stop-opacity=".07"/><stop offset="1" stop-color="#6920DC" stop-opacity=".14"/></linearGradient><linearGradient id="rtstroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6920DC" stop-opacity=".22"/><stop offset=".55" stop-color="#6920DC" stop-opacity=".55"/><stop offset="1" stop-color="#6920DC" stop-opacity=".95"/></linearGradient></defs><path d="M0,100 L0,96 C300,95 600,91 820,85 C910,82 965,79 1000,76 L1000,100 Z" fill="url(#rtg)"/><path d="M0,96 C300,95 600,91 820,85 C910,82 965,79 1000,76" fill="none" stroke="url(#rtstroke)" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg><div class="rt-ax"></div><div class="rt-ns"><div class="rt-n"><span class="yr">2026</span><b>10.17</b><em>+5 项 · 累计 5</em><i></i></div><div class="rt-n"><span class="yr">2026</span><b>10.30</b><em>+4 项 · 累计 9</em><i></i></div><div class="rt-n"><span class="yr">2026</span><b>11.30</b><em>+8 项 · 累计 17</em><i></i></div><div class="rt-n now"><span class="yr">2026</span><b>12.30</b><em>+7 项 · 累计 24</em><i></i></div></div><span class="rt-lg">累计特性 24 项</span></div>
-          <div class="rcs"><div class="rc"><div class="rc-h"><span class="ver-pill">v1.0</span><b>AgentSpace 1.0</b></div><p class="sm">团队协作空间与工程初始化，多 Agent 流转、云端自动化执行</p><ol><li><span class="no">1</span><div><b>团队协作空间</b><p>多人多 Agent 工作台，按团队类型自定义</p></div></li><li><span class="no">2</span><div><b>Harness 工程套件</b><p>一键初始化工作空间，成员即开即用</p></div></li><li><span class="no">3</span><div><b>多 Agent 任务流转</b><p>SOP Workflow 自动推进，门禁触发 loop</p></div></li><li><span class="no">4</span><div><b>云端任务执行</b><p>默认镜像与自定义业务镜像、工具</p></div></li><li><span class="no">5</span><div><b>任务自动化启动</b><p>定时用闲时算力，事件触发黑灯运转</p></div></li></ol><div class="rc-stage"><b>底座期</b><span>0→1 搭建协作与云端底座</span></div></div><div class="rc"><div class="rc-h"><span class="ver-pill">v1.1</span><b>AgentSpace 1.1</b></div><p class="sm">内置通用研发模板、WeLink 通知、任务执行分析与进化</p><ol><li><span class="no">1</span><div><b>Harness 工程套件</b><p>公司 / 产业 PDU 级套件，智能化搜索</p></div></li><li><span class="no">2</span><div><b>WeLink 消息推送</b><p>订阅工作台消息，随时感知任务通知</p></div></li><li><span class="no">3</span><div><b>执行轨迹观测分析</b><p>健康性分析与 AI 优化建议，Skill 自进化</p></div></li><li><span class="no">4</span><div><b>任务交互体验优化</b><p>提速、产物识别、会话大纲与快速跳转</p></div></li></ol><div class="rc-stage"><b>观测期</b><span>打通触达感知与轨迹进化</span></div></div><div class="rc"><div class="rc-h"><span class="ver-pill">v1.2</span><b>AgentSpace 1.2</b></div><p class="sm">小队任务、频道 / 话题发起任务、产物在线评审、全新 UI</p><ol><li><span class="no">1</span><div><b>Harness 工程套件</b><p>产业级研发与知识工程套件，支持版本更新</p></div></li><li><span class="no">2</span><div><b>小队任务执行<sup>实验</sup></b><p>Leader Agent 按目标调度，产物共享流转</p></div></li><li><span class="no">3</span><div><b>频道 / 话题发起任务<sup>实验</sup></b><p>多人多 Agent 拉群讨论，按需拉起执行</p></div></li><li><span class="no">4</span><div><b>WeLink we 码实时处理</b><p>移动端随时随地处理任务</p></div></li><li><span class="no">5</span><div><b>执行轨迹观测分析</b><p>结合产物做健康性分析，自定义规则</p></div></li><li><span class="no">6</span><div><b>个人工作台智能生成<sup>实验</sup></b><p>基于 MCP 智能生成个人工作台</p></div></li><li><span class="no">7</span><div><b>产物在线评审</b><p>多人在线评审，意见驱动 Agent Loop</p></div></li><li><span class="no">8</span><div><b>全新 UI 升级</b><p>个人 / 项目双入口，附件、排队与 MCP 增强</p></div></li></ol><div class="rc-stage"><b>协同期</b><span>多 Agent 小队与话题破局</span></div></div><div class="rc now"><div class="rc-h"><span class="ver-pill">v1.3</span><b>AgentSpace 1.3</b><em class="soon">即将上线</em></div><p class="sm">小队执行优化、观测分析、个性化工作台、消息中心汇聚</p><ol><li><span class="no">1</span><div><b>小队任务执行优化</b><p>智能创建小队模板，自定义阶段展示</p></div></li><li><span class="no">2</span><div><b>任务执行观测分析</b><p>生成 Harness 配置优化建议与诊断页</p></div></li><li><span class="no">3</span><div><b>个性化工作台生成</b><p>项目工作台智能生成，实时刷新</p></div></li><li><span class="no">4</span><div><b>项目挂载 PBI</b><p>关联 PBI，对接目标系统</p></div></li><li><span class="no">5</span><div><b>消息中心通知汇聚</b><p>汇聚全量待办卡片，一键处理</p></div></li><li><span class="no">6</span><div><b>任务清单自定义分区</b><p>自定义分区管理个人任务清单</p></div></li><li><span class="no">7</span><div><b>多端交互体验优化</b><p>桌面 / Web / we 码任务同步</p></div></li></ol><div class="rc-stage"><b>个性化</b><span>千人千面与多端同步闭环</span></div></div></div>
+          <div class="rcs"><div class="rc"><div class="rc-h"><span class="ver-pill">v1.0</span><b>AgentSpace 1.0</b></div><p class="sm">团队协作空间与工程初始化，多 Agent 流转、云端自动化执行</p><ol><li><span class="no">1</span><div><b>团队协作空间</b><p>多人多 Agent 工作台，按团队类型自定义</p></div></li><li><span class="no">2</span><div><b>Harness 工程套件</b><p>一键初始化工作空间，成员即开即用</p></div></li><li><span class="no">3</span><div><b>多 Agent 任务流转</b><p>SOP Workflow 自动推进，门禁触发 loop</p></div></li><li><span class="no">4</span><div><b>云端任务执行</b><p>默认镜像与自定义业务镜像、工具</p></div></li><li><span class="no">5</span><div><b>任务自动化启动</b><p>定时用闲时算力，事件触发黑灯运转</p></div></li></ol><div class="rc-stage"><b>底座期</b><span>0→1 搭建协作与云端底座</span></div></div><div class="rc"><div class="rc-h"><span class="ver-pill">v1.1</span><b>AgentSpace 1.1</b></div><p class="sm">内置通用研发模板、WeLink 通知、任务执行分析与进化</p><ol><li><span class="no">1</span><div><b>Harness 工程套件</b><p>公司 / 产业 PDU 级套件，智能化搜索</p></div></li><li><span class="no">2</span><div><b>WeLink 消息推送</b><p>订阅工作台消息，随时感知任务通知</p></div></li><li><span class="no">3</span><div><b>执行轨迹观测分析</b><p>健康性分析与 AI 优化建议，Skill 自进化</p></div></li><li><span class="no">4</span><div><b>任务交互体验优化</b><p>提速、产物识别、会话大纲与快速跳转</p></div></li></ol><div class="rc-stage"><b>观测期</b><span>打通触达感知与轨迹进化</span></div></div><div class="rc"><div class="rc-h"><span class="ver-pill">v1.2</span><b>AgentSpace 1.2</b></div><p class="sm">小队任务、频道 / 话题发起任务、产物在线评审、全新 UI</p><ol><li><span class="no">1</span><div><b>Harness 工程套件</b><p>产业级研发与知识工程套件，支持版本更新</p></div></li><li><span class="no">2</span><div><b>小队任务执行<sup>Beta</sup></b><p>Leader Agent 按目标调度，产物共享流转</p></div></li><li><span class="no">3</span><div><b>频道 / 话题发起任务<sup>Beta</sup></b><p>多人多 Agent 拉群讨论，按需拉起执行</p></div></li><li><span class="no">4</span><div><b>WeLink we 码实时处理</b><p>移动端随时随地处理任务</p></div></li><li><span class="no">5</span><div><b>执行轨迹观测分析</b><p>结合产物做健康性分析，自定义规则</p></div></li><li><span class="no">6</span><div><b>个人工作台智能生成<sup>Beta</sup></b><p>基于 MCP 智能生成个人工作台</p></div></li><li><span class="no">7</span><div><b>产物在线评审</b><p>多人在线评审，意见驱动 Agent Loop</p></div></li><li><span class="no">8</span><div><b>全新 UI 升级</b><p>个人 / 项目双入口，附件、排队与 MCP 增强</p></div></li></ol><div class="rc-stage"><b>协同期</b><span>多 Agent 小队与话题破局</span></div></div><div class="rc now"><div class="rc-h"><span class="ver-pill">v1.3</span><b>AgentSpace 1.3</b><em class="soon">即将上线</em></div><p class="sm">小队执行优化、观测分析、个性化工作台、消息中心汇聚</p><ol><li><span class="no">1</span><div><b>小队任务执行优化</b><p>智能创建小队模板，自定义阶段展示</p></div></li><li><span class="no">2</span><div><b>任务执行观测分析</b><p>生成 Harness 配置优化建议与诊断页</p></div></li><li><span class="no">3</span><div><b>个性化工作台生成</b><p>项目工作台智能生成，实时刷新</p></div></li><li><span class="no">4</span><div><b>项目挂载 PBI</b><p>关联 PBI，对接目标系统</p></div></li><li><span class="no">5</span><div><b>消息中心通知汇聚</b><p>汇聚全量待办卡片，一键处理</p></div></li><li><span class="no">6</span><div><b>任务清单自定义分区</b><p>自定义分区管理个人任务清单</p></div></li><li><span class="no">7</span><div><b>多端交互体验优化</b><p>桌面 / Web / we 码任务同步</p></div></li></ol><div class="rc-stage"><b>个性化</b><span>千人千面与多端同步闭环</span></div></div></div>
         </div>
       </div>
       <div class="s-foot">
