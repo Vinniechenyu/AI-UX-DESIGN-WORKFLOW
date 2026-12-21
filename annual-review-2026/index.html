@@ -7534,7 +7534,7 @@ html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overvie
   display:flex!important;
   align-items:baseline!important;
   justify-content:flex-start!important;
-  gap:8px!important;
+  gap:2px!important;
   padding:0 2px!important;
   background:transparent!important;
   border:0!important;
@@ -7566,9 +7566,13 @@ html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overvie
   white-space:nowrap!important;
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-ghd span::before {
-  content:"·"!important;
-  margin-right:8px!important;
-  color:#C4C8D1!important;
+  content:"（"!important;
+  margin-right:0!important;
+  color:inherit!important;
+}
+html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-ghd span::after {
+  content:"）"!important;
+  color:inherit!important;
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-group.team .ov2-ghd {
   background:transparent!important;
