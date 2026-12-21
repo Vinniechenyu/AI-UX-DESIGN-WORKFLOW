@@ -7524,25 +7524,25 @@ html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overvie
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-wrap {
   flex:0 0 auto!important;
-  height:386px!important;
+  height:376px!important;
   align-items:stretch!important;
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-group {
-  gap:10px!important;
+  gap:8px!important;
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-ghd {
   display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:12px!important;
-  padding:6px 14px!important;
-  background:#F5F5F7!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  padding:0 2px!important;
+  background:transparent!important;
   border:0!important;
-  border-radius:9px!important;
+  border-radius:0!important;
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-ghd b {
   font-family:var(--sans)!important;
-  font-size:11.5px!important;
+  font-size:12px!important;
   font-weight:600!important;
   letter-spacing:-.01em!important;
   text-transform:none!important;
@@ -7556,17 +7556,22 @@ html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overvie
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-ghd span {
   font-family:var(--sans)!important;
-  font-size:10.5px!important;
+  font-size:11px!important;
   font-weight:450!important;
   line-height:1.4!important;
-  color:#6E6E73!important;
+  color:#86868B!important;
   background:transparent!important;
   padding:0!important;
   border-radius:0!important;
   white-space:nowrap!important;
 }
+html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-ghd span::before {
+  content:"·"!important;
+  margin-right:8px!important;
+  color:#C4C8D1!important;
+}
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-group.team .ov2-ghd {
-  background:#F5F5F7!important;
+  background:transparent!important;
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-group.team .ov2-ghd b {
   color:#1D1D1F!important;
