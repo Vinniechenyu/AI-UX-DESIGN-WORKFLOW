@@ -8049,44 +8049,31 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
  & .index-link:is(:hover,:focus-visible) :is(b,span,em,i) {color:#c3a6ff}
 }
 
+
 html body :is(#deck,.thumb-inner) :is(#deck-coding-req,[data-orig-id="deck-coding-req"]) {
-  & .rq-body {display:grid!important; margin-bottom:10px!important;grid-template-rows:minmax(0,1fr) 68px;gap:12px!important}
-  & .rq-cols {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  & .rq-card {display:grid;grid-template-rows:auto 134px 1fr;gap:13px;padding:18px;background:#f6f7f9;border-radius:14px}
-  & .rq-card header {display:flex;align-items:center;gap:10px}
-  & .rq-card header span {font:500 13px var(--mono,monospace);color:#6825d4}
-  & .rq-card h3 {margin:0;font-size:18px;line-height:25px;font-weight:600;letter-spacing:-.02em}
-  & .rq-card header small {margin-left:auto;font-size:11px;color:#636676}
-  & .rq-picture {position:relative;border-radius:9px;background:#181920;color:#f4f5ff;overflow:hidden}
-  & .rq-team img {width:100%;height:100%;object-fit:cover;object-position:center 44%;display:block}
-  & .rq-editor {font:11.5px/1.85 ui-monospace,monospace;padding:0 14px}
-  & .rq-editor>div {height:31px;margin:0 -14px 9px;padding:0 14px;display:flex;align-items:center;gap:8px;color:#c1c3cf;border-bottom:1px solid #ffffff24;font-size:10.5px}
-  & .rq-editor i {font-style:normal;color:#85b7ff}
-  & .rq-editor b {font-weight:500;color:#c3a5ff}
-  & .rq-editor p {margin:0;white-space:pre;color:#e8ebfa;font:inherit}
-  & .rq-editor p::before {content:attr(data-line);display:inline-block;width:24px;color:#777a8c}
-  & .rq-editor mark {background:transparent;color:#9da4b9}
-  & .rq-editor kbd {font:10px monospace;border-radius:4px;padding:2px 5px;background:#ffffff1f;color:#fff}
-  & .rq-work {background:linear-gradient(125deg,#242136,#15151d);padding:17px 14px}
-  & .rq-work strong {display:block;font-size:12px;font-weight:500;margin-bottom:10px}
-  & .rq-work div {width:61%;display:flex;align-items:center;gap:6px;background:#ffffff0d;border-radius:5px;padding:7px 8px;margin-top:5px;font-size:10.5px}
-  & .rq-work div::before {content:"";width:5px;height:5px;border-radius:50%;background:#b597ff}
-  & .rq-work div:last-of-type::before {background:#67cfb4}
-  & .rq-work time {margin-left:auto;font-size:10px;color:#c9cad6}
-  & .rq-work img {position:absolute;right:18px;top:13px;width:80px;height:121px;object-fit:cover;object-position:top;display:block;border-radius:11px 11px 0 0}
-  & .rq-card dl {display:grid;grid-template-rows:repeat(3,1fr);margin:0;gap:4px}
-  & .rq-card dl div {align-self:center}
-  & .rq-card dt {font-size:13px;font-weight:600;line-height:20px;color:#18191f}
-  & .rq-card dd {margin:2px 0 0;font-size:11.5px;line-height:17px;color:#4d5260}
-  & .rq-base {display:grid;grid-template-columns:repeat(3,1fr) 1.16fr;background:#f5f6f8;border-radius:12px;align-items:center}
-  & .rq-base>div {display:flex;gap:10px;align-items:center;padding-left:16px}
-  & .rq-base p {margin:0;display:grid;gap:4px}
-  & .rq-base b {font-size:12.5px;font-weight:600;color:#191a20}
-  & .rq-base em {font-size:10.8px;font-style:normal;color:#626776}
-  & .rq-base strong {color:#6824d7;font-size:21px;letter-spacing:-.04em;font-weight:600}
-  & .rq-base img,& .rq-base svg {width:34px;height:34px;object-fit:contain;border-radius:9px;background:white}
-  & .rq-base>div:last-child {border-left:1px solid #dddfe6}
-  & .s-foot {left:50%!important;justify-content:flex-end!important; gap:24px!important}
+  & .ap-body {margin-bottom:10px!important;gap:10px!important}
+  & .ap-grid {gap:10px!important}
+  & .ap-base {height:56px;gap:10px}
+  & .ap-evo3 {padding:0 13px}
+  & .ap-evo3 em {color:#626470}
+  & .ap:not(.big) .ap-t {padding-top:12px;font-size:13px}
+  & .ap.big .ap-t {padding-top:12px}
+  & .ap .ap-caption {margin:4px 0 0;color:#60616b;font-size:11px;line-height:16px}
+  & .ap.big .ap-v {padding:9px 16px 14px}
+  & .ap.hero .hx b {line-height:1.13!important}
+  & .ap-base .ip img {display:block}
+  & .ap-t {padding-inline:6px}
+  & .ap .v-code {padding:7px 8px;font-size:10px;line-height:17px}
+  & .ap .v-doc .h {font-size:9px}
+  & .ap .v-fl .n b {font-size:29px;letter-spacing:-.035em}
+  & .ap .v-fl .bars {gap:9px}
+  & .ap .v-fl .r {gap:6px}
+  & .ap .v-fl .tk {border-radius:5px;height:7px;background:#e3e3ea}
+  & .ap .v-fl .tk i {border-radius:5px;background:#9698a5}
+  & .ap .v-fl .r:last-child .tk i {background:#7744e6}
+  & .ap .v-fl em {width:54px;color:#565761;font-size:10px;font-variant-numeric:tabular-nums}
+  & .ap .v-fl .n span, & .ap-base em {color:#676976}
+  & .s-foot {left:50%!important;justify-content:flex-end!important;gap:24px!important}
   & .s-foot a {font:inherit;color:inherit;text-decoration:none}
   & .s-foot a:hover {text-decoration:underline}
 }
@@ -8684,14 +8671,14 @@ html body :is(#deck,.thumb-inner) :is(#deck-coding-req,[data-orig-id="deck-codin
       <div class="s-top"><div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · <em class="k-hi">业务背景与全年重点需求</em></div></div>
       <h2 class="s-h2">CodeArts Agent 年度重点：从辅助编码到跨端交付任务</h2>
       <p class="s-lead">在 IDE 中优化补全与编辑体验，从零搭建 Space 和独立工作台。开发者可以委托多文件改造，业务用户也能用自然语言制作原型和简报。</p>
-      <div class="s-body rq-body">
-        <div class="rq-cols"><article class="rq-card"><header><span>01</span><h3>辅助编码</h3><small>IDE · 插件 · CLI</small></header><div class="rq-picture rq-editor" aria-label="编辑器根据上下文建议下一行代码"><div><i>TS</i> pricing.ts</div><p data-line="1"><b>function</b> total(price: number) {</p><p data-line="2">  <b>const</b> tax = price * 0.06</p><p data-line="3">  <mark>return price + tax</mark>  <kbd>Tab</kbd></p><p data-line="4">}</p></div><dl><div><dt>理解项目结构</dt><dd>用 CodebaseWiki 梳理模块关系，按语义检索代码。</dd></div><div><dt>补全、编辑预测与行内对话</dt><dd>根据上下文续写代码，用行内对话修改选中片段。</dd></div><div><dt>沿用开发习惯</dt><dd>插件接入现有编辑器，CLI 通过脚本批量执行任务。</dd></div></dl></article><article class="rq-card"><header><span>02</span><h3>委托研发任务</h3><small>IDE 内 Space</small></header><div class="rq-picture rq-team"><img loading="lazy" decoding="async" src="assets/img_46a31864d93a.jpg" alt="Agent Team"></div><dl><div><dt>探索与规范开发</dt><dd>先对话探索方案，或按需求、设计和任务清单推进。</dd></div><div><dt>Agent Team 并行协作</dt><dd>主智能体拆分任务，子智能体并行执行并汇报进度。</dd></div><div><dt>预览与验证</dt><dd>选中页面元素调整样式，运行测试验证改动。</dd></div></dl></article><article class="rq-card"><header><span>03</span><h3>跨端创作</h3><small>桌面端 · 网页端 · 小程序</small></header><div class="rq-picture rq-work"><strong>个人工作台</strong><div>依赖巡检<time>每天 09:00</time></div><div>生成项目周报<time>每周五</time></div><img loading="lazy" decoding="async" data-img="madao_mobile" alt="小程序"></div><dl><div><dt>桌面端工作台与扩展市场</dt><dd>复用技能，通过 MCP 连接工具，定时生成分析简报。</dd></div><div><dt>网页端快速验证</dt><dd>无需安装，直接描述需求，生成页面原型或小工具。</dd></div><div><dt>小程序跟进任务</dt><dd>在云端发起任务，或连接电脑查看已有任务进度。</dd></div></dl></article></div>
-        <div class="rq-base">
-          <div><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="7" width="6" height="20" rx="1.5" fill="#9e7ae6"/><path d="M16 7H27V15H16ZM16 18H27V27H16Z" fill="#dbdce4"/></svg><p><b>IDE 信息架构</b><em>重组面板、导航和 AI 入口</em></p></div>
-          <div><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="9" width="6" height="16" rx="3" fill="#8156ed"/><rect x="14" y="9" width="6" height="16" rx="3" fill="#6396ef"/><rect x="22" y="9" width="6" height="16" rx="3" fill="#f29a52"/></svg><p><b>AI 视觉规范</b><em>统一色彩、图标和智能体组件</em></p></div>
-          <div><img loading="lazy" decoding="async" src="assets/img_553693463d43.png" alt="码道 IP"><p><b>码道 IP 设计</b><em>统一各端的品牌形象</em></p></div>
-          <div><strong>−34.5%</strong><p><b>端到端平均耗时</b><em>28.63 → 18.75 分钟</em></p></div>
+      <div class="s-body ap-body">
+        <div class="ap-evo3">
+          <div class="e1"><span>1</span><b>辅助编码</b><em>IDE · 插件 · CLI 脚本批处理</em></div><i class="cv"></i>
+          <div class="e2"><span>2</span><b>委托研发任务</b><em>IDE 内 Space · 探索与规范开发</em></div><i class="cv"></i>
+          <div class="e3"><span>3</span><b>跨端创作</b><em>桌面端 · 网页端 · 小程序</em></div>
         </div>
+        <div class="ap-grid"><div class="ap hero" style="grid-area:hero"><div class="hb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></div><div class="hx"><b>华为云码道<br>CodeArts</b><em>从专业研发到全民创作</em></div></div><div class="ap " style="grid-area:comp"><div class="ap-t"><i class="d1"></i>补全与编辑预测</div><div class="ap-v"><div class="v-code"><div><span class="k">let</span> x = 2</div><div><span class="k">let</span> y = 3</div><div><span class="g">sum(x,y)</span></div><span class="tab" style="right:6px;bottom:6px;font-size:8px;padding:1px 4px">Tab</span></div></div></div><div class="ap " style="grid-area:wiki"><div class="ap-t"><i class="d1"></i>工程理解</div><div class="ap-v"><div class="v-doc"><div class="h"><span>W</span>CodebaseWiki</div><i style="width:86%"></i><i style="width:64%"></i><i style="width:78%"></i><div class="tr"><s></s><s></s><s></s></div></div></div></div><div class="ap " style="grid-area:sched"><div class="ap-t"><i class="d3"></i>定时任务</div><div class="ap-v"><div class="v-wg"><div class="h">定时任务<b>2</b></div><div class="r"><span></span>09:00 依赖巡检</div><div class="r"><span></span>周五 生成周报</div></div></div></div><div class="ap big dark-v" style="grid-area:team"><div class="ap-t"><i class="d2"></i>Agent Team 多智能体协作</div><p class="ap-caption">主智能体拆解任务，子智能体并行执行并汇报</p><div class="ap-v"><div class="v-img"><img loading="lazy" decoding="async" src="assets/img_46a31864d93a.jpg" alt="Agent Team"></div></div></div><div class="ap " style="grid-area:prev"><div class="ap-t"><i class="d2"></i>可视化编辑与验证</div><div class="ap-v"><div class="v-br"><div class="bar"><i></i><i></i><i></i></div><div class="pg"><s class="l"></s><div class="sel"><u class="a"></u><u class="b"></u><u class="c"></u><u class="d"></u></div><s class="l2"></s></div></div></div></div><div class="ap wide" style="grid-area:feel"><div class="ap-t"><i class="dx"></i>生成响应专项</div><div class="ap-v"><div class="v-fl"><div class="n"><b>−34.5%</b><span>端到端平均耗时</span></div><div class="bars"><div class="r"><em>28.63 分钟</em><div class="tk"><i style="width:100%"></i></div></div><div class="r"><em>18.75 分钟</em><div class="tk"><i style="width:65.5%"></i></div></div></div></div></div></div><div class="ap big" style="grid-area:aw"><div class="ap-t"><i class="d3"></i>桌面端与网页端</div><p class="ap-caption">桌面端管理长期任务，网页端免安装验证原型</p><div class="ap-v"><div class="v-aw"><div class="l"><div class="lg"><i></i><s></s></div><s class="on"></s><s></s><s></s><div class="sp"></div><s></s><s></s><s></s><s></s></div><div class="m"><s class="hd"></s><s></s><s style="width:80%"></s><div class="fc"><u></u><s></s></div><div class="fc"><u class="g"></u><s></s></div><div class="ip"><s></s><em></em></div></div><div class="r"><div class="tb"><s></s><s></s><span>子智能体 (3)</span></div><div class="st"><span><i></i><s></s></span><span><i></i><s></s></span><span><i></i><s></s></span></div><s class="hd"></s><s></s><s style="width:84%"></s><s style="width:90%"></s><s style="width:62%"></s><s class="hd"></s><s></s><s style="width:72%"></s></div></div></div></div><div class="ap " style="grid-area:ext"><div class="ap-t"><i class="d3"></i>扩展市场</div><div class="ap-v"><div class="v-mk"><div><span style="--c:#7C4DFF">M</span>MCP</div><div><span style="--c:#3B82F6">S</span>Skill</div><div><span style="--c:#F08A3C">P</span>插件</div><div><span style="--c:#10A37F">E</span>专家</div></div></div></div><div class="ap " style="grid-area:work"><div class="ap-t"><i class="d3"></i>个人工作台</div><div class="ap-v"><div class="v-st"><div><b>3</b><span>进行中</span></div><div><b class="o">2</b><span>待确认</span></div></div></div></div><div class="ap " style="grid-area:mini"><div class="ap-t"><i class="d3"></i>小程序跟进任务</div><div class="ap-v"><div class="v-ph"><img loading="lazy" decoding="async" data-img="madao_mobile" alt="小程序"></div></div></div></div>
+        <div class="ap-base"><div><span class="ic ia"><s></s><s></s><s></s></span><p><b>IDE 信息架构重构</b><em>重组面板、导航和 AI 入口</em></p></div><div><span class="ic iv"><i style="background:#7C4DFF"></i><i style="background:#3B82F6"></i><i style="background:#F08A3C"></i></span><p><b>AI-Native 视觉规范</b><em>统一色彩、图标和智能体组件</em></p></div><div><span class="ic ip"><img loading="lazy" decoding="async" src="assets/img_553693463d43.png" alt="码道 IP"></span><p><b>码道 IP 品牌设计</b><em>统一各端的品牌形象</em></p></div></div>
       </div>
       <div class="s-foot"><span><a href="https://support.huaweicloud.com/productdesc-codeartsagent/codeartsagent_pd_0001.html" target="_blank" rel="noopener noreferrer">华为云码道产品介绍 ↗</a>　·　生成响应专项 v1 实测（4 题，每题 3 次）</span><span class="s-foot-r"><span class="num"></span></span></div>
     </section>
