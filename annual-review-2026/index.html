@@ -4137,10 +4137,15 @@ html body #deck-overview .ov2-card:not(.is-open) .ov2-head-tags {
   flex-wrap: wrap !important;
   margin-top: 6px !important;
 }
+html body #deck-overview .ov2-card.is-open .ov2-top,
+html body .thumb-inner [data-orig-id="deck-overview"] .ov2-top {
+  justify-content: center !important;
+  gap: 10px !important;
+}
 html body #deck-overview .ov2-card.is-open .ov2-head-tags,
 html body .thumb-inner [data-orig-id="deck-overview"] .ov2-head-tags {
-  justify-content: flex-start !important;
-  margin-top: 10px !important;
+  justify-content: center !important;
+  margin-top: 8px !important;
 }
 
 /* ===== FIX: .ov2-viz 底部充足呼吸留白，不贴边不裁切 ===== */
@@ -7322,6 +7327,8 @@ html body :is(#deck, .thumb-inner) .slide:not(.is-cover):not(.is-div):not(.is-cl
   & .s-top .act-meter { transform: none !important; gap: 0 !important; }
   & .s-top .act-meter button { padding: 5px 2px !important; }
   & .s-kicker { font-size: 10px !important; line-height: 14px !important; }
+  & .s-kicker .k-hi { font-style: normal !important; color: #6920DC !important; font-weight: 600 !important; }
+  &.is-blue .s-kicker .k-hi { color: #C4A6FF !important; }
   & .s-h2 { font-size: 26px !important; font-weight: 600 !important; line-height: 32px !important; letter-spacing: -.02em !important; margin: 0 0 4px !important; }
   & .s-lead { font-size: 12.5px !important; font-weight: 500 !important; line-height: 20px !important; margin: 0 0 14px !important; max-width: none !important; }
   & .s-foot { left: var(--page-x) !important; right: var(--page-x) !important; bottom: 12px !important; min-height: 25px; }
@@ -7517,7 +7524,7 @@ html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overvie
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-wrap {
   flex:0 0 auto!important;
-  height:396px!important;
+  height:386px!important;
   align-items:stretch!important;
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-group {
@@ -7528,14 +7535,14 @@ html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overvie
   align-items:center!important;
   justify-content:space-between!important;
   gap:12px!important;
-  padding:9px 16px!important;
+  padding:6px 14px!important;
   background:#F5F5F7!important;
   border:0!important;
-  border-radius:12px!important;
+  border-radius:9px!important;
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-ghd b {
   font-family:var(--sans)!important;
-  font-size:13px!important;
+  font-size:11.5px!important;
   font-weight:600!important;
   letter-spacing:-.01em!important;
   text-transform:none!important;
@@ -7549,7 +7556,7 @@ html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overvie
 }
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-ghd span {
   font-family:var(--sans)!important;
-  font-size:11.5px!important;
+  font-size:10.5px!important;
   font-weight:450!important;
   line-height:1.4!important;
   color:#6E6E73!important;
@@ -7567,6 +7574,42 @@ html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overvie
 html body :is(#deck,.thumb-inner) :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-group.team .ov2-ghd span {
   background:transparent!important;
   color:#6E6E73!important;
+}
+html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card {
+  position:relative!important;
+  overflow:hidden!important;
+}
+html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card .ov2-scope {
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  margin:0!important;
+  padding:4px 11px 5px 12px!important;
+  border-radius:0 0 0 12px!important;
+  border:0!important;
+  font-size:10px!important;
+  line-height:1.3!important;
+  font-weight:600!important;
+  letter-spacing:.02em!important;
+  z-index:2!important;
+}
+html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card .ov2-scope.ext {
+  background:#F3ECFF!important;
+  color:#6920DC!important;
+}
+html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card .ov2-scope.int {
+  background:#EEF2F8!important;
+  color:#475569!important;
+}
+html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card.is-focus .ov2-scope.ext,
+html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card:hover .ov2-scope.ext {
+  background:rgba(167,139,250,.18)!important;
+  color:#C4A6FF!important;
+}
+html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card.is-focus .ov2-scope.int,
+html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card:hover .ov2-scope.int {
+  background:rgba(148,163,184,.18)!important;
+  color:#CBD5E1!important;
 }
 html body :is(#deck-overview,[data-orig-id="deck-overview"]) .ov2-card:hover {
   box-shadow:0 2px 6px rgba(14,15,20,.05), 0 12px 28px rgba(14,15,20,.10)!important;
@@ -7870,17 +7913,18 @@ html body .thumb-inner [data-orig-id="deck-overview"] .ov2-kpi {
   & .ov2-kpi-top {
     display:grid!important;
     grid-template-columns:1fr 1fr!important;
-    align-items:baseline!important;
-    gap:16px!important;
-    margin:auto 0 6px!important;
-    padding:8px 2px 4px!important;
+    align-items:center!important;
+    gap:12px!important;
+    margin:auto 0!important;
+    padding:6px 0!important;
     border-top:0!important;
   }
   & .ov2-kpi-top>div:first-child {
     display:flex!important;
     flex-direction:column!important;
-    align-items:flex-start!important;
-    gap:5px!important;
+    align-items:center!important;
+    text-align:center!important;
+    gap:4px!important;
   }
   & .ov2-kpi-top .big-num {
     display:inline-flex!important;
@@ -7906,12 +7950,12 @@ html body .thumb-inner [data-orig-id="deck-overview"] .ov2-kpi {
   & .ov2-kpi-sub {
     display:flex!important;
     flex-direction:column!important;
-    align-items:flex-start!important;
-    justify-content:flex-end!important;
-    gap:5px!important;
-    text-align:left!important;
-    padding-left:0!important;
-    border-left:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    text-align:center!important;
+    padding-left:12px!important;
+    border-left:1px solid rgba(15,23,42,.08)!important;
   }
   & .ov2-kpi-sub b {
     display:inline-flex!important;
@@ -7949,6 +7993,10 @@ html body .thumb-inner [data-orig-id="deck-overview"] .ov2-kpi {
 html body #deck #deck-overview .ov2-card.is-open.is-focus .ov2-kpi .ov2-kpi-top,
 html body #deck #deck-overview .ov2-card.is-open:hover .ov2-kpi .ov2-kpi-top {
   border-top-color:rgba(255,255,255,.10)!important;
+}
+html body #deck #deck-overview .ov2-card.is-open.is-focus .ov2-kpi .ov2-kpi-sub,
+html body #deck #deck-overview .ov2-card.is-open:hover .ov2-kpi .ov2-kpi-sub {
+  border-left-color:rgba(255,255,255,.12)!important;
 }
 html body #deck #deck-overview .ov2-card.is-open.is-focus .ov2-kpi .ov2-kpi-sub b,
 html body #deck #deck-overview .ov2-card.is-open:hover .ov2-kpi .ov2-kpi-sub b {
@@ -8096,7 +8144,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
 <section class="slide" id="deck-overview" hidden data-builds="4" data-act="01 年度工作全景" data-title="围绕个人编码提效到团队协同交付，覆盖内外部 3 个 Agent 产品矩阵">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>01 年度工作全景 · 内外部产品矩阵与成果</div>
+        <div class="s-kicker"><span class="act-dot"></span>01 年度工作全景 · <em class="k-hi">内外部产品矩阵与成果</em></div>
       </div>
       <h2 class="s-h2">覆盖公司内外部 3 个 Agent 产品：从个人级 AI Coding 到团队级 AI Native 工作台</h2>
       <p class="s-lead">个人侧并行推进对外商用与对内自用编码工具；组织侧面向多人多 Agent 协同，构建团队级 AI Native 工作台。</p>
@@ -8221,7 +8269,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
 <section class="slide" id="deck-drivers" hidden data-act="01 年度工作全景" data-title="Agent 越来越能干：服务对象随之外扩，交互范式与产品形态必须同步演进">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>01 年度工作全景 · 演进动因</div>
+        <div class="s-kicker"><span class="act-dot"></span>01 年度工作全景 · <em class="k-hi">演进动因</em></div>
       </div>
       <h2 class="s-h2">Agent 越来越能干：服务对象随之外扩，交互范式与产品形态必须同步演进</h2>
       <p class="s-lead">Agent 能力每上一个台阶，服务人群就外扩一圈、人就从环内退一步——三款产品分别卡位这三个阶段。</p>
@@ -8262,7 +8310,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
 <section class="slide" id="deck-matrix" hidden data-builds="2" data-act="01 年度工作全景" data-title="三款产品已覆盖三类用户，协作方式从辅助编码走向 Agent 自治">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>01 年度工作全景 · 二维产品矩阵</div>
+        <div class="s-kicker"><span class="act-dot"></span>01 年度工作全景 · <em class="k-hi">二维产品矩阵</em></div>
         <div class="s-badges"><span class="s-badge">服务对象 × 人机协作范式</span></div>
       </div>
       <h2 class="s-h2">三款产品已覆盖三类用户，协作方式从辅助编码走向 Agent 自治</h2>
@@ -8397,7 +8445,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide" id="deck-industry" hidden data-builds="3" data-act="02 行业洞察与判断" data-title="生成能力快速趋同，行业竞争转向 Harness 工程：让 Agent 稳定交付结果">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>02 行业洞察 · 三条趋势</div>
+        <div class="s-kicker"><span class="act-dot"></span>02 行业洞察 · <em class="k-hi">三条趋势</em></div>
       </div>
       <h2 class="s-h2">生成能力快速趋同，行业竞争转向 Harness 工程：让 Agent 稳定交付结果</h2>
       <p class="s-lead">同类产品形态的集中发布期从 20 个月压缩到 9 周；编码只占研发全流程不到 30%，验证与交付成为新瓶颈；团队级 Harness 是 Agent 从 L2 走到 L3 的分水岭。</p>
@@ -8432,7 +8480,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
             <section class="slide" id="deck-judgments" hidden data-act="02 行业洞察与判断" data-title="三条趋势带来四个设计挑战，三条主张贯穿三款产品：看得懂、管得住、交得出">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>02 行业洞察 · 从趋势到设计策略</div>
+        <div class="s-kicker"><span class="act-dot"></span>02 行业洞察 · <em class="k-hi">从趋势到设计策略</em></div>
       </div>
       <h2 class="s-h2">三条趋势带来四个设计挑战，三条主张贯穿三款产品：看得懂、管得住、交得出</h2>
       <p class="s-lead">形态更替加速、验证成为瓶颈、协作走向团队级：设计要让人以合适的介入深度，看清、控制并交付 Agent 的工作。</p>
@@ -8547,7 +8595,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </section>
     <section class="slide" id="deck-madao-pano" hidden data-act="03 CodeArts Agent" data-title="CodeArts Agent 业务全景：体验层承接六种形态，核心层以规范驱动打通需求到上线">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · 业务全景</div>
+        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · <em class="k-hi">业务全景</em></div>
       </div>
       <h2 class="s-h2">CodeArts Agent 业务全景：体验层承接六种形态，核心层以规范驱动打通需求到上线</h2>
       <p class="s-lead">交互体验层把智能体的规划、执行与变更，转译为用户看得懂、管得住的体验；核心层以规范驱动串起需求到上线，工具链、专家智能体、多模型与安全沙箱托底。</p>
@@ -8576,7 +8624,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
 <section class="slide" id="deck-coding-req" hidden data-act="03 CodeArts Agent" data-title="码道 2026 全年重点需求：三次形态跃迁">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · 业务背景与全年重点需求</div>
+        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · <em class="k-hi">业务背景与全年重点需求</em></div>
       </div>
       <h2 class="s-h2">AI 从辅助编码走向任务委托：CodeArts Agent 三次形态跃迁，全年重点特性一览</h2>
       <p class="s-lead">AI 能接住的研发链路越来越长：IDE 深耕打底，Space 0→1 承接委托，独立 Agent 形态 0→1 走出编辑器。</p>
@@ -8593,7 +8641,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide" id="deck-coding-bg" hidden data-act="03 CodeArts Agent" data-title="码道三类设计挑战：跨端协同 · 过程透明 · 体感响应">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · 三类设计挑战</div>
+        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · <em class="k-hi">三类设计挑战</em></div>
         <div class="s-badges">
           <span class="s-badge">按设计挑战展开 · 承接 P06 三条主张</span>
         </div>
@@ -8658,7 +8706,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide is-case is-cx" id="deck-madao-modes" hidden data-builds="2" data-act="03 CodeArts Agent" data-title="挑战 01 · 跨端协同：统一任务模型，按使用场景裁剪端侧能力">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · 挑战 01 · 跨端协同 · 管得住</div>
+        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · <em class="k-hi">挑战 01 · 跨端协同 · 管得住</em></div>
       </div>
       <h2 class="s-h2">跨端协同：统一任务模型，按使用场景裁剪端侧能力</h2>
       <p class="s-lead">核心张力是一致性与场景适配：全量照搬让小屏失焦，各端自治又割裂心智。解法是把两者分层定义——统一层保证认知连续，裁剪层按介入深度分配能力。</p>
@@ -8672,7 +8720,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide is-case is-cx" id="deck-madao-team" hidden data-builds="2" data-act="03 CodeArts Agent" data-title="挑战 02 · 过程透明：以渐进式披露平衡可见性与信息负载">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · 挑战 02 · 过程透明 · 看得懂</div>
+        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · <em class="k-hi">挑战 02 · 过程透明 · 看得懂</em></div>
       </div>
       <h2 class="s-h2">过程透明：以渐进式披露平衡可见性与信息负载</h2>
       <p class="s-lead">核心张力是可见性与信息负载：全展开淹没主线，全折叠沦为黑盒。Agent Team 以三层信息架构渐进披露——主线常驻、细节按需、调用下沉。</p>
@@ -8686,7 +8734,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
 <section class="slide" id="deck-madao-resp" hidden data-builds="2" data-act="03 CodeArts Agent" data-title="挑战 03 · 体感响应：拆解“慢”的四个来源，让有效信息前置">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · 挑战 03 · 体感响应 · 交得出</div>
+        <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · <em class="k-hi">挑战 03 · 体感响应 · 交得出</em></div>
         <div class="s-badges">
           <span class="s-badge">拉通编排 · 平台 · 前端 · 设计四方</span>
         </div>
@@ -8799,7 +8847,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </section>
     <section class="slide" id="deck-codeagent-pano" hidden data-act="04 CodeAgent" data-title="CodeAgent 业务全景：Desktop 承接研发任务，控制台管理用量与资源">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>04 CodeAgent · 业务全景</div>
+        <div class="s-kicker"><span class="act-dot"></span>04 CodeAgent · <em class="k-hi">业务全景</em></div>
       </div>
       <h2 class="s-h2">CodeAgent 业务全景：Desktop 承接研发任务，控制台管理用量与资源</h2>
       <p class="s-lead">研发人员在 Desktop 聚合多系统待办、委派云端任务，按需切回 IDE 修改代码。控制台按角色开放用量查询与资源分配权限。</p>
@@ -8827,7 +8875,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </section>
     <section class="slide" id="deck-ca-req" hidden data-act="04 CodeAgent" data-title="CodeAgent 2026 全年重点需求：从插件到端云协同">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>04 CodeAgent · 业务背景与全年重点需求</div>
+        <div class="s-kicker"><span class="act-dot"></span>04 CodeAgent · <em class="k-hi">业务背景与全年重点需求</em></div>
       </div>
       <h2 class="s-h2">AI 从辅助编码走向任务委托：CodeAgent 从插件走向端云协同，全年重点特性一览</h2>
       <p class="s-lead">从编辑器侧边栏的插件出发，0→1 构建 Desktop 客户端，再以工作空间连接研发作业系统、以端云协同承接长任务。</p>
@@ -9025,7 +9073,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide is-case is-cx" id="deck-codeagent" hidden data-builds="2" data-act="04 CodeAgent" data-title="案例 01 · 工作空间：连接内部研发作业系统，任务一处推进闭环">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>04 CodeAgent · 案例 01 · 工作空间 · 管得住</div>
+        <div class="s-kicker"><span class="act-dot"></span>04 CodeAgent · <em class="k-hi">案例 01 · 工作空间 · 管得住</em></div>
       </div>
       <h2 class="s-h2">工作空间：连接内部研发作业系统，任务一处推进闭环</h2>
       <p class="s-lead">核心张力是作业系统分散与工作闭环：需求、缺陷与漏洞散在多个研发系统。以工作空间为中心连接目标系统，任务一处接入、执行并自动回写。</p>
@@ -9052,7 +9100,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide is-case is-cx" id="deck-codeagent-loop" hidden data-builds="2" data-act="04 CodeAgent" data-title="案例 02 · 端云协同：本地发起、云端持续执行，结果回到本地接续开发">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>04 CodeAgent · 案例 02 · 端云协同 · 交得出</div>
+        <div class="s-kicker"><span class="act-dot"></span>04 CodeAgent · <em class="k-hi">案例 02 · 端云协同 · 交得出</em></div>
       </div>
       <h2 class="s-h2">端云协同：本地发起、云端持续执行，结果回到本地接续开发</h2>
       <p class="s-lead">核心张力是放手执行与开发连续：长任务占本地资源、离开电脑就中断。本地发起、云端持续执行，结果回到本地验收并接续开发，打破环境与时间限制。</p>
@@ -9105,7 +9153,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide" id="deck-as-bg" hidden data-builds="3" data-act="05 AgentSpace" data-title="AgentSpace：业务背景与产业四大痛点">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 业务背景与痛点问题</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">业务背景与痛点问题</em></div>
         <div class="s-badges">
           <span class="s-badge">呼应趋势 03 · 团队级 Harness</span>
         </div>
@@ -9249,7 +9297,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </section>
     <section class="slide" id="deck-as-pano" hidden data-act="05 AgentSpace" data-title="AgentSpace 业务全景：三类协作角色、四层开放架构与智能作业闭环">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 业务全景</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">业务全景</em></div>
       </div>
       <h2 class="s-h2">AgentSpace 业务全景：三类协作角色、四层开放架构与智能作业闭环</h2>
       <p class="s-lead">面向多 Agent 团队 + 人类专家混合编队：顶层按生态构建者、Harness 工程师、普通成员分层解耦，接入与体验层承接五大年度设计重点，底层架构与统一保障托底。</p>
@@ -9276,7 +9324,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </section>
     <section class="slide" id="deck-as-req" hidden data-act="05 AgentSpace" data-title="AgentSpace 2026 全年重点需求：从任务底座到团队协同">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 业务背景与全年重点需求</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">业务背景与全年重点需求</em></div>
       </div>
       <h2 class="s-h2">从个人提效走向团队交付：AgentSpace 三步演进，全年重点特性一览</h2>
       <p class="s-lead">先以双视图与任务看板搭起任务底座，再用 AutoHarness 把经验沉淀为可复用工程，最后以千人千面工作台与 Agent Thread 承接团队协同。</p>
@@ -9482,7 +9530,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
     </section>
     <section class="slide" id="deck-as-roadmap" hidden data-act="05 AgentSpace" data-title="AgentSpace 产品路标：两个半月四个版本">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 产品路标</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">产品路标</em></div>
       </div>
       <h2 class="s-h2">AgentSpace 产品路标：两个半月四个版本，从团队协作底座走向个性化协同</h2>
       <p class="s-lead">10.17 发布 1.0，12.30 交付 1.3，累计 24 项特性；Harness 工程套件与执行观测贯穿每个版本持续迭代。</p>
@@ -9505,7 +9553,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
         <section class="slide is-case is-cx" id="deck-as-1" hidden data-builds="2" data-act="05 AgentSpace" data-title="设计 01 · 个人 / 项目双视图：规则与运行分离，翻译成成员任务语言">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 重点 01 / 05 · 个人 / 项目双视图 · 看得懂</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">重点 01 / 05 · 个人 / 项目双视图 · 看得懂</em></div>
       </div>
       <h2 class="s-h2">个人 / 项目双视图：配置与运行分离，把底层工程翻译成成员任务语言</h2>
       <p class="s-lead">配置回答“以后怎么做”，运行记录回答“这一次做得怎样”；顶层按个人待办与项目全局双视图分流，降低理解与接手成本。</p>
@@ -9519,7 +9567,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide is-case is-cx" id="deck-as-snap" hidden data-builds="2" data-act="05 AgentSpace" data-title="设计 02 · AutoHarness 工程套件与观测进化：模板带版本，多轮可归因">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 重点 02 / 05 · AutoHarness 工程套件 · 观测进化 · 管得住</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">重点 02 / 05 · AutoHarness 工程套件 · 观测进化 · 管得住</em></div>
       </div>
       <h2 class="s-h2">AutoHarness 工程套件与观测进化：模板带版本、启动即快照、多轮可归因</h2>
       <p class="s-lead">让团队好经验一键复用且每次执行可追溯，并围绕 AutoHarness 构建“质量评估 → 规则归因 → 模板回流进化”的正向闭环。</p>
@@ -9533,7 +9581,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide is-case is-cx" id="deck-as-workbench" hidden data-builds="2" data-act="05 AgentSpace" data-title="设计 03 · 千人千面自定义工作台：双视图低门槛组装与数据源预检">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 重点 03 / 05 · 千人千面自定义工作台 · 看得懂</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">重点 03 / 05 · 千人千面自定义工作台 · 看得懂</em></div>
       </div>
       <h2 class="s-h2">千人千面自定义工作台：双视图低门槛看板定制与数据源可视化预检</h2>
       <p class="s-lead">针对不同角色与项目关注视角差异大的痛点，让个人视图与项目级看板按需组装、实时刷新，降低外部数据接入配置门槛。</p>
@@ -9547,7 +9595,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide is-case is-cx" id="deck-as-2" hidden data-builds="3" data-act="05 AgentSpace" data-title="设计 04 · 团队协同 Agent Thread：从讨论、接手到验收的三个决定">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 重点 04 / 05 · 团队协同 · Agent Thread · 交得出</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">重点 04 / 05 · 团队协同 · Agent Thread · 交得出</em></div>
       </div>
       <h2 class="s-h2">团队协同 · Agent Thread：一份团队工作从讨论、接手到验收的三个决定</h2>
       <p class="s-lead">围绕 Agent Thread 把讨论、AgentTeam 执行过程可视化、人工审批与证据化验收串在同一条上下文里，避免异步交接断层。</p>
@@ -9561,7 +9609,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide is-case is-cx" id="deck-as-mobile" hidden data-builds="2" data-act="05 AgentSpace" data-title="设计 05 · 移动端协同与随时审批：打通桌面深度协作与离桌即时确认">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 重点 05 / 05 · 移动端协同 · 随时审批 · 交得出</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">重点 05 / 05 · 移动端协同 · 随时审批 · 交得出</em></div>
       </div>
       <h2 class="s-h2">移动端协同 · 随时审批：打通“桌面深度协作 + 离桌即时确认”闭环</h2>
       <p class="s-lead">针对离桌场景难以及时审批与跟进产物的痛点，通过统一待办触达、产物概览推送与小屏即点即看，消除异步等待瓶颈。</p>
@@ -9642,7 +9690,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
 <section class="slide" id="deck-as-eco" hidden data-act="05 AgentSpace" data-title="AgentSpace 进入规模化：用户、作业与云端执行同时上升">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · 规模化生态进展</div>
+        <div class="s-kicker"><span class="act-dot"></span>05 AgentSpace · <em class="k-hi">规模化生态进展</em></div>
         <div class="s-badges"><span class="s-badge teal">8 大产业 · 24 一级组织</span></div>
       </div>
       <h2 class="s-h2">AgentSpace 进入规模化：用户、作业与云端执行同时上升</h2>
@@ -9714,7 +9762,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
 <section class="slide" id="deck-method" hidden data-act="06 方法与贡献" data-title="方法沉淀与个人贡献：为 Agent 做设计 · 用 Agent 做设计">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>06 方法沉淀与个人贡献 · 为 Agent 做设计 × 用 Agent 做设计</div>
+        <div class="s-kicker"><span class="act-dot"></span>06 方法沉淀与个人贡献 · <em class="k-hi">为 Agent 做设计 × 用 Agent 做设计</em></div>
       </div>
       <h2 class="s-h2">以同一套「体验标准」贯通体验质量与交付质量，沉淀可复用团队资产</h2>
       <p class="s-lead">Agent 既是我设计的产品，也是我做设计时的搭档：从预期结果出发，设计人机分工，再验证实际价值。</p>
@@ -9767,7 +9815,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
 
     <section class="slide" id="deck-plan" hidden data-act="07 2027 规划" data-title="2027 规划：顺应两大形态跃迁，整体推进四个方向">
       <div class="s-top">
-        <div class="s-kicker"><span class="act-dot"></span>07 2027 规划 · 两大跃迁 · 四个方向</div>
+        <div class="s-kicker"><span class="act-dot"></span>07 2027 规划 · <em class="k-hi">两大跃迁 · 四个方向</em></div>
       </div>
       <h2 class="s-h2">2027：从“人驱单点辅助”走向“事件自驱、人机混编、常驻分身”</h2>
       <p class="s-lead">顺应研发协作范式与个人交互形态两大跃迁，不按产品分线，四个方向整体推进，每项明确落地产品。</p>
@@ -10283,7 +10331,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
         const stageSc = parseFloat(getComputedStyle(stage).getPropertyValue('--scale')) || 1;
         const wasOpen = card.classList.contains('is-open');
         const shouldOpen = !wasOpen;
-        const parts = Array.from(card.querySelectorAll('.ov2-ico, h3, .ov2-scope, .ov2-head-tags'));
+        const parts = Array.from(card.querySelectorAll('.ov2-ico, h3, .ov2-head-tags'));
         const firstRects = parts.map(p => {
           p.getAnimations().forEach(a => a.cancel());
           return p.getBoundingClientRect();
@@ -10530,7 +10578,7 @@ html body :is(#deck,.thumb-inner) .slide.deck-index {
             const wasOpen = card.classList.contains('is-open');
             const shouldOpen = curStep >= req;
             if (wasOpen !== shouldOpen) {
-              const parts = Array.from(card.querySelectorAll('.ov2-ico, h3, .ov2-scope, .ov2-head-tags'));
+              const parts = Array.from(card.querySelectorAll('.ov2-ico, h3, .ov2-head-tags'));
               const firstRects = parts.map(p => {
                 p.getAnimations().forEach(a => a.cancel());
                 return p.getBoundingClientRect();
