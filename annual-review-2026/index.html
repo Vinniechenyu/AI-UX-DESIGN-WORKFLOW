@@ -8653,8 +8653,8 @@ html body #deck .film > .slide:is(#deck-madao-modes,#deck-madao-team,#deck-madao
    background:#22232ad6;stroke:#fff;stroke-width:1.5;fill:none;opacity:0;transition:opacity .16s
   }
   & .scenePreview:is(:hover,:focus-visible) svg{opacity:1}
-  & [data-context-panel="web"]{--split:34.3%}
-  & [data-context-panel="web"] img{width:119.55%;left:-19.55%;top:-15.5px}
+  & [data-context-panel="web"]{--split:18.5%}
+  & [data-context-panel="web"] img{width:100%;height:100%;left:0;top:0;object-fit:cover;object-position:center top}
   & [data-context-panel="ide"]{--split:72%}
   & [data-context-panel="ide"] .scenePreview{background:#19191c}
   & [data-context-panel="desk"]{--split:16.4%}
@@ -8671,9 +8671,9 @@ html body #deck .film > .slide:is(#deck-madao-modes,#deck-madao-team,#deck-madao
   }
   & .sceneTree img{position:absolute;left:0;top:-213px;width:1450px;max-width:none;height:auto}
   & [data-context-panel="phone"]{--split:50%;inset-inline:46px}
-  & .scenePhonesPair{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0}
-  & .scenePhonesPair .scenePreview:first-child img{width:135%;top:-143px}
-  & .scenePhonesPair .scenePreview:last-child img{top:-99px}
+  & .scenePhonesPair{display:grid;grid-template-columns:1fr 1fr;place-items:center;gap:20px;min-height:0;height:100%}
+  & .scenePhonesPair .scenePreview{height:100%;width:auto;aspect-ratio:1206/2622;border-radius:18px;background:#fff;box-shadow:0 12px 28px rgba(20,14,42,.16),0 2px 6px rgba(20,14,42,.08),inset 0 0 0 1px rgba(15,23,42,.08)}
+  & .scenePhonesPair .scenePreview:first-child img,& .scenePhonesPair .scenePreview:last-child img{width:100%;height:100%;left:0;top:0;object-fit:contain}
   & .sceneIndex{position:relative;display:grid;grid-template-rows:repeat(4,1fr);margin:2px 0}
   & .sceneIndex::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:#e6e6ec}
   & .scenePick{
@@ -9142,6 +9142,9 @@ html body .inspect-box:focus-visible{outline:2px solid #fff;outline-offset:4px;b
 :is(#deck-as-1,#deck-as-snap,#deck-as-workbench,#deck-as-2,#deck-as-mobile) .uxFoot p{color:rgba(255,255,255,.86) !important}
 :is(#deck-as-1,#deck-as-snap,#deck-as-workbench,#deck-as-2,#deck-as-mobile) .as-line:focus:not(:focus-visible){outline:none !important;box-shadow:none !important}
 
+
+#deck-madao-modes .env-pill{display:inline-flex;align-items:center;margin-left:auto;padding:1.5px 7px;border-radius:999px;font-size:10px;font-weight:600;background:rgba(119,67,215,.10);color:#6436c6;letter-spacing:.01em;flex:none}
+#deck-madao-modes .scenePick[aria-pressed="true"] .env-pill{background:#7743d7;color:#fff}
 </style>
 <style id="ide-breakdown">
 .ideUpgrade{--ide-accent:#7743d7;--ide-ink:#6436c6}
@@ -11049,7 +11052,9 @@ html body :is(.slide.caCase,.ca-sheet){
       <div class="s-top">
         <div class="s-kicker"><span class="act-dot"></span>03 CodeArts Agent · <em class="k-hi">挑战 01 · 如何兼顾跨端一致性与场景适配？</em></div>
       </div>
-      <h2 class="s-h2">跨端协同，先建立「入口 × 执行环境」心智映射</h2><p class="s-lead">四端皆可下发指令，最易引发「任务跑在哪、改动落哪库」的归属焦虑。设计第一步是将操作入口与执行环境彻底解耦。</p><nav class="case-steps" aria-label="设计讲解"><button type="button" data-scene="1">多端关系</button><button type="button" data-scene="2">跨端一致性</button><button type="button" data-scene="3">场景适配</button></nav><div class="s-body"><div class="design-frame" data-head="跨端协同，先建立「入口 × 执行环境」心智映射" data-intro="四端皆可下发指令，最易引发「任务跑在哪、改动落哪库」的归属焦虑。设计第一步是将操作入口与执行环境彻底解耦。">
+      <h2 class="s-h2">跨端协同，先建立「入口 × 执行环境」心智映射</h2><p class="s-lead">四端皆可下发指令，最易引发「任务跑在哪、改动落哪库」的归属焦虑。设计第一步是将操作入口与执行环境彻底解耦。</p><nav class="case-steps" aria-label="设计讲解"><button type="button" data-scene="1" aria-pressed="true">多端关系</button><button type="button" data-scene="2" aria-pressed="false">跨端一致性</button><button type="button" data-scene="3" aria-pressed="false">场景适配</button></nav>
+      <div class="s-body">
+<div class="design-frame" data-head="跨端协同，先建立「入口 × 执行环境」心智映射" data-intro="四端皆可下发指令，最易引发「任务跑在哪、改动落哪库」的归属焦虑。设计第一步是将操作入口与执行环境彻底解耦。">
 <div class="uxFlow" role="group" aria-label="码道跨端协作关系，选择连线、开发工具或执行环境可查看相关路径">
  <div class="mapHead" style="grid-column:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4"/></svg>码道小程序</div>
  <div class="mapHead" style="grid-column:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="14" rx="2.3"/><path d="M8 21h8m-4-3.5V21M10 8l-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/></svg>开发工具</div>
@@ -11112,27 +11117,28 @@ html body :is(.slide.caCase,.ca-sheet){
  <span class="mapHint"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 4-5.5 2.5L10 18ZM3 3l1 1m3-3v2M1 7h2m7-3 1.5-1.5M4 10l-1.5 1.5"/></svg>点选节点查看路径</span>
  <button type="button" class="mapReset" hidden><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v5h5M3 9a7 7 0 1 1 1 5"/></svg>显示全部</button>
 </div>
-</div><div class="design-frame" data-head="跨端一致性，让开发者换端后仍能判断任务范围和进度" data-intro="我把跨端一致性拆成三项设计决策，让开发者知道任务在哪里执行、何时需要介入，也让四端共用一套组件规范。" hidden>
+</div>
+<div class="design-frame" hidden data-head="建立「心智 × 交互 × 系统」三层跨端一致性体系" data-intro="跨端一致不是把桌面界面缩放到手机，而是用统一的任务对象模型、统一的异步状态与控权协议、以及一套多端语义基座，确保开发者四端零成本无缝切换。">
 <div class="uxPair">
  <article class="cs-col">
   <div class="cs-viz">
    <div class="cs-glass">
     <div class="cs-card">
-     <div class="cs-card-hd">桌面端<span>本地工作空间</span></div>
+     <div class="cs-card-hd">心智层 · 桌面端<span>绑定本地工作空间</span></div>
      <button type="button" class="uxShot cs-desk" data-zoom-img="caseScreen57" data-zoom-cap="桌面端 · 按工作空间组织本地任务" aria-label="放大查看桌面端工作空间">
       <img decoding="async" data-img="caseScreen57" alt="桌面端侧栏中的工作空间和项目文件夹">
      </button>
-     <div class="cs-card-hd">小程序<span>连接电脑后</span></div>
+     <div class="cs-card-hd">心智层 · 小程序<span>同步设备 × 仓库作用域</span></div>
      <button type="button" class="uxShot cs-linked" data-zoom-img="mdLinked" data-zoom-cap="小程序 · 连接电脑后，选择设备和工作空间文件夹" aria-label="放大查看小程序连接电脑后的设备和工作空间文件夹选择器">
       <img decoding="async" data-img="mdLinked" alt="连接电脑后，左侧选择设备，右侧选择工作空间文件夹">
      </button>
-     <div class="cs-labels"><span>设备</span><span>工作空间文件夹</span></div>
+     <div class="cs-labels"><span>目标设备</span><span>执行工作空间</span></div>
     </div>
    </div>
   </div>
   <div class="cs-copy">
-   <h3><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M2.5 8h15M7.5 8v8.5"/></svg>提交前核对执行范围</h3>
-   <p>桌面端按工作空间组织本地任务。小程序连接电脑后，开发者可在输入框上方选择设备和工作空间文件夹。</p>
+   <h3><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M2.5 8h15M7.5 8v8.5"/></svg>心智模型一致 · 统一任务对象与环境边界</h3>
+   <p>无论哪一端发起或接续，「任务」都是跨端同步的唯一协作单元，并强制显性化本地/云端作用域，消除换端后的归属焦虑。</p>
   </div>
  </article>
  <article class="cs-col">
@@ -11148,7 +11154,7 @@ html body :is(.slide.caCase,.ca-sheet){
    </div>
    <div class="cs-glass">
     <div class="cs-card">
-     <div class="cs-card-hd">跨端任务状态</div>
+     <div class="cs-card-hd">交互协议 · 跨端统一状态机</div>
      <!-- Tabler Icons 3.31.0 · MIT License
 
 Copyright (c) 2020-2024 Paweł Kuna
@@ -11180,8 +11186,8 @@ SOFTWARE. -->
    </div>
   </div>
   <div class="cs-copy">
-   <h3><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 6.5h14M3 10h10M3 13.5h7"/><circle cx="15" cy="13.5" r="2.5"/></svg>用任务状态提示何时介入</h3>
-   <p>各端用同一组图标和文字提示任务状态。修改受保护文件前，智能体会暂停，等开发者确认是否允许写入。</p>
+   <h3><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 6.5h14M3 10h10M3 13.5h7"/><circle cx="15" cy="13.5" r="2.5"/></svg>交互语法一致 · 统一状态语义与控权协议</h3>
+   <p>四端共享同一套异步状态机与高风险授权拦截规则：常规步骤静默折叠推进，涉及写入等风险操作统一挂起待确认。</p>
   </div>
  </article>
  <article class="cs-col">
@@ -11189,11 +11195,10 @@ SOFTWARE. -->
    <div class="cs-glass">
     <div class="cs-card cs-code">
      <header><i></i><i></i><i></i><span>CodeArts Design System</span></header>
-     <pre><span class="k">const</span> tokens = {
-  accent: <span class="cs-token"><i></i>"#7743D7"</span>,
-  radius: [<span class="v">4</span>, <span class="v">8</span>, <span class="v">12</span>],
-  themes: [<span class="s">"dark"</span>, <span class="s">"light"</span>],
-  components: <span class="s">"12+ Agent UI"</span>,
+     <pre><span class="k">const</span> designSystem = {
+  tokens: <span class="cs-token"><i></i>"语义色 / 状态 / 间距"</span>,
+  themes: <span class="s">"IDE 深色 × 多端浅色"</span>,
+  agentUI: <span class="s">"12+ 核心交互组件"</span>,
   targets: [
     <span class="s">"IDE"</span>, <span class="s">"Desktop"</span>,
     <span class="s">"Web"</span>, <span class="s">"Mini"</span>
@@ -11203,19 +11208,21 @@ SOFTWARE. -->
    </div>
   </div>
   <div class="cs-copy">
-   <h3><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5 17 6.5v7l-7 4-7-4v-7l7-4Z"/><path d="M10 10.5v7M10 10.5l7-4M10 10.5l-7-4"/></svg>用设计变量统一组件表现</h3>
-   <p>四端的 12+ 个 Agent 组件共用一套设计变量。深浅主题下的色值可以不同，状态含义和圆角规则保持一致。</p>
+   <h3><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5 17 6.5v7l-7 4-7-4v-7l7-4Z"/><path d="M10 10.5v7M10 10.5l7-4M10 10.5l-7-4"/></svg>设计系统一致 · 一套语义基座驱动四端</h3>
+   <p>以语义化 Token 承接深浅双主题与多端适配，将对话流、工具卡、审批条等 12+ Agent 核心组件沉淀为同源资产。</p>
   </div>
  </article>
 </div>
-<div class="uxFoot"><strong>原则 02 · 一致在体系，不在像素</strong><p>各端保留相同的执行范围提示、状态含义和确认规则。控件放在哪里、一次展示多少信息，取决于屏幕大小和使用场景。</p></div>
-</div><div class="design-frame" data-head="场景适配，按开发者的工作方式分配屏幕空间" data-intro="我用两个问题决定各端的布局。工作时，开发者需要同时看到什么？离开后，又靠什么找回任务？" hidden>
+<div class="uxFoot"><strong>设计策略总结</strong><p>跨端一致的核心是「心智一致、交互一致、系统一致」——底层规则四端严格同源，表层布局按屏幕尺寸与任务重心灵活适配。</p></div>
+</div>
+
+<div class="design-frame" data-head="场景适配：按核心使用场景，差异化定义四端主视域与交互深度" data-intro="一致性守住底层心智，场景适配则决定每端「把最大的舞台留给谁」——围绕深度编码、多任务托管、零安装预览与离桌轻决策，重构四端主视域与信息密度。" hidden>
 <div class="uxPair sceneAdapt">
  <div class="sceneStage" aria-live="polite" aria-atomic="true">
   <div class="scenePlate" data-context-panel="web">
-   <div class="sceneRuler"><span>原始需求</span><span>看板预览</span></div>
-   <button type="button" class="scenePreview" data-zoom-img="madaoBoardPreview" data-zoom-cap="网页端的活动筹备看板与原始需求" aria-label="放大查看网页端的活动筹备看板与原始需求">
-    <img decoding="async" data-img="madaoBoardPreview" alt="左侧保留需求，右侧展开活动筹备看板的三列内容"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+   <div class="sceneRuler"><span>任务记录列表</span><span>对话流与成果预览</span></div>
+   <button type="button" class="scenePreview" data-zoom-img="madaoBoardPreview" data-zoom-cap="网页端 · 任务列表、对话流与成果预览三栏协同" aria-label="放大查看网页端三栏协同界面">
+    <img decoding="async" data-img="madaoBoardPreview" alt="网页端左侧任务列表、中间对话流与右侧成果预览"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
    </button>
   </div>
   <div class="scenePlate" data-context-panel="ide" hidden>
@@ -11241,30 +11248,32 @@ SOFTWARE. -->
  </div>
  <div class="sceneIndex" role="group" aria-label="选择工作场景">
   <button class="scenePick" type="button" data-context-choice="web" aria-pressed="true">
-   <span class="sceneName"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="2.5"/><path d="M2 9h20M9 9v11.5M5.5 6.3h.2M8.5 6.3h.2"/></svg>网页端 · 双栏对照验收</span>
-   <span class="sceneDetail">以「需求—产物」同屏对照替代页面跳转，让验收与原始意图始终绑定，大幅缩短核对路径。</span>
+   <span class="sceneName"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="2.5"/><path d="M2 9h20M9 9v11.5M5.5 6.3h.2M8.5 6.3h.2"/></svg>网页端 · 零安装三栏交付<em class="env-pill">云端环境</em></span>
+   <span class="sceneDetail">面向云端异步交付与跨角色验收，以「任务列表 × 对话流 × 产物预览」三栏架构承载全流程，无需本地环境即可即时核验成品。</span>
   </button>
   <button class="scenePick" type="button" data-context-choice="ide" aria-pressed="false">
-   <span class="sceneName"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="14" rx="2.3"/><path d="M8 21h8m-4-3.5V21M10 8l-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/></svg>IDE · 侧栏伴随编码</span>
-   <span class="sceneDetail">压缩 AI 面板宽度以守护主代码视域、减少折行，让开发者在上下文不断裂的前提下高效审阅建议。</span>
+   <span class="sceneName"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="14" rx="2.3"/><path d="M8 21h8m-4-3.5V21M10 8l-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/></svg>IDE · 代码为主、伴随精修<em class="env-pill">本地环境</em></span>
+   <span class="sceneDetail">面向重度编码与行级调试，把主视域留给编辑器与文件树，AI 以伴随侧栏提供上下文协作，在不打断编码心流的前提下完成精修。</span>
   </button>
   <button class="scenePick" type="button" data-context-choice="desk" aria-pressed="false">
-   <span class="sceneName"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5a2 2 0 0 1 2-2h5l2.6 3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10.5h19"/></svg>桌面端 · 空间归属隔离</span>
-   <span class="sceneDetail">通过「工作空间 → 会话」二级层级显性化任务边界，消除多项目同名任务切换时的归属混淆。</span>
+   <span class="sceneName"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5a2 2 0 0 1 2-2h5l2.6 3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10.5h19"/></svg>桌面端 · 多项目并行托管<em class="env-pill">本地多仓</em></span>
+   <span class="sceneDetail">脱离编辑器束缚，面向跨仓多任务并发委托，以「工作空间 → 多会话」为主轴，让开发者清晰调度并管理多个本地并行任务。</span>
   </button>
   <button class="scenePick" type="button" data-context-choice="phone" aria-pressed="false">
-   <span class="sceneName"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4"/></svg>小程序 · 轻量意图召回</span>
-   <span class="sceneDetail">主动收起侧栏释放整行标题空间，按时间轴与工作空间双维度组织入口，保障移动端单手秒级找回任务。</span>
+   <span class="sceneName"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4"/></svg>小程序 · 离桌盯盘与轻决策<em class="env-pill">云端 / 互联本地</em></span>
+   <span class="sceneDetail">面向通勤与离桌间隙，主动做信息减法（抽屉式双维度召回），聚焦进度跟踪、补充指令与关键授权，把重度编辑留回桌面。</span>
   </button>
  </div>
 </div>
-<div class="uxFoot" aria-live="polite" aria-atomic="true"><strong>原则 03 · 按场景分配空间</strong>
- <p data-context-panel="web">看板预览让出一部分宽度给原始需求。只要三列状态仍能同屏显示，开发者就能一边看成果，一边检查有没有遗漏。</p>
- <p data-context-panel="ide" hidden>代码是判断建议是否适用的依据。优先保留编辑器宽度，较长的回复在侧栏内换行，避免打断代码阅读。</p>
- <p data-context-panel="desk" hidden>按时间排列更容易找到刚聊过的会话。多项目并行时，选错项目的代价更高，因此先按工作空间分组。</p>
- <p data-context-panel="phone" hidden>手机上只在查找时展开任务列表。云端保留时间线索，本地保留目录层级，把常用空间留给当前对话。</p>
+<div class="uxFoot" aria-live="polite" aria-atomic="true"><strong>设计策略总结</strong>
+ <p data-context-panel="web">网页端主打「零安装、即看即验」：三栏布局串联任务列表、对话推理与产物预览，适合云端任务交付与跨角色分享验收。</p>
+ <p data-context-panel="ide" hidden>IDE 主打「代码主视域优先」：AI 退居伴随侧栏，确保行级代码上下文不断裂，服务高频精修与精准控权场景。</p>
+ <p data-context-panel="desk" hidden>桌面端主打「多仓并行调度」：以工作空间为一级容器隔离多项目会话，支撑本地环境下的多任务并发托管。</p>
+ <p data-context-panel="phone" hidden>小程序主打「离桌轻介入」：主动剥离重度编辑能力，按时间与空间双线索快速召回任务，把屏幕留给进度感知与关键审批。</p>
 </div>
-</div></div><div class="s-foot"><span></span><span class="s-foot-r"><span class="num"></span></span></div>
+</div>
+      </div>
+      <div class="s-foot"><span></span><span class="s-foot-r"><span class="num"></span></span></div>
     </section>
 
     <section class="slide md-case is-case is-cx" id="deck-madao-team" hidden data-builds="4" data-act="03 CodeArts Agent" data-title="Agent Team 多智能体协作：主线减噪、授权收口、全局概览与可视化视图">
@@ -11280,13 +11289,13 @@ SOFTWARE. -->
    <img decoding="async" data-img="caseScreen22" alt="主对话流中 Team Leader 分配任务与子任务卡片" style="top:0;left:0;width:100%;height:100%;object-fit:fill;background:#141416">
    <svg class="mapZoom" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
   </button></div></div></div>
-  <div class="studyPanel" data-context-panel="drill" hidden><div class="sceneRuler"><span>子 Agent 会话 · 点击任务卡下钻核查执行详情</span></div><div class="studyBody"><div class="studyCrop" data-inspect='[[0.347682,0.110794,0.466887,0.187295,"子任务执行记录","bottom",2.1]]' style="width:586px;height:368px"><button type="button" class="uxShot" data-zoom-img="caseScreen18" data-zoom-cap="子 Agent 会话 · 下钻查看评审员读取源码与实施计划详情" aria-label="放大查看子 Agent 执行详情">
+  <div class="studyPanel" data-context-panel="drill" hidden><div class="sceneRuler"><span>子 Agent 会话 · 点击任务卡下钻核查执行详情</span></div><div class="studyBody"><div class="studyCrop" data-inspect='[[0.195,0.082,0.655,0.415,"子任务执行记录","bottom",1.75]]' style="width:586px;height:368px"><button type="button" class="uxShot" data-zoom-img="caseScreen18" data-zoom-cap="子 Agent 会话 · 下钻查看评审员读取源码与实施计划详情" aria-label="放大查看子 Agent 执行详情">
    <img decoding="async" data-img="caseScreen18" alt="下钻进入子 Agent 会话查看读取记录与思考过程" style="top:0;left:0;width:100%;height:100%;object-fit:fill;background:#141416">
    <svg class="mapZoom" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
   </button></div></div></div>
  </div>
  <div class="sceneIndex" role="group" aria-label="切换主对话流与子任务下钻" style="--items:2">
- <button class="scenePick" type="button" data-context-choice="leader" aria-pressed="true"><span class="sceneName"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-5 3v-3q-1 0-1-2ZM7 9h10M7 13h6"/></svg>主线降噪 · 摘要卡片隔离日志</span><span class="sceneDetail">主对话流仅承载 Team Leader 沟通与子任务状态卡，彻底隔离多 Agent 并行日志噪音，守住主线可读性。</span></button>
+ <button class="scenePick" type="button" data-context-choice="leader" aria-pressed="true"><span class="sceneName"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-5 3v-3q-1 0-1-2ZM7 9h10M7 13h6"/></svg>主线聚焦 · 任务卡片收口串并行过程</span><span class="sceneDetail">主对话流仅承载 Team Leader 沟通与子任务状态卡，彻底隔离多 Agent 并行日志噪音，守住主线可读性。</span></button>
  <button class="scenePick" type="button" data-context-choice="drill" aria-pressed="false"><span class="sceneName"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 10a7.5 7.5 0 1 0-15 0 7.5 7.5 0 1 0 15 0ZM15.5 15.5l6 6"/></svg>渐进披露 · 按需下钻溯源</span><span class="sceneDetail">将子 Agent 完整执行轨迹收纳至二级会话：日常盯盘零干扰、排障时一键下钻，兼顾过程透明与认知轻量化。</span></button>
 </div>
 </div>
@@ -11318,14 +11327,14 @@ SOFTWARE. -->
    <img decoding="async" data-img="caseScreen22" alt="右侧任务概览，实时呈现团队总进度与阶段耗时" style="top:0;left:0;width:100%;height:100%;object-fit:fill;background:#141416">
    <svg class="mapZoom" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
   </button></div></div></div>
-  <div class="studyPanel" data-context-panel="delivery" hidden><div class="sceneRuler"><span>产物汇总 · 项目文件清单与一键直达交付物</span></div><div class="studyBody"><div class="studyCrop" data-inspect='[[0.101053,0.684783,0.507473,0.222826,"交付文件入口","top",1.72]]' style="width:604px;height:340px"><button type="button" class="uxShot" data-zoom-img="team_delivery" data-zoom-cap="右侧概览产物汇总 · 项目文件清单与最终交付产物入口" aria-label="放大查看项目文件清单与交付产物">
-   <img decoding="async" data-img="team_delivery" alt="项目文件清单与最终交付产物卡片" style="top:0;left:0;width:100%;height:100%;object-fit:fill;background:#141416">
+  <div class="studyPanel" data-context-panel="delivery" hidden><div class="sceneRuler"><span>产物汇总 · 项目文件清单与一键直达交付物</span></div><div class="studyBody"><div class="studyCrop" data-inspect='[[0.805,0.468,0.180,0.138,"右侧任务产物汇总","bottom",2.2]]' style="width:586px;height:368px"><button type="button" class="uxShot" data-zoom-img="caseScreen22" data-zoom-cap="右侧任务概览面板 · 任务产物汇总（plan.md / index.html 一键直达）" aria-label="放大查看右侧任务概览面板中的任务产物汇总">
+   <img decoding="async" data-img="caseScreen22" alt="右侧任务概览面板中的任务产物汇总" style="top:0;left:0;width:100%;height:100%;object-fit:fill;background:#141416">
    <svg class="mapZoom" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
   </button></div></div></div>
  </div>
  <div class="sceneIndex" role="group" aria-label="切换执行进展与产物汇总" style="--items:2">
  <button class="scenePick" type="button" data-context-choice="total" aria-pressed="true"><span class="sceneName"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l2 2 4-4M12 6h9M3 13l2 2 4-4m3 2h9M3 20h5m4 0h9"/></svg>态势常驻 · 消除长任务黑盒焦虑</span><span class="sceneDetail">右侧固定面板实时呈现总完成度（2/4）与阶段耗时，打破对话流线性局限，让开发者一眼识别阻塞卡点。</span></button>
- <button class="scenePick" type="button" data-context-choice="delivery" aria-pressed="false"><span class="sceneName"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>产物归集 · 缩短最终验收链路</span><span class="sceneDetail">将分散在各子会话中的源码与文档统一沉淀至产物区，验收时无需回翻长对话，实现交付物一键直达。</span></button>
+ <button class="scenePick" type="button" data-context-choice="delivery" aria-pressed="false"><span class="sceneName"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>产物归集 · 缩短最终验收链路</span><span class="sceneDetail">对话收尾呈现清单的同时，右侧任务概览面板同步沉淀「任务产物」汇总区，验收时无需回翻长对话即可一键直达全部交付物。</span></button>
 </div>
 </div>
 <div class="uxFoot" aria-live="polite" aria-atomic="true"><strong>设计策略总结</strong><p data-context-panel="total">对话流适合线性沟通，不适合承载结构化态势；右侧固定概览面板用少量宽度换取全局随时可见，消除长任务黑盒焦虑。</p><p data-context-panel="delivery" hidden>把分散在不同子 Agent 对话里的产出统一归集到产物汇总区，验收时无需回翻消息即可直达全部交付物。</p></div>
@@ -12861,7 +12870,7 @@ SOFTWARE. -->
         button.addEventListener('click', () => setStep(Number(button.dataset.scene)));
       });
       // 码道跨端关系图。悬停预览，点选固定。切换讲解步骤时恢复全图。
-      function setupDeviceMap(map) {
+      function setupDeviceMap(map) { if (!map) return () => {};
         const foot = map.nextElementSibling;
         const title = foot.querySelector('strong');
         const detail = foot.querySelector('p');
@@ -13735,13 +13744,31 @@ SOFTWARE. -->
         updateHash();
       }
 
+      function stepRightPick(dir) {
+        const s = slides[current];
+        if (!s || !['deck-madao-modes', 'deck-madao-team', 'deck-madao-resp'].includes(s.id)) return false;
+        const activeFrame = [...s.querySelectorAll('.s-body > .design-frame')].find(f => !f.hidden);
+        if (!activeFrame) return false;
+        const picks = [...activeFrame.querySelectorAll('.sceneIndex .scenePick[aria-pressed]')];
+        if (picks.length < 2) return false;
+        const curIdx = picks.findIndex(p => p.getAttribute('aria-pressed') === 'true');
+        const nextIdx = (curIdx === -1 ? 0 : curIdx) + dir;
+        if (nextIdx >= 0 && nextIdx < picks.length) {
+          picks[nextIdx].click();
+          return true;
+        }
+        return false;
+      }
+
       function next() {
+        if (stepRightPick(1)) return;
         const total = Number(slides[current].dataset.builds || 1);
         if (step < total) setStep(step + 1);
         else if (current < slides.length - 1) go(current + 1, 1);
       }
 
       function prev() {
+        if (stepRightPick(-1)) return;
         if (step > 1) setStep(step - 1);
         else if (current > 0) {
           const prevTotal = Number(slides[current - 1].dataset.builds || 1);
